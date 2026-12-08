@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Http\Controllers\DownloadController;
 use App\Jobs\ScanHostedFile;
 use App\Mail\TemplateMail;
 use App\Models\Item;
@@ -97,6 +98,7 @@ class LinksAndFilesTest extends TestCase
         Queue::assertPushed(ScanHostedFile::class);
 
         $go = URL::temporarySignedRoute('items.go', now()->addMinutes(5), ['item' => $this->item, 'link' => $link]);
+        $this->withSession([DownloadController::ticketKey($link) => now()->getTimestamp()]);
         $this->get($go)->assertStatus(503);
 
         $this->fakeScanner(['status' => 'clean', 'detail' => null]);
@@ -160,5 +162,57 @@ class LinksAndFilesTest extends TestCase
                 return $this->result;
             }
         });
+    }
+
+    public function test_library_folders_download_as_a_zip_of_the_chosen_formats(): void
+    {
+        $root = sys_get_temp_dir().'/dd-library-'.uniqid();
+        mkdir("$root/Packs/Goblins/parts", 0777, true);
+        mkdir("$root/Packs/Goblins/__MACOSX", 0777, true);
+        file_put_contents("$root/Packs/Goblins/goblin.stl", 'solid goblin');
+        file_put_contents("$root/Packs/Goblins/parts/sword.stl", 'solid sword');
+        file_put_contents("$root/Packs/Goblins/goblin.obj", 'o goblin');
+        file_put_contents("$root/Packs/Goblins/._goblin.stl", 'mac junk');
+        file_put_contents("$root/Packs/Goblins/__MACOSX/x.stl", 'mac junk');
+        file_put_contents("$root/secret.txt", 'outside the pack');
+        config(['downloads.library_root' => $root]);
+
+        $stl = ItemLink::create(['item_id' => $this->item->id, 'type' => ItemLink::TYPE_FOLDER, 'file_path' => 'Packs/Goblins', 'formats' => 'STL', 'label' => 'STL']);
+        $this->assertSame(['goblin.stl', 'parts/sword.stl'], array_values($stl->folderFiles()));
+
+        $go = URL::temporarySignedRoute('items.go', now()->addMinutes(5), ['item' => $this->item, 'link' => $stl]);
+        $response = $this->withSession([DownloadController::ticketKey($stl) => now()->getTimestamp()])->get($go);
+        $response->assertOk()->assertHeader('Content-Type', 'application/zip');
+        $this->assertStringContainsString('-stl.zip', $response->headers->get('Content-Disposition'));
+
+        $zipFile = "$root/out.zip";
+        file_put_contents($zipFile, $response->streamedContent());
+        $zip = new \ZipArchive;
+        $this->assertTrue($zip->open($zipFile) === true);
+        $names = [];
+        for ($i = 0; $i < $zip->numFiles; $i++) {
+            $names[] = $zip->getNameIndex($i);
+        }
+        sort($names);
+        $this->assertSame(['goblin.stl', 'parts/sword.stl'], $names);
+        $this->assertSame('solid sword', $zip->getFromName('parts/sword.stl'));
+        $zip->close();
+
+        // A single file (an archive kept packed, say) is sent as it is.
+        $single = ItemLink::create(['item_id' => $this->item->id, 'type' => ItemLink::TYPE_FOLDER, 'file_path' => 'Packs/Goblins/goblin.obj']);
+        $go = URL::temporarySignedRoute('items.go', now()->addMinutes(5), ['item' => $this->item, 'link' => $single]);
+        $this->withSession([DownloadController::ticketKey($single) => now()->getTimestamp()])->get($go)
+            ->assertOk()->assertDownload('goblin.obj');
+
+        // Paths that climb out of the library are refused.
+        $outside = $root.'-outside.txt';
+        file_put_contents($outside, 'not in the library');
+        $escape = ItemLink::create(['item_id' => $this->item->id, 'type' => ItemLink::TYPE_FOLDER, 'file_path' => 'Packs/../../'.basename($outside)]);
+        $this->assertSame([], $escape->folderFiles());
+        unlink($outside);
+        $escape->update(['file_path' => '../']);
+        $this->assertSame([], $escape->fresh()->folderFiles());
+
+        \Illuminate\Support\Facades\File::deleteDirectory($root);
     }
 }

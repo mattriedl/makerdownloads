@@ -63,10 +63,17 @@ class ItemForm
                                 ->itemLabel(fn (array $state) => $state['label'] ?? 'Link')
                                 ->collapsible()
                                 ->columns(6)
+                                // A library folder keeps its path in file_path; the form edits it as folder_path.
+                                ->mutateRelationshipDataBeforeCreateUsing(fn (array $data) => self::folderPathToFilePath($data))
+                                ->mutateRelationshipDataBeforeSaveUsing(fn (array $data) => self::folderPathToFilePath($data))
                                 ->schema([
                                     TextInput::make('label')->default('Download')->required()->maxLength(255)->columnSpan(2),
                                     Select::make('type')
-                                        ->options([ItemLink::TYPE_EXTERNAL => 'External link', ItemLink::TYPE_HOSTED => 'File on this site'])
+                                        ->options([
+                                            ItemLink::TYPE_EXTERNAL => 'External link',
+                                            ItemLink::TYPE_HOSTED => 'File on this site',
+                                            ItemLink::TYPE_FOLDER => 'Folder in the download library',
+                                        ])
                                         ->default(ItemLink::TYPE_EXTERNAL)
                                         ->required()
                                         ->live()
@@ -80,6 +87,21 @@ class ItemForm
                                         ->visible(fn (Get $get) => $get('type') === ItemLink::TYPE_EXTERNAL)
                                         ->maxLength(2000)
                                         ->columnSpanFull(),
+                                    TextInput::make('folder_path')
+                                        ->label('Library folder')
+                                        ->helperText('Path inside the download library (LIBRARY_ROOT), e.g. TableTopMinis/MINI (1)/Gobertown Townfolks. A single file such as a .rar also works.')
+                                        ->afterStateHydrated(fn (TextInput $component, ?ItemLink $record) => $component->state($record?->type === ItemLink::TYPE_FOLDER ? $record->file_path : null))
+                                        ->required(fn (Get $get) => $get('type') === ItemLink::TYPE_FOLDER)
+                                        ->visible(fn (Get $get) => $get('type') === ItemLink::TYPE_FOLDER)
+                                        ->maxLength(255)
+                                        ->columnSpan(4),
+                                    TextInput::make('formats')
+                                        ->label('File types')
+                                        ->placeholder('stl,obj (empty = all files)')
+                                        ->helperText('Only these extensions go in this button\'s zip.')
+                                        ->visible(fn (Get $get) => $get('type') === ItemLink::TYPE_FOLDER)
+                                        ->maxLength(255)
+                                        ->columnSpan(2),
                                     FileUpload::make('file_path')
                                         ->label('File')
                                         ->disk('local')
@@ -208,5 +230,18 @@ class ItemForm
             ->mapWithKeys(fn (Category $c) => [$c->id => $c->parent ? "{$c->parent->name} › {$c->name}" : $c->name])
             ->sort()
             ->all();
+    }
+
+    /** Store a library folder link's path in file_path (the form shows it as folder_path). */
+    public static function folderPathToFilePath(array $data): array
+    {
+        if (($data['type'] ?? null) === ItemLink::TYPE_FOLDER) {
+            $data['file_path'] = trim((string) ($data['folder_path'] ?? ''), '/');
+        } else {
+            $data['formats'] = null;
+        }
+        unset($data['folder_path']);
+
+        return $data;
     }
 }

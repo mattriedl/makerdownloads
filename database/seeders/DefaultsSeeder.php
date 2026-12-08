@@ -144,6 +144,7 @@ class DefaultsSeeder extends Seeder
                 'bannerpromote_script_url' => BannerPromote::DEFAULT_SCRIPT,
                 'countdown_enabled' => true,
                 'countdown_seconds' => 10,
+                'content_protection' => true,
                 'adsense_publisher_id' => null,
                 'ads_txt' => null,
                 'consent_banner_enabled' => true,

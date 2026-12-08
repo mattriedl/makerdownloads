@@ -16,6 +16,9 @@ class ItemLink extends Model
 
     public const TYPE_HOSTED = 'hosted';
 
+    /** A folder in the server's download library (config downloads.library_root), zipped on the fly. */
+    public const TYPE_FOLDER = 'folder';
+
     /** Consecutive failed checks before a link is flagged broken. */
     public const BROKEN_AFTER_FAILURES = 3;
 
@@ -61,10 +64,82 @@ class ItemLink extends Model
         return $this->type === self::TYPE_EXTERNAL;
     }
 
-    /** Hosted files can be downloaded once the scan passed (or no scanner is installed). */
+    /** Hosted uploads can be downloaded once the scan passed (or no scanner is installed). Library folders are added by staff and not scanned per download. */
     public function isSafeToServe(): bool
     {
         return $this->type !== self::TYPE_HOSTED || in_array($this->scan_status, ['clean', 'unscanned'], true);
+    }
+
+    public function isFolder(): bool
+    {
+        return $this->type === self::TYPE_FOLDER;
+    }
+
+    /** Lower-case extensions this link includes; empty = every file in the folder. */
+    public function formatList(): array
+    {
+        return array_values(array_filter(array_map(
+            fn ($f) => strtolower(ltrim(trim($f), '.')),
+            explode(',', (string) $this->formats)
+        )));
+    }
+
+    /**
+     * Absolute path of the folder (or single file) this link serves, or null when it is missing
+     * or would point outside the library root.
+     */
+    public function libraryPath(): ?string
+    {
+        $root = realpath((string) config('downloads.library_root'));
+        if (! $root || ! $this->file_path) {
+            return null;
+        }
+        $path = realpath($root.DIRECTORY_SEPARATOR.ltrim($this->file_path, '/\\'));
+
+        return $path && ($path === $root || str_starts_with($path, $root.DIRECTORY_SEPARATOR)) ? $path : null;
+    }
+
+    /**
+     * The files a folder link delivers: [absolute path => name inside the zip], filtered by format,
+     * without junk files and without anything (e.g. a symlink) that resolves outside the folder.
+     *
+     * @return array<string, string>
+     */
+    public function folderFiles(): array
+    {
+        $base = $this->libraryPath();
+        if ($base === null) {
+            return [];
+        }
+        if (is_file($base)) {
+            return [$base => basename($base)];
+        }
+        $formats = $this->formatList();
+        $skip = array_map('strtolower', (array) config('downloads.skip_files', []));
+        $files = [];
+        $iterator = new \RecursiveIteratorIterator(
+            new \RecursiveDirectoryIterator($base, \FilesystemIterator::SKIP_DOTS)
+        );
+        foreach ($iterator as $file) {
+            /** @var \SplFileInfo $file */
+            $name = $file->getFilename();
+            $lower = strtolower($name);
+            if (! $file->isFile() || in_array($lower, $skip, true) || str_starts_with($name, '._')
+                || str_contains($file->getPathname(), DIRECTORY_SEPARATOR.'__MACOSX'.DIRECTORY_SEPARATOR)) {
+                continue;
+            }
+            if ($formats && ! in_array(strtolower($file->getExtension()), $formats, true)) {
+                continue;
+            }
+            $real = $file->getRealPath();
+            if (! $real || ! str_starts_with($real, $base.DIRECTORY_SEPARATOR)) {
+                continue;
+            }
+            $files[$real] = str_replace(DIRECTORY_SEPARATOR, '/', substr($real, strlen($base) + 1));
+        }
+        ksort($files);
+
+        return $files;
     }
 
     /** Record the result of a dead-link check. */

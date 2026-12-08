@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Http\Controllers\DownloadController;
 use App\Models\Ad;
 use App\Models\AdZone;
 use App\Models\Category;
@@ -82,6 +83,12 @@ class PublicSiteTest extends TestCase
         $this->get("/download/{$this->item->slug}/go/{$link->id}")->assertForbidden();
 
         $signed = URL::temporarySignedRoute('items.go', now()->addMinutes(30), ['item' => $this->item, 'link' => $link]);
+
+        // Opened straight from the page source, before the timer ran out: back to the countdown, nothing counted.
+        $this->get($signed)->assertRedirect(route('items.get', ['item' => $this->item, 'link' => $link]));
+        $this->assertSame($before, $this->item->fresh()->download_count);
+
+        $this->travel(11)->seconds();
         $this->get($signed)->assertRedirect($link->url);
         $this->get($signed)->assertRedirect($link->url); // refresh: not counted twice
 
@@ -105,7 +112,31 @@ class PublicSiteTest extends TestCase
         $foreignLink = $other->links()->first();
 
         $signed = URL::temporarySignedRoute('items.go', now()->addMinutes(30), ['item' => $this->item, 'link' => $foreignLink]);
-        $this->get($signed)->assertNotFound();
+        $this->withSession([DownloadController::ticketKey($foreignLink) => now()->getTimestamp()])->get($signed)->assertNotFound();
+    }
+
+    public function test_a_signed_link_without_a_finished_countdown_goes_back_to_the_countdown(): void
+    {
+        $link = $this->item->links->first();
+        $signed = URL::temporarySignedRoute('items.go', now()->addMinutes(30), ['item' => $this->item, 'link' => $link]);
+
+        // A fresh browser that never saw the countdown page.
+        $this->get($signed)->assertRedirect(route('items.get', ['item' => $this->item, 'link' => $link]))
+            ->assertSessionHas('status');
+
+        // A ticket from long ago has expired.
+        $this->withSession([DownloadController::ticketKey($link) => now()->subHour()->getTimestamp()])
+            ->get($signed)->assertRedirect(route('items.get', ['item' => $this->item, 'link' => $link]));
+
+        $this->assertSame(0, Download::where('item_id', $this->item->id)->count());
+    }
+
+    public function test_staff_are_not_blocked_by_content_protection_but_visitors_are(): void
+    {
+        $this->get('/')->assertSee('data-protect', false);
+
+        app(Settings::class)->set('content_protection', false, 'ads');
+        $this->get('/')->assertDontSee('data-protect', false);
     }
 
     public function test_visitors_can_report_a_problem_and_dmca_needs_contact_details(): void

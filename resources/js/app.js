@@ -96,3 +96,23 @@ if (countdown) {
         }, 1000);
     }
 }
+
+// Content protection (setting "content_protection"; never for staff): blocks the context menu,
+// dragging images out, and the usual view-source/devtools shortcuts. Only a deterrent: the
+// download rules are enforced on the server. Form fields keep their normal menu for pasting.
+if (document.body.hasAttribute('data-protect')) {
+    document.addEventListener('contextmenu', (event) => {
+        if (!event.target.closest('input, textarea, [contenteditable]')) event.preventDefault();
+    });
+    document.addEventListener('dragstart', (event) => {
+        if (event.target.closest('img, a')) event.preventDefault();
+    });
+    document.addEventListener('keydown', (event) => {
+        const key = event.key.toLowerCase();
+        const mod = event.ctrlKey || event.metaKey;
+        const blocked = key === 'f12'
+            || (mod && (key === 'u' || key === 's'))
+            || (mod && (event.shiftKey || event.altKey) && ['i', 'j', 'c'].includes(key));
+        if (blocked) event.preventDefault();
+    });
+}
