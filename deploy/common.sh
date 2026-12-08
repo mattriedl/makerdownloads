@@ -2,7 +2,7 @@
 # Shared settings for new-site.sh and deploy-all.sh. Override any of these in
 # /etc/digitaldownloads/config (plain KEY=value lines) without editing the repo.
 
-REPO_URL="${REPO_URL:-https://github.com/mattriedl/DigitalDownloads.git}"
+REPO_URL="${REPO_URL:-https://github.com/mattriedl/makerdownloads.git}"
 BRANCH="${BRANCH:-main}"
 WEB_ROOT="${WEB_ROOT:-/var/www}"          # each site lives in $WEB_ROOT/<domain>/app
 CONF_DIR="${CONF_DIR:-/etc/digitaldownloads}"

@@ -1,3 +1,11 @@
+# makerdownloads.com — notes for Claude
+
+This repo is makerdownloads.com's own copy of the DigitalDownloads script (copied from
+`mattriedl/DigitalDownloads` with full history on 2026-12-08). Pushes to `main` here deploy
+to makerdownloads.com only. Site-specific work (library import, content tooling) lives here;
+generic script fixes can be ported back to DigitalDownloads, which stays the starting point
+for new sites.
+
 # DigitalDownloads — notes for Claude
 
 Download portal script. One codebase deployed as **separate installs per domain** (own DB,
