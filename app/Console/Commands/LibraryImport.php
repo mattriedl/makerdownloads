@@ -1,0 +1,337 @@
+<?php
+
+namespace App\Console\Commands;
+
+use App\Models\Category;
+use App\Models\Item;
+use App\Models\ItemLink;
+use App\Models\Tag;
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+
+/**
+ * makerdownloads.com only: turns the classified library list (tools/library/classify.py ->
+ * items_v3.csv) into draft items. Each pack gets its category and subcategory, thumbnail and
+ * screenshots, a template description, its tags (file formats) and "library folder" download
+ * buttons: one per version (supported/unsupported, laser/router ...), or one per file format plus
+ * "All files". Nothing is published: drafts are reviewed in the admin first.
+ *
+ * Safe to run again: packs whose folder is already linked to an item are skipped.
+ */
+class LibraryImport extends Command
+{
+    protected $signature = 'library:import
+        {--csv=/srv/library/_scan/items_v3.csv : The classified pack list}
+        {--thumbs=/srv/library/_thumbs : Folder with one sub-folder of webp images per pack}
+        {--limit=50 : How many new drafts to create in this run}
+        {--category= : Only packs in this top category (e.g. "Tabletop Miniatures")}
+        {--with-no-image : Also import packs that have no thumbnail}
+        {--ids= : Only these classifier ids (comma separated)}
+        {--dry-run : Show what would be created without saving anything}';
+
+    protected $description = 'Create draft items from the classified download library (makerdownloads.com)';
+
+    /** Shown on buttons and in tags. */
+    private const FORMAT_NAMES = [
+        'stl' => 'STL', 'obj' => 'OBJ', '3mf' => '3MF', 'lys' => 'Lychee', 'ctb' => 'CTB', 'chitubox' => 'Chitubox',
+        'blend' => 'Blender', 'fbx' => 'FBX', 'svg' => 'SVG', 'png' => 'PNG', 'eps' => 'EPS', 'ai' => 'AI',
+        'pdf' => 'PDF', 'psd' => 'PSD', 'dxf' => 'DXF', 'cdr' => 'CDR', 'jpg' => 'JPG', 'jpeg' => 'JPG',
+        'tif' => 'TIFF', 'tiff' => 'TIFF', 'webp' => 'WebP', 'rar' => 'RAR', '7z' => '7Z', 'zip' => 'ZIP',
+    ];
+
+    private const CATEGORY_ICONS = [
+        'Tabletop Miniatures' => 'gamepad', 'T-Shirt Designs' => 'layout', 'Graphics & Icons' => 'photo',
+    ];
+
+    public function handle(): int
+    {
+        $rows = $this->readCsv($this->option('csv'));
+        if ($rows === null) {
+            return self::FAILURE;
+        }
+
+        $members = [];
+        foreach ($rows as $row) {
+            if (preg_match('/^(variant|merge) of (\d+)$/', $row['status'], $m)) {
+                $members[$m[2]][] = $row;
+            }
+        }
+
+        $wanted = array_filter(array_map('trim', explode(',', (string) $this->option('ids'))));
+        $statuses = $this->option('with-no-image') ? ['ready', 'no image'] : ['ready'];
+        $limit = max(1, (int) $this->option('limit'));
+        $dry = (bool) $this->option('dry-run');
+        $created = 0;
+        $skipped = 0;
+
+        foreach ($rows as $row) {
+            if ($created >= $limit) {
+                break;
+            }
+            if (! in_array($row['status'], $statuses, true)
+                || ($wanted && ! in_array($row['id'], $wanted, true))
+                || ($this->option('category') && $row['category'] !== $this->option('category'))) {
+                continue;
+            }
+            if (ItemLink::where('type', ItemLink::TYPE_FOLDER)->where('file_path', $row['path'])->exists()) {
+                $skipped++;
+
+                continue;
+            }
+
+            $sources = array_merge([$row], $members[$row['id']] ?? []);
+            $links = $this->plannedLinks($row, $sources);
+            if ($links === []) {
+                $this->warn("No files found for #{$row['id']} {$row['path']}");
+
+                continue;
+            }
+
+            if ($dry) {
+                $this->line(sprintf('#%s  %s › %s  “%s”  [%s]', $row['id'], $row['category'], $row['subcategory'],
+                    $row['title'], implode(' | ', array_column($links, 'label'))));
+                $created++;
+
+                continue;
+            }
+
+            DB::transaction(fn () => $this->createItem($row, $links));
+            $created++;
+            $this->line("Created #{$row['id']}: {$row['title']}");
+        }
+
+        $this->info(($dry ? 'Would create' : 'Created')." {$created} draft(s); {$skipped} already imported.");
+
+        return self::SUCCESS;
+    }
+
+    /** @return list<array<string, string>>|null */
+    private function readCsv(string $path): ?array
+    {
+        if (! is_readable($path)) {
+            $this->error("Can't read {$path}");
+
+            return null;
+        }
+        $fh = fopen($path, 'r');
+        $header = fgetcsv($fh, escape: '\\');
+        $header[0] = preg_replace('/^\xEF\xBB\xBF/', '', $header[0]);
+        $rows = [];
+        while (($data = fgetcsv($fh, escape: '\\')) !== false) {
+            if (count($data) === count($header)) {
+                $rows[] = array_combine($header, $data);
+            }
+        }
+        fclose($fh);
+
+        return $rows;
+    }
+
+    /**
+     * The download buttons for one pack.
+     *
+     * @param  list<array<string, string>>  $sources  the pack plus its other versions / parts
+     * @return list<array{label: string, path: string, formats: ?string, size: ?string}>
+     */
+    private function plannedLinks(array $row, array $sources): array
+    {
+        $links = [];
+
+        if (count($sources) > 1) {
+            $merge = str_starts_with($sources[1]['status'], 'merge');
+            foreach ($sources as $i => $src) {
+                $label = $merge ? 'Part '.($i + 1) : ($src['variant_label'] ?: 'Standard');
+                $links[] = ['label' => $label, 'path' => $src['path'], 'formats' => null];
+            }
+        } else {
+            $formats = array_values(array_filter(explode(' ', $row['formats'])));
+            if (count($formats) > 1) {
+                foreach ($formats as $ext) {
+                    $links[] = ['label' => (self::FORMAT_NAMES[$ext] ?? strtoupper($ext)).' files', 'path' => $row['path'], 'formats' => $ext];
+                }
+                $links[] = ['label' => 'All files', 'path' => $row['path'], 'formats' => null];
+            } else {
+                $links[] = ['label' => 'Download', 'path' => $row['path'], 'formats' => null];
+            }
+        }
+
+        // Measure what each button really sends; drop buttons that would be empty.
+        $out = [];
+        foreach ($links as $link) {
+            $probe = new ItemLink(['type' => ItemLink::TYPE_FOLDER, 'file_path' => $link['path'], 'formats' => $link['formats']]);
+            $files = $probe->folderFiles();
+            if ($files === []) {
+                continue;
+            }
+            $bytes = array_sum(array_map(fn ($f) => @filesize($f) ?: 0, array_keys($files)));
+            $out[] = $link + ['size' => self::humanSize($bytes), 'bytes' => $bytes, 'count' => count($files)];
+        }
+
+        return $out;
+    }
+
+    private function createItem(array $row, array $links): void
+    {
+        $category = $this->category($row['category'], $row['subcategory']);
+        $formats = array_values(array_filter(explode(' ', $row['formats'])));
+        $formatNames = array_values(array_unique(array_map(fn ($e) => self::FORMAT_NAMES[$e] ?? strtoupper($e), $formats)));
+        $totalBytes = (float) $row['size_mb'] * 1048576;
+        $size = self::humanSize($totalBytes ?: max(array_column($links, 'bytes')));
+        [$short, $html] = $this->description($row, $formatNames, $size, $links);
+
+        $item = Item::create([
+            'category_id' => $category->id,
+            'title' => Str::limit($row['title'], 120, ''),
+            'short_description' => Str::limit($short, 300, '…'),
+            'description' => $html,
+            'file_size' => $size,
+            'file_type' => Str::limit(implode(', ', $formatNames), 50, ''),
+            'status' => Item::STATUS_DRAFT,
+            'seo_title' => $this->seoTitle($row, $formatNames),
+            'seo_description' => $this->seoDescription($row, $formatNames),
+        ]);
+
+        foreach ($links as $i => $link) {
+            $item->links()->create([
+                'label' => $link['label'],
+                'type' => ItemLink::TYPE_FOLDER,
+                'file_path' => $link['path'],
+                'formats' => $link['formats'],
+                'file_size' => $link['size'],
+                'sort_order' => $i,
+            ]);
+        }
+
+        $this->attachImages($item, $row['thumb_key']);
+
+        $tagIds = [];
+        foreach ($formatNames as $name) {
+            $tagIds[] = Tag::firstOrCreate(['slug' => Str::slug($name)], ['name' => $name])->id;
+        }
+        $item->tags()->syncWithoutDetaching($tagIds);
+    }
+
+    private function category(string $parentName, string $childName): Category
+    {
+        $parent = Category::firstOrCreate(
+            ['name' => $parentName, 'parent_id' => null],
+            ['icon' => self::CATEGORY_ICONS[$parentName] ?? null, 'is_active' => true, 'show_on_home' => true],
+        );
+
+        return Category::firstOrCreate(['name' => $childName, 'parent_id' => $parent->id], ['is_active' => true]);
+    }
+
+    private function attachImages(Item $item, string $key): void
+    {
+        $dir = rtrim($this->option('thumbs'), '/').'/'.$key;
+        if ($key === '' || ! is_dir($dir)) {
+            return;
+        }
+        $disk = Storage::disk('public');
+        if (is_file("{$dir}/thumb.webp")) {
+            $path = "items/library/{$item->slug}.webp";
+            $disk->put($path, file_get_contents("{$dir}/thumb.webp"));
+            $item->forceFill(['thumbnail' => $path])->saveQuietly();
+        }
+        for ($n = 1; $n <= 4; $n++) {
+            if (is_file("{$dir}/shot{$n}.webp")) {
+                $path = "screenshots/library/{$item->slug}-{$n}.webp";
+                $disk->put($path, file_get_contents("{$dir}/shot{$n}.webp"));
+                $item->screenshots()->create(['path' => $path, 'sort_order' => $n]);
+            }
+        }
+    }
+
+    /** @return array{0: string, 1: string} short description, HTML description */
+    private function description(array $row, array $formats, string $size, array $links): array
+    {
+        $title = e($row['title']);
+        $sub = e($row['subcategory']);
+        $fmt = $formats ? implode(', ', $formats) : 'the original files';
+        $files = (int) $row['files'];
+        $fileWord = $files === 1 ? 'file' : 'files';
+
+        [$short, $intro, $use] = match ($row['category']) {
+            'Tabletop Miniatures' => [
+                "{$row['title']}: 3D-printable tabletop miniature files ({$fmt}) from our {$row['subcategory']} collection, ready for your slicer.",
+                "<strong>{$title}</strong> is a 3D-printable tabletop miniature pack from our {$sub} collection. It contains {$files} {$fileWord} in {$fmt} format, ready to load into your slicer.",
+                'Print on a resin or FDM printer. Check the scale for your game system, and add supports in your slicer if the pack does not include a pre-supported version.',
+            ],
+            'T-Shirt Designs' => [
+                "{$row['title']}: print-ready design files ({$fmt}) for t-shirts, mugs, stickers and other print projects.",
+                "<strong>{$title}</strong> is a print-ready design pack from our {$sub} collection. It contains {$files} {$fileWord} in {$fmt} format for t-shirts, mugs, stickers, signs and other print projects.",
+                'Vector files (SVG, EPS, AI) scale to any size without losing quality and work with cutting machines such as Cricut and Silhouette. PNG files are ready for printing and print-on-demand.',
+            ],
+            default => [
+                "{$row['title']}: {$fmt} graphics for design, craft and print projects.",
+                "<strong>{$title}</strong> is a graphics pack from our {$sub} collection. It contains {$files} {$fileWord} in {$fmt} format.",
+                'Open the files in your design software, or in your cutting machine software for laser and craft projects.',
+            ],
+        };
+
+        $buttons = count($links) > 1
+            ? '<li>Download options: '.e(implode(', ', array_column($links, 'label'))).'</li>'
+            : '';
+
+        $html = "<p>{$intro}</p>"
+            ."<h2>What's included</h2><ul><li>Formats: ".e($fmt)."</li><li>Files: {$files}</li><li>Download size: ".e($size)."</li>{$buttons}</ul>"
+            .'<h2>How to use it</h2><p>'.e($use).'</p>'
+            .'<p>Downloads come as a zip built for you on the spot. Pick a single format to keep the download small.</p>';
+
+        return [$short, $html];
+    }
+
+    private function seoTitle(array $row, array $formats): string
+    {
+        $suffix = match ($row['category']) {
+            'Tabletop Miniatures' => ' – Free STL Miniature',
+            'T-Shirt Designs' => ' – T-Shirt Design Files',
+            default => ' – Free Graphics',
+        };
+        $title = Str::limit($row['title'], 70 - mb_strlen($suffix), '');
+
+        return Str::limit(trim($title).$suffix, 70, '');
+    }
+
+    /** 150–160 characters, no years (house SEO standard). */
+    private function seoDescription(array $row, array $formats): string
+    {
+        $fmt = $formats ? implode(', ', array_slice($formats, 0, 3)) : 'original';
+        $title = Str::limit($row['title'], 60, '');
+        $text = match ($row['category']) {
+            'Tabletop Miniatures' => "Download {$title}, a 3D-printable tabletop miniature in {$fmt} format. Free files for resin and FDM printers, ready for your slicer.",
+            'T-Shirt Designs' => "Download {$title}: print-ready {$fmt} design files for t-shirts, mugs, stickers and cutting machines like Cricut and Silhouette.",
+            default => "Download {$title}: {$fmt} graphics for design, craft, laser cutting and print projects. Free download, ready to use in your favourite software.",
+        };
+        $site = (string) setting('site_name', 'our site');
+        foreach ([" Free to download from {$site}.", ' Updated regularly.', ' Download now.'] as $extra) {
+            if (mb_strlen($text) >= 150) {
+                break;
+            }
+            $text .= $extra;
+        }
+        if (mb_strlen($text) > 160) {
+            $cut = mb_substr($text, 0, 159);
+            $text = rtrim(mb_substr($cut, 0, (int) mb_strrpos($cut, ' ') ?: 159), ' ,.;:-–').'.';
+        }
+        while (mb_strlen($text) < 150) {
+            $text .= ' Free.';
+        }
+
+        return mb_substr($text, 0, 160);
+    }
+
+    private static function humanSize(float $bytes): string
+    {
+        if ($bytes >= 1073741824) {
+            return round($bytes / 1073741824, 1).' GB';
+        }
+        if ($bytes >= 1048576) {
+            return round($bytes / 1048576, 1).' MB';
+        }
+
+        return max(1, (int) round($bytes / 1024)).' KB';
+    }
+}

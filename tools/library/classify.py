@@ -147,7 +147,7 @@ MINI_RULES = [
     ("Historical", ["ww1", "ww2", "wwi", "wwii", "napoleonic", "roman", "romans", "samurai", "sapeurs", "russe",
                     "soviet", "german", "wehrmacht", "us army", "british", "french", "fr", "colonial", "pirates?",
                     "musketeers?", "spartans?", "greek", "egyptian", "medieval knights", "ashigaru", "cowboys?",
-                    "wild west", "dp28", "historical", "flamethrower", "lance flamme"]),
+                    "wild west", "dp28", "historical", "vietnam", "korea", "m113", "sherman", "panzer", "flamethrower", "lance flamme"]),
     ("Sci-Fi", ["sci ?fi", "scifi", "space", "marines?", "cyber", "cyberpunk", "robots?", "androids?", "aliens?",
                 "troopers?", "imperial", "imperator", "korp", "laser", "futuristic", "galactic", "orbital",
                 "mutants?", "post apocalyptic", "commissar", "commisar", "incursor", "drones?", "power armou?r",
@@ -195,13 +195,13 @@ SHIRT_RULES = [
 GRAPHICS_RULES = [
     ("Icons & UI", ["icons?", "buttons?", "xbuttons", "ui", "cartelle", "applicazioni", "folders?", "cursors?",
                     "widgets?", "macos ?x?", "windows", "dock"]),
-    ("Laser Cut & Craft", ["laser", "laser cut", "cnc", "cricut", "silhouette", "papercut", "paper cut", "3d mandala",
+    ("Laser Cut & Craft", ["laser", "laser cut", "router", "cnc", "shadow box", "card holder", "ornaments?", "cricut", "silhouette", "papercut", "paper cut", "3d mandala",
                            "layered"]),
     ("Fonts & Alphabets", ["fonts?", "alphabets?", "letters", "monograms?", "numbers?", "typefaces?"]),
     ("Illustrations & Clip Art", ["illustrations?", "clip ?art", "paintings?", "drawings?", "vectors?", "sketch"]),
 ]
 NOT_A_SHIRT = ["icons?", "buttons?", "xbuttons", "cartelle", "applicazioni", "macos ?x?", "vlc", "media player",
-               "wallpapers?", "cursors?", "widgets?", "ui kit", "laser cut", "cnc", "fonts?", "alphabets?",
+               "wallpapers?", "cursors?", "widgets?", "ui kit", "laser cut", "laser", "router", "cnc", "fonts?", "alphabets?",
                "paintings?", "x ?p ?icandy", "icandy", "skins?", "themes?", "base numbers", "inch"]
 
 # Brand / franchise names: held until Matt decides (same idea as the v2 trademark hold, wider net).
