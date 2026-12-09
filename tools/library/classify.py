@@ -24,6 +24,7 @@ GENERIC = {
     "release", "renders", "preview", "previews", "readme", "source", "vector", "vectors", "bundle",
     "rar archives", "rar", "zip", "split", "unsplit", "merged", "complete", "full", "pack", "set", "inch",
     "base numbers", "t shirt", "t shirts", "tshirt", "tee", "shirt", "shirts", "temp", "test", "edited", "ed",
+    "metric", "inch", "inches", "mm", "laser", "router", "cnc", "dxf&eps", "dxf eps", "old", "svg png",
     "mini", "minis", "table top minis", "tabletop minis", "miniatures", "all miniatures images", "raw", "bundle",
 }
 MONTHS = ("january february march april may june july august september october november december "
@@ -238,6 +239,12 @@ def formats_for(row, category):
     return main[:4], counts
 
 
+VARIANT_WORDS = {"supported", "unsupported", "presupported", "pre", "pre-supported", "laser", "router", "cnc",
+                 "metric", "inch", "inches", "mm", "svg", "png", "eps", "dxf", "pdf", "ai", "jpg", "stl", "obj",
+                 "lys", "chitubox", "old", "new", "v1", "v2", "split", "unsplit", "merged", "hollow", "solid",
+                 "hollowed", "bust", "full", "28mm", "32mm", "35mm", "54mm", "75mm", "dxf&eps", "standard",
+                 "layered", "single", "color", "colour", "black", "white", "mono", "with", "without", "base",
+                 "bases", "parts", "assembled"}
 VARIANT_RE = re.compile(r"(?<![a-z])(pre[ _-]?supported|un[ _-]?supported|supported)(?![a-z])", re.I)
 
 
@@ -289,34 +296,60 @@ def main():
                     "size_mb": r["size_mb"], "formats": " ".join(fmts),
                     "format_counts": " ".join(f"{k}:{v}" for k, v in sorted(counts.items(), key=lambda kv: -kv[1])),
                     "thumb_key": th.get("key", ""), "screenshots": shots, "group": r["group"]})
-    # Same pack found more than once: supported/unsupported copies become one item with a button
-    # per version ("variants"); Drive export parts and repeated copies are merged on disk into
-    # the biggest copy ("merge"). Everything else that only shares a name gets a number.
+    # Same pack name found more than once:
+    #  - Google Drive export parts (-001/-002) of one pack  -> merged on disk into the biggest part
+    #  - identical copies (same file count and size)        -> extra copies skipped as duplicates
+    #  - versions of one design (supported/unsupported, laser/router, metric/inch, file type)
+    #                                                       -> one item, a download button per version
+    #  - otherwise different designs that share a name      -> title gets the folder that tells them apart
     groups = defaultdict(list)
     for o in out:
-        if o["status"] == "ready" or o["status"] == "no image":
+        if o["status"] in ("ready", "no image"):
             groups[(o["category"], o["key"])].append(o)
     for o in out:
-        o["group_id"] = o["id"]; o["role"] = "single"
+        o["group_id"] = o["id"]; o["role"] = "single"; o["variant_label"] = ""
+    drive = re.compile(r"\d{8}T\d{6}Z-\d{3}")
     for (_, _), g in groups.items():
         if len(g) < 2:
             continue
         g.sort(key=lambda o: -float(o["size_mb"] or 0))
         lead = g[0]
-        variants = {o["variant"] for o in g}
-        if len(variants) > 1 and len(variants) == len(g):
-            for o in g:
-                o["group_id"] = lead["id"]; o["role"] = "variant"
-        elif all(re.search(r"\d{8}T\d{6}Z-\d{3}", o["path"]) for o in g) or len({o["path"].split("/")[-1] for o in g}) == 1:
+        if all(drive.search(o["path"]) for o in g) and len({drive.sub("", o["path"]) for o in g}) == 1:
             for o in g:
                 o["group_id"] = lead["id"]; o["role"] = "merge"
-        else:
-            for i, o in enumerate(g[1:], 2):
-                o["title"] = f"{o['title']} {i}"
+            continue
+        same = all(o["files"] == lead["files"] and abs(float(o["size_mb"] or 0) - float(lead["size_mb"] or 0))
+                   <= 0.02 * max(1.0, float(lead["size_mb"] or 0)) for o in g)
+        if same:
+            for o in g[1:]:
+                o["status"] = f"duplicate of {lead['id']}"
+            continue
+        parts = [o["path"].split("/") for o in g]
+        pre = 0
+        while all(len(p) > pre for p in parts) and len({p[pre] for p in parts}) == 1:
+            pre += 1
+        suf = 0
+        while all(len(p) - suf > pre for p in parts) and len({p[len(p) - 1 - suf] for p in parts}) == 1:
+            suf += 1
+        diffs = [[clean(x) for x in p[pre:len(p) - suf]] for p in parts]
+        words = {w.lower() for d in diffs for x in d for w in re.split(r"[ ·&,]+", x) if w}
+        if words and words <= VARIANT_WORDS and len({tuple(d) for d in diffs}) == len(g):
+            for o, d in zip(g, diffs):
+                o["group_id"] = lead["id"]; o["role"] = "variant"
+                o["variant_label"] = " · ".join(x for x in d if x) or "Standard"
+            continue
+        for i, (o, d) in enumerate(zip(g, diffs), 1):
+            tell = next((x for x in reversed(d) if x and not generic(x) and x.lower() not in o["title"].lower()), "")
+            o["title"] = f"{o['title']} – {tell}" if tell else (o["title"] if i == 1 else f"{o['title']} {i}")
+    seen = defaultdict(int)
     for o in out:
-        if o["role"] == "variant" or o["role"] == "merge":
-            if o["group_id"] != o["id"]:
-                o["status"] = f"{o['role']} of {o['group_id']}"
+        if o["status"] in ("ready", "no image") and o["group_id"] == o["id"]:
+            k = (o["category"], o["title"].lower()); seen[k] += 1
+            if seen[k] > 1:
+                o["title"] = f"{o['title']} {seen[k]}"
+    for o in out:
+        if o["role"] in ("variant", "merge") and o["group_id"] != o["id"]:
+            o["status"] = f"{o['role']} of {o['group_id']}"
     with open(SCAN / "items_v3.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0].keys()))
         w.writeheader(); w.writerows(out)
