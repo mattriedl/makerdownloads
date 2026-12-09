@@ -33,6 +33,13 @@ MONTH_RE = "|".join(MONTHS)
 SMALL = {"a", "an", "and", "as", "at", "by", "for", "from", "in", "of", "on", "or", "the", "to", "with", "vs"}
 
 
+NOISE_WORDS = {"t", "shirt", "shirts", "tshirt", "tee", "tees", "design", "designs", "formats", "format", "and", "ai",
+               "eps", "cdr", "svg", "png", "pdf", "dxf", "jpg", "psd", "collection", "files", "file", "bundle",
+               "pack", "vector", "vectors", "set", "editable", "magnificent", "premium", "high", "quality", "hq",
+               "best", "top", "mega", "giga", "super", "big", "new", "of", "the", "for", "in", "with", "ready",
+               "print", "printable", "graphics", "graphic", "000", "100", "1000"}
+
+
 def split_camel(s):
     s = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", s)
     return re.sub(r"(?<=[A-Z])(?=[A-Z][a-z])", " ", s)
@@ -67,7 +74,9 @@ def generic(t):
     l = t.lower().strip()
     return (not l or len(l) < 3 or l in GENERIC or re.fullmatch(r"mini \(?\d+\)?", l)
             or re.fullmatch(rf"({MONTH_RE})( \d+)?", l) or re.fullmatch(r"[\d .()-]+", l)
-            or re.fullmatch(r"(part|vol|volume|set|pack) ?\d+", l))
+            or re.fullmatch(r"(part|vol|volume|set|pack) ?\d+", l)
+            or re.fullmatch(r"[a-z]{0,3}\d{5,}", l)
+            or all(w in NOISE_WORDS for w in re.split(r"[^a-z0-9']+", l) if w and not w.isdigit()))
 
 
 def subfolder_names(path, limit=40):
@@ -354,6 +363,7 @@ def main():
             continue
         for i, (o, d) in enumerate(zip(g, diffs), 1):
             tell = next((x for x in reversed(d) if meaningful_tell(x, o["title"])), "")
+            tell = "" if tell and all(w in NOISE_WORDS for w in re.split(r"[^a-z0-9']+", tell.lower()) if w) else tell
             o["title"] = f"{o['title']} – {tell}" if tell else (o["title"] if i == 1 else f"{o['title']} {i}")
     seen = defaultdict(int)
     for o in out:
