@@ -198,6 +198,10 @@ class LinksAndFilesTest extends TestCase
         $this->assertSame('solid sword', $zip->getFromName('parts/sword.stl'));
         $zip->close();
 
+        // Sub-folders that are their own items can be left out.
+        $stl->update(['exclude_paths' => "parts\n"]);
+        $this->assertSame(['goblin.stl'], array_values($stl->fresh()->folderFiles()));
+
         // A single file (an archive kept packed, say) is sent as it is.
         $single = ItemLink::create(['item_id' => $this->item->id, 'type' => ItemLink::TYPE_FOLDER, 'file_path' => 'Packs/Goblins/goblin.obj']);
         $go = URL::temporarySignedRoute('items.go', now()->addMinutes(5), ['item' => $this->item, 'link' => $single]);

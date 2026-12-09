@@ -84,6 +84,15 @@ class ItemLink extends Model
         )));
     }
 
+    /** Sub-folders/files (relative to the link's folder) left out of the download. */
+    public function excludeList(): array
+    {
+        return array_values(array_filter(array_map(
+            fn ($p) => trim(str_replace('\\', '/', trim($p)), '/'),
+            preg_split('/\R/', (string) $this->exclude_paths) ?: []
+        )));
+    }
+
     /**
      * Absolute path of the folder (or single file) this link serves, or null when it is missing
      * or would point outside the library root.
@@ -116,10 +125,18 @@ class ItemLink extends Model
         }
         $formats = $this->formatList();
         $skip = array_map('strtolower', (array) config('downloads.skip_files', []));
+        $exclude = array_flip($this->excludeList());
         $files = [];
-        $iterator = new \RecursiveIteratorIterator(
-            new \RecursiveDirectoryIterator($base, \FilesystemIterator::SKIP_DOTS)
-        );
+        $dir = new \RecursiveDirectoryIterator($base, \FilesystemIterator::SKIP_DOTS);
+        $filter = new \RecursiveCallbackFilterIterator($dir, function (\SplFileInfo $f) use ($base, $exclude) {
+            if ($exclude === []) {
+                return true;
+            }
+            $rel = str_replace(DIRECTORY_SEPARATOR, '/', substr($f->getPathname(), strlen($base) + 1));
+
+            return ! isset($exclude[$rel]);
+        });
+        $iterator = new \RecursiveIteratorIterator($filter);
         foreach ($iterator as $file) {
             /** @var \SplFileInfo $file */
             $name = $file->getFilename();

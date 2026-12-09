@@ -102,6 +102,13 @@ class ItemForm
                                         ->visible(fn (Get $get) => $get('type') === ItemLink::TYPE_FOLDER)
                                         ->maxLength(255)
                                         ->columnSpan(2),
+                                    Textarea::make('exclude_paths')
+                                        ->label('Leave out')
+                                        ->rows(2)
+                                        ->placeholder('One sub-folder per line, e.g. Bonus/Old versions')
+                                        ->helperText('Sub-folders of the library folder that are not part of this download (for example ones that are separate items).')
+                                        ->visible(fn (Get $get) => $get('type') === ItemLink::TYPE_FOLDER)
+                                        ->columnSpanFull(),
                                     FileUpload::make('file_path')
                                         ->label('File')
                                         ->disk('local')
@@ -239,6 +246,7 @@ class ItemForm
             $data['file_path'] = trim((string) ($data['folder_path'] ?? ''), '/');
         } else {
             $data['formats'] = null;
+            $data['exclude_paths'] = null;
         }
         unset($data['folder_path']);
 
