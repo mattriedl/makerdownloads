@@ -278,7 +278,7 @@ class LibraryImport extends Command
             $disk->delete($path);
         }
         $item->screenshots()->delete();
-        $item->forceFill(['thumbnail' => null])->saveQuietly();
+        $item->forceFill(['thumbnail' => null])->save();
         $this->attachImages($item, $key);
     }
 
@@ -295,7 +295,7 @@ class LibraryImport extends Command
         if (is_file("{$dir}/thumb.webp")) {
             $path = 'items/library/'.$named("{$dir}/thumb.webp", $item->slug);
             $disk->put($path, file_get_contents("{$dir}/thumb.webp"));
-            $item->forceFill(['thumbnail' => $path])->saveQuietly();
+            $item->forceFill(['thumbnail' => $path])->save(); // save() also clears the cached homepage/sidebar lists
         }
         for ($n = 1; $n <= 4; $n++) {
             if (is_file("{$dir}/shot{$n}.webp")) {
