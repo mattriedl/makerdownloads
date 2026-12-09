@@ -111,6 +111,13 @@ class LibraryImportTest extends TestCase
 
         $this->import()->assertSuccessful();
         $this->import()->expectsOutputToContain('2 already imported')->assertSuccessful();
+
+        // New images for an imported pack replace the old ones.
+        file_put_contents("{$this->root}/Thumbs/k1/thumb.webp", 'new-webp');
+        $this->import(['--refresh-images' => true])->expectsOutputToContain('images refreshed on 2')->assertSuccessful();
+        $goblins = Item::where('title', 'Goblins')->firstOrFail();
+        $this->assertSame('new-webp', Storage::disk('public')->get($goblins->thumbnail));
+        $this->assertSame(1, $goblins->screenshots()->count());
         $this->assertSame(2, Item::count());
         $this->assertSame(5, ItemLink::count());
     }

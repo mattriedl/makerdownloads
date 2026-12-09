@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Item;
 use App\Models\ItemLink;
 use App\Models\Tag;
+use App\Support\Images;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -30,6 +31,7 @@ class LibraryImport extends Command
         {--category= : Only packs in this top category (e.g. "Tabletop Miniatures")}
         {--with-no-image : Also import packs that have no thumbnail}
         {--ids= : Only these classifier ids (comma separated)}
+        {--refresh-images : For packs already imported, replace the thumbnail and screenshots with the current ones}
         {--dry-run : Show what would be created without saving anything}';
 
     protected $description = 'Create draft items from the classified download library (makerdownloads.com)';
@@ -83,8 +85,13 @@ class LibraryImport extends Command
                 || ($this->option('category') && $row['category'] !== $this->option('category'))) {
                 continue;
             }
-            if (ItemLink::where('type', ItemLink::TYPE_FOLDER)->where('file_path', $row['path'])->exists()) {
+            $existing = ItemLink::where('type', ItemLink::TYPE_FOLDER)->where('file_path', $row['path'])->first();
+            if ($existing) {
                 $skipped++;
+                if ($this->option('refresh-images') && ! $dry && $existing->item) {
+                    $this->refreshImages($existing->item, $row['thumb_key']);
+                    $refreshed = ($refreshed ?? 0) + 1;
+                }
 
                 continue;
             }
@@ -110,7 +117,8 @@ class LibraryImport extends Command
             $this->line("Created #{$row['id']}: {$row['title']}");
         }
 
-        $this->info(($dry ? 'Would create' : 'Created')." {$created} draft(s); {$skipped} already imported.");
+        $this->info(($dry ? 'Would create' : 'Created')." {$created} draft(s); {$skipped} already imported"
+            .(isset($refreshed) ? ", images refreshed on {$refreshed}" : '').'.');
 
         return self::SUCCESS;
     }
@@ -259,6 +267,19 @@ class LibraryImport extends Command
         );
 
         return Category::firstOrCreate(['name' => $childName, 'parent_id' => $parent->id], ['is_active' => true]);
+    }
+
+    private function refreshImages(Item $item, string $key): void
+    {
+        $disk = Storage::disk('public');
+        $old = array_filter(array_merge([$item->thumbnail], $item->screenshots()->pluck('path')->all()));
+        foreach ($old as $path) {
+            Images::forget($path);                                       // resized copies would stay stale
+            $disk->delete($path);
+        }
+        $item->screenshots()->delete();
+        $item->forceFill(['thumbnail' => null])->saveQuietly();
+        $this->attachImages($item, $key);
     }
 
     private function attachImages(Item $item, string $key): void
