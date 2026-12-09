@@ -330,6 +330,7 @@ def strip_variant(x):
 
 
 def variant_label(words):
+    words = list(dict.fromkeys(words))                                    # "supported · supported" -> once
     label = " · ".join(w.capitalize() for w in words)
     return (label.replace("Pre · Supported", "Pre-supported").replace("Un · Supported", "Unsupported")
             or "Standard")

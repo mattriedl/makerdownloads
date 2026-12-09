@@ -153,6 +153,17 @@ class LibraryImport extends Command
                 $label = $merge ? 'Part '.($i + 1) : ($src['variant_label'] ?: 'Standard');
                 $links[] = ['label' => $label, 'path' => $src['path'], 'formats' => null];
             }
+            if (! $merge) {
+                // "Standard" next to a supported version is the unsupported one; buttons in name order.
+                $labels = array_column($links, 'label');
+                if (preg_grep('/supported/i', $labels)) {
+                    foreach ($links as &$l) {
+                        $l['label'] = $l['label'] === 'Standard' ? 'Unsupported' : $l['label'];
+                    }
+                    unset($l);
+                }
+                usort($links, fn ($a, $b) => strnatcasecmp($a['label'], $b['label']));
+            }
         } else {
             $formats = array_values(array_filter(explode(' ', $row['formats'])));
             if (count($formats) > 1) {
