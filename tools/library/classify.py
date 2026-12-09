@@ -1,0 +1,334 @@
+#!/usr/bin/env python3
+"""Turn the scanned pack list (items_v2.csv + thumbs.csv) into a site-ready list (items_v3.csv):
+clean titles (no years, no junk), a subcategory for every pack, non-shirt graphics moved to their
+own category, a wider trademark net, and the download buttons each pack should get.
+
+Only rows marked ready in items_v2 are considered. Output status:
+  ready       -> can be imported as a draft
+  no image    -> ready but has no thumbnail (imported last, or skipped)
+  HOLD (...)  -> trademark / brand name: needs a decision first
+"""
+import csv, os, re, sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+LIB = Path("/srv/library")
+SCAN = LIB / "_scan"
+
+# ---------------------------------------------------------------- titles
+GENERIC = {
+    "stl", "stls", "stl files", "supported", "unsupported", "presupported", "pre supported", "pre-supported",
+    "files", "file", "graphic", "graphics", "design", "designs", "images", "image", "png", "svg", "eps", "ai",
+    "pdf", "psd", "jpg", "dxf", "obj", "lys", "chitubox", "print", "prints", "models", "model", "parts",
+    "new folder", "folder", "misc", "other", "others", "extra", "extras", "bonus", "base", "bases",
+    "release", "renders", "preview", "previews", "readme", "source", "vector", "vectors", "bundle",
+    "rar archives", "rar", "zip", "split", "unsplit", "merged", "complete", "full", "pack", "set", "inch",
+    "base numbers", "t shirt", "t shirts", "tshirt", "tee", "shirt", "shirts", "temp", "test", "edited", "ed",
+    "mini", "minis", "table top minis", "tabletop minis", "miniatures", "all miniatures images", "raw", "bundle",
+}
+MONTHS = ("january february march april may june july august september october november december "
+          "jan feb mar apr jun jul aug sep sept oct nov dec dic ene").split()
+MONTH_RE = "|".join(MONTHS)
+SMALL = {"a", "an", "and", "as", "at", "by", "for", "from", "in", "of", "on", "or", "the", "to", "with", "vs"}
+
+
+def split_camel(s):
+    s = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", s)
+    return re.sub(r"(?<=[A-Z])(?=[A-Z][a-z])", " ", s)
+
+
+def clean(t):
+    t = re.sub(r"-?\d{8}T\d{6}Z-\d{3}", "", t)                  # Google Drive export suffix
+    t = re.sub(r"\.(rar|7z|zip)$", "", t, flags=re.I)
+    t = re.sub(r"^(coming soon|new|wip|old)\s*[-:]\s*", "", t, flags=re.I)
+    t = re.sub(r"^\d{5,}[-_ ]+", "", t)                        # 1421006-reggae
+    t = re.sub(r"^\d{1,3}[ ._-]+(?=[A-Za-z])", "", t)          # 02 Butcher, 877 Mortis
+    t = re.sub(r"(\w) S[ _]DAY\b", r"\1's Day", t, flags=re.I)        # FATHER S DAY
+    t = t.replace("_", " ").replace("+", " ")
+    t = re.sub(r"(?<=\w)-(?=\w)", " ", t)
+    t = split_camel(t)
+    t = re.sub(r"\b(19|20)\d{2}[-_. ]?(0[1-9]|1[0-2])\b", " ", t)  # 2021-04
+    t = re.sub(rf"\b({MONTH_RE})\.?\s*(19|20)?\d{{2,4}}\b", " ", t, flags=re.I)  # March 2020, Dic2020
+    t = re.sub(r"\b(19|20)\d{2}\b", " ", t)                     # bare years
+    t = re.sub(r"\b(pre[- ]?)?(un)?supported\b", " ", t, flags=re.I)
+    t = re.sub(r"\b(planet ?stl|stl miniatures|stls?)\b", " ", t, flags=re.I)
+    t = re.sub(r"\(\s*\d+\s*\)", " ", t)                        # FATHER S DAY (6)
+    t = re.sub(r"\s+", " ", t).strip(" -–_.,:;&")
+    t = re.sub(r"\b(Tee|T Shirt|Tshirt)\s*(Bundle|Designs?)\s*\d*$", r"T-Shirt Designs", t, flags=re.I)
+    if t and (t.islower() or t.isupper() or sum(w[:1].isupper() for w in t.split()) < len(t.split()) / 2):
+        words = t.lower().split()
+        t = " ".join(w if (i and w in SMALL) else w[:1].upper() + w[1:] for i, w in enumerate(words))
+    return t.strip()
+
+
+def generic(t):
+    l = t.lower().strip()
+    return (not l or len(l) < 3 or l in GENERIC or re.fullmatch(r"mini \(?\d+\)?", l)
+            or re.fullmatch(rf"({MONTH_RE})( \d+)?", l) or re.fullmatch(r"[\d .()-]+", l)
+            or re.fullmatch(r"(part|vol|volume|set|pack) ?\d+", l))
+
+
+def subfolder_names(path, limit=40):
+    """Meaningful sub-folder names one or two levels down (for packs whose own name says nothing)."""
+    out = []
+    base = LIB / path
+    try:
+        for d in sorted(base.iterdir()):
+            if d.is_dir() and not d.name.startswith((".", "__")):
+                c = clean(d.name)
+                if generic(c):
+                    for d2 in sorted(d.iterdir()) if d.is_dir() else []:
+                        if d2.is_dir() and not generic(clean(d2.name)):
+                            out.append(clean(d2.name))
+                else:
+                    out.append(c)
+            if len(out) >= limit:
+                break
+    except OSError:
+        pass
+    seen, uniq = set(), []
+    for n in out:
+        if n.lower() not in seen:
+            seen.add(n.lower()); uniq.append(n)
+    return uniq
+
+
+def file_stems(path, limit=200):
+    names = []
+    for dp, dn, fn in os.walk(LIB / path):
+        for f in fn:
+            names.append(Path(f).stem)
+        if len(names) >= limit:
+            break
+    return names
+
+
+def best_title(row):
+    raw = row["title"]
+    t = clean(raw)
+    if not generic(t):
+        return t, "name"
+    parts = row["path"].split("/")[1:]                         # drop the library root
+    for p in reversed(parts[:-1]):
+        c = clean(p)
+        if not generic(c) and c.lower() not in ("tabletop & miniatures", "tabletop miniatures"):
+            sub = subfolder_names(row["path"], 3)
+            return (f"{c} – {sub[0]}" if sub and len(f"{c} – {sub[0]}") <= 60 else c), "parent"
+    sub = subfolder_names(row["path"])
+    if sub:
+        if len(sub) == 1:
+            return sub[0], "subfolder"
+        two = f"{sub[0]} & {sub[1]}"
+        return (two + (" and More" if len(sub) > 2 else "")), "subfolders"
+    stems = Counter(clean(s) for s in file_stems(row["path"]) if not generic(clean(s)))
+    if stems:
+        return stems.most_common(1)[0][0], "files"
+    return t or raw, "fallback"
+
+
+# ---------------------------------------------------------------- categories
+def has(text, words):
+    return any(re.search(rf"(?<![a-z]){w}(?![a-z])", text) for w in words)
+
+
+MINI_RULES = [
+    ("Bases", ["base", "bases", "basing", "base toppers?"]),
+    ("Terrain & Scenery", ["terrain", "scenery", "tiles?", "buildings?", "house", "houses", "towers?", "walls?",
+                           "ruins?", "bridges?", "dungeons?", "tavern", "castle", "fort", "fortress", "trees?",
+                           "rocks?", "platforms?", "geysers?", "modular", "crates?", "barrels?", "props", "furniture",
+                           "village", "temple", "gates?", "fences?", "statues?", "galleon", "market", "shop",
+                           "farm", "camp", "cave", "mine", "mining", "outpost", "bunker", "barricades?", "scatter",
+                           "countryside", "savanna", "desert", "swamp", "jungle", "forest", "graveyard", "altar",
+                           "ship", "boat", "throne", "pillars?", "stairs", "doors?", "well", "wagon"]),
+    ("Vehicles & Mechs", ["tank", "tankk", "vehicles?", "mechs?", "walker", "warwalker", "truck", "car", "jeep",
+                          "aircraft", "plane", "bike", "dropship", "apc", "artillery", "cannon"]),
+    ("Historical", ["ww1", "ww2", "wwi", "wwii", "napoleonic", "roman", "romans", "samurai", "sapeurs", "russe",
+                    "soviet", "german", "wehrmacht", "us army", "british", "french", "fr", "colonial", "pirates?",
+                    "musketeers?", "spartans?", "greek", "egyptian", "medieval knights", "ashigaru", "cowboys?",
+                    "wild west", "dp28", "historical", "flamethrower", "lance flamme"]),
+    ("Sci-Fi", ["sci ?fi", "scifi", "space", "marines?", "cyber", "cyberpunk", "robots?", "androids?", "aliens?",
+                "troopers?", "imperial", "imperator", "korp", "laser", "futuristic", "galactic", "orbital",
+                "mutants?", "post apocalyptic", "commissar", "commisar", "incursor", "drones?", "power armou?r",
+                "sentinel", "battlesuit", "clone"]),
+    ("Monsters & Creatures", ["dragons?", "demons?", "demonic", "beasts?", "monsters?", "creatures?", "hounds?",
+                              "hellhound", "flamehound", "trolls?", "ogres?", "giants?", "zombies?", "skeletons?",
+                              "undead", "spiders?", "wolf", "wolves", "werewolf", "werewolves", "golems?", "hydra",
+                              "scarabs?", "fungi", "worms?", "kraken", "wyverns?", "griffons?", "basilisk", "chimera",
+                              "minotaurs?", "elementals?", "vampires?", "ghouls?", "ghosts?", "liches?", "wraiths?",
+                              "abominations?", "horrors?", "tentacles?", "insects?", "rats?", "bears?", "dinosaurs?",
+                              "raptors?", "serpents?", "snakes?", "beholders?", "slimes?", "mimics?", "harpy",
+                              "harpies", "gargoyles?", "imps?", "devils?", "fiends?", "goblins?", "orcs?", "kobolds?"]),
+]
+SHIRT_RULES = [
+    ("Holidays", ["christmas", "xmas", "halloween", "easter", "valentines?", "thanksgiving", "st patrick",
+                  "patricks", "new year", "4th of july", "independence", "snowman", "santa", "hanukkah",
+                  "holiday", "holidays", "spooky", "pumpkin", "witch", "cinco de mayo", "memorial day"]),
+    ("Family & Occasions", ["mom", "moms", "mother", "mothers", "mama", "dad", "dads", "father", "fathers",
+                            "papa", "grandma", "grandpa", "family", "baby", "kids", "sister", "brother", "wife",
+                            "husband", "baptism", "communion", "confirmation", "wedding", "bride", "birthday",
+                            "school", "teacher", "graduation", "girls?", "boys?", "love"]),
+    ("Animals & Pets", ["dogs?", "dogloversbundle", "dog lovers", "cats?", "horses?", "animals?", "pets?", "birds?",
+                        "wolf", "bears?", "lions?", "tigers?", "deer", "owls?", "eagles?", "unicorns?", "puppy",
+                        "kitten", "paw", "chicken", "cow"]),
+    ("Music", ["music", "hip ?hop", "rock", "reggae", "country music", "bands?", "dj", "guitar", "rap", "rapper",
+               "jazz", "metal", "punk", "concert", "vinyl", "hiphop"]),
+    ("Sports & Outdoors", ["sports?", "football", "soccer", "basketball", "baseball", "golf", "hunting", "hunter",
+                           "fishing", "camping", "gym", "fitness", "hiking", "outdoors?", "mountains?", "surf",
+                           "surfing", "skate", "bikers?", "motocross", "racing", "boxing", "yoga", "run",
+                           "running", "adventure", "beach", "summer"]),
+    ("Jobs & Hobbies", ["nurse", "nursing", "doctor", "trucker", "truck driver", "firefighter", "police", "mechanic",
+                        "gamer", "gaming", "coffee", "beer", "wine", "engineer", "farmer", "chef", "cooking",
+                        "teacher", "veteran", "military", "army", "electrician", "plumber", "welder", "lineman"]),
+    ("Vintage & Retro", ["vintage", "retro", "old school", "classic", "80s", "90s", "70s", "grunge", "distressed"]),
+    ("Mandala & Patterns", ["mandalas?", "patterns?", "ornaments?", "floral", "flowers?", "zentangle", "paisley",
+                            "geometric"]),
+    ("Funny & Sayings", ["funny", "humor", "humour", "quotes?", "sayings?", "sarcastic", "sarcasm", "jokes?", "puns?",
+                         "slogans?", "typography", "lettering", "motivational", "inspirational"]),
+    ("Places & Culture", ["usa", "america", "american", "spain", "mexico", "mexican", "italy", "texas", "california",
+                          "city", "cities", "travel", "world", "countries", "country", "flag", "flags", "latino",
+                          "estampas", "irish", "african", "japan", "japanese", "street art", "graffiti"]),
+    ("Skulls & Dark Art", ["skulls?", "skeletons?", "death", "reaper", "gothic", "dark", "demon", "horror", "zombies?",
+                           "tattoo", "biker"]),
+]
+GRAPHICS_RULES = [
+    ("Icons & UI", ["icons?", "buttons?", "xbuttons", "ui", "cartelle", "applicazioni", "folders?", "cursors?",
+                    "widgets?", "macos ?x?", "windows", "dock"]),
+    ("Laser Cut & Craft", ["laser", "laser cut", "cnc", "cricut", "silhouette", "papercut", "paper cut", "3d mandala",
+                           "layered"]),
+    ("Fonts & Alphabets", ["fonts?", "alphabets?", "letters", "monograms?", "numbers?", "typefaces?"]),
+    ("Illustrations & Clip Art", ["illustrations?", "clip ?art", "paintings?", "drawings?", "vectors?", "sketch"]),
+]
+NOT_A_SHIRT = ["icons?", "buttons?", "xbuttons", "cartelle", "applicazioni", "macos ?x?", "vlc", "media player",
+               "wallpapers?", "cursors?", "widgets?", "ui kit", "laser cut", "cnc", "fonts?", "alphabets?",
+               "paintings?", "x ?p ?icandy", "icandy", "skins?", "themes?", "base numbers", "inch"]
+
+# Brand / franchise names: held until Matt decides (same idea as the v2 trademark hold, wider net).
+TRADEMARKS = ["warhammer", "40k", "eldar", "aeldari", "space marines?", "sisters of battle", "necrons?", "tau",
+              "orks", "age of sigmar", "games workshop", "disney", "mickey", "minnie", "pixar", "frozen", "marvel",
+              "avengers", "spider ?man", "spiderman", "batman", "superman", "justice league", "dc comics", "star wars",
+              "mandalorian", "yoda", "jedi", "sith", "stormtroopers?", "pokemon", "pikachu", "nintendo", "mario",
+              "zelda", "harry potter", "hogwarts", "lord of the rings", "lotr", "hobbit", "game of thrones", "nfl",
+              "nba", "mlb", "nhl", "nike", "adidas", "coca ?cola", "harley", "simpsons", "looney", "bugs bunny",
+              "scooby", "garfield", "sponge ?bob", "lion king", "beatles", "k ?pop", "bts", "mind ?flayers?",
+              "beholders?", "dungeons (and|&) dragons", "d&d", "vlc", "apple", "macos ?x?", "windows xp",
+              "playstation", "xbox", "fortnite", "minecraft", "among us", "transformers", "power rangers",
+              "teenage mutant", "tmnt", "ghostbusters", "jurassic", "godzilla", "alien vs", "predator", "terminator",
+              "doctor who", "star trek", "halo", "fallout", "witcher", "dark souls", "elden ring", "diablo",
+              "world of warcraft", "warcraft", "overwatch", "league of legends", "one piece", "naruto",
+              "dragon ?ball", "attack on titan", "demon slayer", "my little pony", "barbie", "hello kitty",
+              "sesame street", "peppa", "paw patrol", "bluey", "grinch", "snoopy", "peanuts"]
+
+THREE_D = ["stl", "obj", "3mf", "lys", "ctb", "chitubox", "blend", "fbx", "ztl", "step", "stp", "gcode"]
+DESIGN = ["svg", "png", "eps", "ai", "pdf", "psd", "dxf", "cdr", "jpg", "jpeg", "tif", "tiff", "webp"]
+ARCHIVE = ["rar", "7z", "zip"]
+IGNORE = {"txt", "url", "html", "htm", "db", "ini", "nfo", "ds_store", "jfif", "gif", "doc", "docx", "rtf", "lnk",
+          "md", "json", "xml", "log", "torrent", "exe", "bat"}
+
+
+def formats_for(row, category):
+    counts = {}
+    for tok in (row.get("download_formats") or "").split():
+        ext, _, n = tok.partition(":")
+        counts[ext.lower()] = int(n or 0)
+    if category == "Tabletop Miniatures":
+        main = [e for e in THREE_D + ARCHIVE if counts.get(e)]
+    else:
+        main = [e for e in DESIGN + ARCHIVE if counts.get(e)]
+    main.sort(key=lambda e: -counts[e])
+    return main[:4], counts
+
+
+VARIANT_RE = re.compile(r"(?<![a-z])(pre[ _-]?supported|un[ _-]?supported|supported)(?![a-z])", re.I)
+
+
+def variant_of(row):
+    m = VARIANT_RE.findall(row["path"].split("/")[-1]) or VARIANT_RE.findall(row["path"])
+    if not m:
+        return ""
+    v = re.sub(r"[ _-]", "", m[-1].lower())
+    return {"presupported": "Pre-supported", "unsupported": "Unsupported", "supported": "Supported"}[v]
+
+
+def classify(row):
+    title, how = best_title(row)
+    text = " " + " ".join([title, row["title"], row["path"]]).lower().replace("_", " ").replace("-", " ") + " "
+    status = "ready"
+    if "250000+ fonts, svgs & icons" in row["path"].lower():
+        status = "HOLD (license: old icon & font collection)"
+    hold = None if status != "ready" else next((w for w in TRADEMARKS if has(text, [w])), None)
+    if hold:
+        status = f"HOLD (trademark: {re.sub(r'[^a-z0-9& ]', '', hold)})"
+    cat = row["category"]
+    if cat == "Tabletop Miniatures":
+        sub = next((n for n, words in MINI_RULES if has(text, words)), "Fantasy Heroes & NPCs")
+    else:
+        if has(text, NOT_A_SHIRT):
+            cat = "Graphics & Icons"
+            sub = next((n for n, words in GRAPHICS_RULES if has(text, words)), "Illustrations & Clip Art")
+        else:
+            cat = "T-Shirt Designs"
+            sub = next((n for n, words in SHIRT_RULES if has(text, words)), "Illustrations & Art")
+    fmts, counts = formats_for(row, cat)
+    return title, how, cat, sub, status, fmts, counts
+
+
+def main():
+    thumbs = {r["path"]: r for r in csv.DictReader(open(SCAN / "thumbs.csv", encoding="utf-8-sig"))}
+    rows = [r for r in csv.DictReader(open(SCAN / "items_v2.csv", encoding="utf-8-sig")) if r["status"] == "ready"]
+    out = []
+    for r in rows:
+        title, how, cat, sub, status, fmts, counts = classify(r)
+        th = thumbs.get(r["path"], {})
+        shots = int(th.get("screenshots") or 0)
+        if not fmts:
+            status = "skip (no usable files)"
+        elif status == "ready" and (not th or th.get("source") == "NO IMAGE"):
+            status = "no image"
+        out.append({"id": r["id"], "status": status, "key": title.lower(), "variant": variant_of(r), "category": cat, "subcategory": sub, "title": title,
+                    "title_from": how, "original": r["title"], "path": r["path"], "files": r["files"],
+                    "size_mb": r["size_mb"], "formats": " ".join(fmts),
+                    "format_counts": " ".join(f"{k}:{v}" for k, v in sorted(counts.items(), key=lambda kv: -kv[1])),
+                    "thumb_key": th.get("key", ""), "screenshots": shots, "group": r["group"]})
+    # Same pack found more than once: supported/unsupported copies become one item with a button
+    # per version ("variants"); Drive export parts and repeated copies are merged on disk into
+    # the biggest copy ("merge"). Everything else that only shares a name gets a number.
+    groups = defaultdict(list)
+    for o in out:
+        if o["status"] == "ready" or o["status"] == "no image":
+            groups[(o["category"], o["key"])].append(o)
+    for o in out:
+        o["group_id"] = o["id"]; o["role"] = "single"
+    for (_, _), g in groups.items():
+        if len(g) < 2:
+            continue
+        g.sort(key=lambda o: -float(o["size_mb"] or 0))
+        lead = g[0]
+        variants = {o["variant"] for o in g}
+        if len(variants) > 1 and len(variants) == len(g):
+            for o in g:
+                o["group_id"] = lead["id"]; o["role"] = "variant"
+        elif all(re.search(r"\d{8}T\d{6}Z-\d{3}", o["path"]) for o in g) or len({o["path"].split("/")[-1] for o in g}) == 1:
+            for o in g:
+                o["group_id"] = lead["id"]; o["role"] = "merge"
+        else:
+            for i, o in enumerate(g[1:], 2):
+                o["title"] = f"{o['title']} {i}"
+    for o in out:
+        if o["role"] == "variant" or o["role"] == "merge":
+            if o["group_id"] != o["id"]:
+                o["status"] = f"{o['role']} of {o['group_id']}"
+    with open(SCAN / "items_v3.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(out[0].keys()))
+        w.writeheader(); w.writerows(out)
+    print("rows:", len(out))
+    print("status:", Counter(o["status"] if not o["status"].startswith("HOLD") else "HOLD" for o in out))
+    print("holds:", Counter(o["status"] for o in out if o["status"].startswith("HOLD")).most_common(15))
+    for cat in ("Tabletop Miniatures", "T-Shirt Designs", "Graphics & Icons"):
+        print(cat, Counter(o["subcategory"] for o in out if o["category"] == cat and o["status"] == "ready").most_common())
+    print("title source:", Counter(o["title_from"] for o in out))
+    print("no formats:", sum(1 for o in out if not o["formats"]))
+    print("roles:", Counter(o["role"] for o in out))
+
+
+if __name__ == "__main__":
+    main()
