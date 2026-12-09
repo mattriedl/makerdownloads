@@ -1,0 +1,275 @@
+#!/usr/bin/env python3
+"""
+make_thumbs.py - thumbnails and screenshots for every item in items_v2.csv (status "ready").
+
+For each item (key = first 12 chars of sha1 of its library path):
+  /srv/library/_thumbs/<key>/thumb.webp    600x600, the main card image
+  /srv/library/_thumbs/<key>/shot1..4.webp up to 4 screenshots, 1200px wide max
+Sources, in order: preview images already in the pack, PNG/JPG designs, SVG (rsvg-convert),
+EPS/AI/PDF (Ghostscript), DXF (ezdxf), STL (rendered 3D view), and preview images pulled out of
+.rar/.7z files without unpacking the rest. Design packs get a 3x3 contact sheet as the thumbnail.
+Re-runnable: items that already have thumb.webp are skipped (--force to redo all, or
+--redo-source="rendered 3D model" to redo only the ones made from that source).
+Log: stdout. Result list: /srv/library/_scan/thumbs.csv
+"""
+import csv, hashlib, io, os, re, shutil, subprocess, sys, tempfile, time
+from pathlib import Path
+from PIL import Image, ImageOps
+
+Image.MAX_IMAGE_PIXELS = 300_000_000
+LIB = Path("/srv/library"); OUT = LIB / "_thumbs"; OUT.mkdir(exist_ok=True)
+FORCE = "--force" in sys.argv
+REDO = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--redo-source=")), None)
+ONLY = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--limit=")), None)
+RASTER = {"jpg", "jpeg", "png", "webp", "gif", "jfif"}
+VECTOR_GS = {"eps", "ai", "pdf"}
+BG = (255, 255, 255)
+
+
+def ext(p):
+    return p.name.lower().rsplit(".", 1)[-1] if "." in p.name else ""
+
+
+def key_for(path):
+    return hashlib.sha1(path.encode()).hexdigest()[:12]
+
+
+def open_img(p):
+    im = Image.open(p)
+    im.load()
+    if im.mode in ("RGBA", "LA", "P"):
+        im = im.convert("RGBA")
+        bg = Image.new("RGB", im.size, BG); bg.paste(im, mask=im.split()[-1]); return bg
+    return im.convert("RGB")
+
+
+def render(p, tmp):
+    """Return a PIL image for one file, or None."""
+    e = ext(p)
+    try:
+        if e in RASTER:
+            return open_img(p)
+        if e in ("svg", "svgz"):
+            out = tmp / "r.png"
+            subprocess.run(["rsvg-convert", "-w", "800", "-a", "-b", "white", "-o", str(out), str(p)],
+                           check=True, capture_output=True, timeout=60)
+            return open_img(out)
+        if e in VECTOR_GS:
+            out = tmp / "r.png"
+            subprocess.run(["gs", "-q", "-dSAFER", "-dBATCH", "-dNOPAUSE", "-dFirstPage=1", "-dLastPage=1",
+                            "-dEPSCrop", "-sDEVICE=png16m", "-r100", f"-sOutputFile={out}", str(p)],
+                           check=True, capture_output=True, timeout=90)
+            return open_img(out)
+        if e == "dxf":
+            import ezdxf
+            from ezdxf.addons.drawing import matplotlib as dm
+            doc = ezdxf.readfile(str(p))
+            out = tmp / "r.png"
+            dm.qsave(doc.modelspace(), str(out), bg="#FFFFFF", dpi=100)
+            return open_img(out)
+        if e == "stl":
+            return render_stl(p, tmp)
+    except Exception as ex:
+        print(f"    render failed {p.name}: {str(ex)[:120]}", flush=True)
+    return None
+
+
+def render_stl(p, tmp, res=1600):
+    """Solid, shaded view of an STL: every triangle is sampled into a depth buffer (no triangles
+    dropped, so no see-through holes), lit from the upper left, then downsampled for smooth edges."""
+    import numpy as np
+    from stl import mesh
+    if p.stat().st_size > 400_000_000:
+        return None
+    v = mesh.Mesh.from_file(str(p)).vectors.astype(np.float32)          # (N, 3, 3)
+    if len(v) == 0:
+        return None
+    az, el = np.radians(-50), np.radians(20)
+    rz = np.array([[np.cos(az), -np.sin(az), 0], [np.sin(az), np.cos(az), 0], [0, 0, 1]], np.float32)
+    v = v @ rz.T
+    d = np.array([0, np.cos(el), -np.sin(el)], np.float32)                # view direction
+    up = np.array([0, np.sin(el), np.cos(el)], np.float32)
+    sx, sy, dz = v[..., 0], v @ up, v @ d                                 # screen x, screen y, depth
+    mnx, mxx, mny, mxy = sx.min(), sx.max(), sy.min(), sy.max()
+    scale = (res * 0.9) / max(mxx - mnx, mxy - mny, 1e-6)
+    px = (sx - (mnx + mxx) / 2) * scale + res / 2
+    py = res / 2 - (sy - (mny + mxy) / 2) * scale
+    n = np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0])
+    n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
+    light = -d * 0.75 + up * 0.55 + np.array([-0.35, 0, 0], np.float32)
+    light /= np.linalg.norm(light)
+    shade = 0.22 + 0.78 * np.abs(n @ light)                                # two-sided (open meshes)
+    area = 0.5 * np.abs((px[:, 1] - px[:, 0]) * (py[:, 2] - py[:, 0]) - (px[:, 2] - px[:, 0]) * (py[:, 1] - py[:, 0]))
+    k = np.clip(np.ceil(area * 2.5), 1, 600).astype(np.int64)
+    budget = 18_000_000
+    if k.sum() > budget:
+        k = np.maximum(1, (k * budget // k.sum()))
+    idx = np.repeat(np.arange(len(v)), k)
+    rng = np.random.default_rng(0)
+    a, b = rng.random(len(idx), np.float32), rng.random(len(idx), np.float32)
+    flip = a + b > 1
+    a[flip], b[flip] = 1 - a[flip], 1 - b[flip]
+    first = np.concatenate(([0], np.cumsum(k)[:-1]))
+    a[first], b[first] = 1 / 3, 1 / 3                                     # every triangle gets its centre
+    def interp(q):
+        return q[idx, 0] + a * (q[idx, 1] - q[idx, 0]) + b * (q[idx, 2] - q[idx, 0])
+    X = np.clip(interp(px).astype(np.int64), 0, res - 1)
+    Y = np.clip(interp(py).astype(np.int64), 0, res - 1)
+    Z = interp(dz)
+    order = np.argsort(-Z, kind="stable")                                # far first, near last wins
+    pix = (Y * res + X)[order]
+    flat = np.full(res * res, -1.0, np.float32)
+    depth = np.full(res * res, np.inf, np.float32)
+    flat[pix] = shade[idx][order]
+    depth[pix] = Z[order]
+    img, dep = flat.reshape(res, res), depth.reshape(res, res)
+    # A pixel much farther than its nearest neighbour is the back surface showing through a gap
+    # between samples: give it that neighbour's shade. Empty pixels next to the model are filled too.
+    thresh = 0.012 * float(Z.max() - Z.min() or 1)
+    shifts = [(dy, dx) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dy or dx]
+    for _ in range(2):
+        nd = np.stack([np.roll(dep, sh, (0, 1)) for sh in shifts])
+        ni = np.stack([np.roll(img, sh, (0, 1)) for sh in shifts])
+        best = nd.argmin(0)
+        nmin = np.take_along_axis(nd, best[None], 0)[0]
+        nimg = np.take_along_axis(ni, best[None], 0)[0]
+        fix = np.isfinite(nmin) & ((dep > nmin + thresh) | (img < 0))
+        img = np.where(fix, nimg, img)
+        dep = np.where(fix, nmin, dep)
+    base = np.array([0.66, 0.70, 0.78], np.float32)
+    rgb = np.where(img[..., None] < 0, 1.0, img[..., None] * base)
+    im = Image.fromarray((np.clip(rgb, 0, 1) * 255).astype(np.uint8))
+    box = Image.fromarray(((img >= 0) * 255).astype(np.uint8)).getbbox()
+    if box:
+        im = im.crop(box)
+    return fit(im, 800)
+
+
+def from_archive(arch, tmp):
+    """Pull up to 4 preview images out of a .rar/.7z without unpacking the rest."""
+    d = tmp / "arch"; d.mkdir(exist_ok=True)
+    subprocess.run(["7z", "e", "-y", "-p", f"-o{d}", str(arch), "-r", "*.jpg", "*.jpeg", "*.png", "*.webp", "*.jfif"],
+                   capture_output=True, timeout=300)
+    imgs = sorted((x for x in d.iterdir() if x.stat().st_size > 15_000), key=lambda x: -x.stat().st_size)
+    return imgs[:4]
+
+
+def fit(im, w, h=None):
+    h = h or w
+    return ImageOps.pad(im, (w, h), color=BG, method=Image.LANCZOS)
+
+
+def contact_sheet(imgs, size=600, n=3):
+    sheet = Image.new("RGB", (size, size), BG); cell = size // n
+    for i, im in enumerate(imgs[: n * n]):
+        sheet.paste(fit(im, cell - 6), ((i % n) * cell + 3, (i // n) * cell + 3))
+    return sheet
+
+
+def save(im, path, w):
+    im = im.copy(); im.thumbnail((w, w), Image.LANCZOS)
+    im.save(path, "WEBP", quality=82, method=5)
+
+
+def pick_files(root):
+    """Candidate files by priority: real previews, then designs, then models."""
+    prev, designs, models, archives = [], [], [], []
+    if root.is_file():
+        return [], [], [], [root] if ext(root) in ("rar", "7z") else []
+    for dp, dns, fns in os.walk(root):
+        dns[:] = [x for x in dns if x != "__MACOSX"]
+        for f in fns:
+            p = Path(dp) / f
+            if f.startswith("._"):
+                continue
+            e = ext(p)
+            try:
+                size = p.stat().st_size
+            except OSError:
+                continue
+            if e in ("jpg", "jpeg", "webp", "jfif") and size > 15_000:
+                prev.append(p)
+            elif e == "png" and size > 15_000:
+                (prev if re.search(r"preview|mock|cover|thumb|render|promo", f, re.I) else designs).append(p)
+            elif e in ("svg", "svgz", "eps", "ai", "pdf", "dxf"):
+                designs.append(p)
+            elif e == "stl":
+                models.append(p)
+            elif e in ("rar", "7z"):
+                archives.append(p)
+    prev.sort(key=lambda p: -p.stat().st_size)
+    # Supported versions show a forest of supports: render clean (unsupported) files first.
+    supported = lambda p: bool(re.search(r"(?<!un)(?<!un_)(?<!un-)support", str(p), re.I))
+    models.sort(key=lambda p: (supported(p), -p.stat().st_size))
+    return prev, designs, models, archives
+
+
+def main():
+    rows = [r for r in csv.DictReader(open(LIB / "_scan/items_v2.csv", encoding="utf-8-sig")) if r["status"] == "ready"]
+    if ONLY:
+        rows = rows[: int(ONLY)]
+    old = {}
+    if (LIB / "_scan/thumbs.csv").exists():
+        old = {r["path"]: r for r in csv.DictReader(open(LIB / "_scan/thumbs.csv"))}
+    results, t0 = [], time.time()
+    for n, r in enumerate(rows, 1):
+        k = key_for(r["path"]); d = OUT / k; d.mkdir(exist_ok=True)
+        prev_src = old.get(r["path"], {}).get("source", "exists")
+        redo = FORCE or (REDO and prev_src == REDO)
+        if (d / "thumb.webp").exists() and not redo:
+            results.append((r["id"], r["path"], k, prev_src, len(list(d.glob("shot*.webp"))))); continue
+        for f in d.glob("*.webp"):
+            f.unlink()
+        root = LIB / r["path"]
+        tmp = Path(tempfile.mkdtemp(prefix="thumb-"))
+        try:
+            prev, designs, models, archives = pick_files(root)
+            shots, source = [], ""
+            for p in prev[:4]:
+                im = render(p, tmp)
+                if im: shots.append(im)
+            if shots: source = "preview images"
+            if not shots and archives:
+                for p in from_archive(archives[0], tmp):
+                    im = render(p, tmp)
+                    if im: shots.append(im)
+                if shots: source = "images inside archive"
+            design_imgs = []
+            if designs:
+                step = max(1, len(designs) // 9)
+                for p in designs[::step][:9]:
+                    im = render(p, tmp)
+                    if im: design_imgs.append(im)
+            if not shots and models:
+                for p in models[:3]:
+                    im = render(p, tmp)
+                    if im: shots.append(im)
+                if shots: source = "rendered 3D model"
+            if design_imgs and r["category"] == "T-Shirt Designs":
+                thumb = contact_sheet(design_imgs) if len(design_imgs) >= 4 else fit(design_imgs[0], 600)
+                shots = shots[:2] + design_imgs[:4 - min(2, len(shots))]
+                source = source or "rendered designs"
+            elif shots:
+                thumb = fit(shots[0], 600)
+            elif design_imgs:
+                thumb = fit(design_imgs[0], 600); shots = design_imgs[:4]; source = "rendered designs"
+            else:
+                results.append((r["id"], r["path"], k, "NO IMAGE", 0)); continue
+            save(thumb, d / "thumb.webp", 600)
+            for i, s in enumerate(shots[:4], 1):
+                save(s, d / f"shot{i}.webp", 1200)
+            results.append((r["id"], r["path"], k, source, min(4, len(shots))))
+        except Exception as ex:
+            results.append((r["id"], r["path"], k, f"ERROR {str(ex)[:80]}", 0))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+        if n % 25 == 0:
+            print(f"{n}/{len(rows)} items, {time.time() - t0:.0f}s", flush=True)
+    with open(LIB / "_scan/thumbs.csv", "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["id", "path", "key", "source", "screenshots"]); w.writerows(results)
+    from collections import Counter
+    print("Done", len(results), dict(Counter(x[3].split(" ")[0] if x[3].startswith(("ERROR", "NO")) else x[3] for x in results)))
+
+
+if __name__ == "__main__":
+    main()

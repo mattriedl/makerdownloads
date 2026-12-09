@@ -8,3 +8,8 @@ Their working files go to `/srv/library/_scan`.
   unsupported versions and split Drive exports.
 
 The site import itself is `php artisan library:import` (see `app/Console/Commands/LibraryImport.php`).
+- `overrides.csv` — hand corrections applied last by `classify.py`, keyed by library path:
+  `title`, `category`, `subcategory`, `status` (e.g. `skip (...)` or `HOLD (...)`), `join` (path of the
+  pack this one becomes a download option of) and `variant_label` (that button's name). Empty cells
+  leave the value alone.
+- `make_thumbs.py` — thumbnails and screenshots per pack in `/srv/library/_thumbs/<key>/`.

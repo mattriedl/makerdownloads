@@ -149,7 +149,8 @@ MINI_RULES = [
                            "rocks?", "platforms?", "geysers?", "modular", "crates?", "barrels?", "props", "furniture",
                            "village", "temple", "gates?", "fences?", "statues?", "galleon", "market", "shop",
                            "farm", "camp", "cave", "mine", "mining", "outpost", "bunker", "barricades?", "scatter",
-                           "countryside", "savanna", "desert", "swamp", "jungle", "forest", "graveyard", "altar",
+                           "countryside", "savanna", "desert", "axolote", "openlock", "printed scenery", "printable scenery",
+                           "dice towers?", "dhow", "rivers?", "roads?", "field generator", "dungeon tiles", "swamp", "jungle", "forest", "graveyard", "altar",
                            "ship", "boat", "throne", "pillars?", "stairs", "doors?", "well", "wagon"]),
     ("Vehicles & Mechs", ["tank", "tankk", "vehicles?", "mechs?", "walker", "warwalker", "truck", "car", "jeep",
                           "aircraft", "plane", "bike", "dropship", "apc", "artillery", "cannon"]),
@@ -159,7 +160,7 @@ MINI_RULES = [
                     "wild west", "dp28", "historical", "vietnam", "korea", "m113", "sherman", "panzer", "flamethrower", "lance flamme"]),
     ("Sci-Fi", ["sci ?fi", "scifi", "space", "marines?", "cyber", "cyberpunk", "robots?", "androids?", "aliens?",
                 "troopers?", "imperial", "imperator", "korp", "laser", "futuristic", "galactic", "orbital",
-                "mutants?", "post apocalyptic", "commissar", "commisar", "incursor", "drones?", "power armou?r",
+                "mutants?", "post apocalyptic", "alien", "aliens", "mecha", "jrpg", "commissar", "commisar", "incursor", "drones?", "power armou?r",
                 "sentinel", "battlesuit", "clone"]),
     ("Monsters & Creatures", ["dragons?", "demons?", "demonic", "beasts?", "monsters?", "creatures?", "hounds?",
                               "hellhound", "flamehound", "trolls?", "ogres?", "giants?", "zombies?", "skeletons?",
@@ -227,7 +228,10 @@ TRADEMARKS = ["warhammer", "40k", "eldar", "aeldari", "space marines?", "sisters
               "doctor who", "star trek", "halo", "fallout", "witcher", "dark souls", "elden ring", "diablo",
               "world of warcraft", "warcraft", "overwatch", "league of legends", "one piece", "naruto",
               "dragon ?ball", "attack on titan", "demon slayer", "my little pony", "barbie", "hello kitty",
-              "sesame street", "peppa", "paw patrol", "bluey", "grinch", "snoopy", "peanuts"]
+              "sesame street", "peppa", "paw patrol", "bluey", "grinch", "snoopy", "peanuts",
+              "football teams", "football shields", "times brasileiros", "times internacionais", "equipos de f",
+              "escudos", "dibujos animados", "cartoon characters", "cartoons?", "superheroes", "super heroes",
+              "anime", "logos", "loghi", "brands?"]
 
 THREE_D = ["stl", "obj", "3mf", "lys", "ctb", "chitubox", "blend", "fbx", "ztl", "step", "stp", "gcode"]
 DESIGN = ["svg", "png", "eps", "ai", "pdf", "psd", "dxf", "cdr", "jpg", "jpeg", "tif", "tiff", "webp"]
@@ -302,9 +306,136 @@ def meaningful_tell(x, title):
     return bool(rest) and norm(x) not in norm(title) and norm(title) not in norm(x)
 
 
+JUNK = {".ds_store", "thumbs.db", "desktop.ini"}
+DRIVE = re.compile(r"-?\d{8}T\d{6}Z-\d{3}")
+MINI_DIR = re.compile(r"MINI \(\d+\)/")
+OVERRIDES = Path(__file__).with_name("overrides.csv")
+
+
+def live(o):
+    return o["status"] in ("ready", "no image")
+
+
+def own_files(path):
+    try:
+        return any(f.is_file() and f.name.lower() not in JUNK and not f.name.startswith("._")
+                   for f in (LIB / path).iterdir())
+    except OSError:
+        return False
+
+
+def strip_variant(x):
+    toks = [t for t in re.split(r"[^a-z0-9]+", x.lower()) if t]
+    return " ".join(t for t in toks if t not in VARIANT_WORDS), [t for t in toks if t in VARIANT_WORDS]
+
+
+def variant_label(words):
+    label = " · ".join(w.capitalize() for w in words)
+    return (label.replace("Pre · Supported", "Pre-supported").replace("Un · Supported", "Unsupported")
+            or "Standard")
+
+
+def group_packs(out, all_paths):
+    """One site item per real pack:
+      1. collection folders (only other packs inside, no files of their own) are skipped;
+      2. Google Drive export parts (-001/-002), even in different MINI folders, become one item
+         with a button per part;
+      3. exact copies (same folder name, file count and size) are skipped as duplicates;
+      4. same name in a category: versions of one design (supported/unsupported, laser/router,
+         metric/inch ...) become one item with a button per version; different designs get the
+         folder name that tells them apart."""
+    for o in out:
+        o["group_id"] = o["id"]; o["role"] = "single"; o["variant_label"] = ""
+    size = lambda o: float(o["size_mb"] or 0)
+
+    for o in out:
+        if live(o) and any(p.startswith(o["path"] + "/") for p in all_paths) and not own_files(o["path"]):
+            o["status"] = "skip (collection folder)"
+
+    parts = defaultdict(list)
+    for o in out:
+        if live(o) and DRIVE.search(o["path"]):
+            parts[MINI_DIR.sub("", DRIVE.sub("", o["path"]))].append(o)
+    for g in parts.values():
+        if len(g) > 1:
+            g.sort(key=lambda o: -size(o))
+            for o in g:
+                o["group_id"] = g[0]["id"]; o["role"] = "merge"
+
+    copies = defaultdict(list)
+    for o in out:
+        if live(o) and o["role"] == "single":
+            copies[(clean(o["path"].split("/")[-1]).lower(), o["files"], round(size(o)))].append(o)
+    for g in copies.values():
+        if len(g) > 1:
+            g.sort(key=lambda o: (len(o["path"]), o["path"]))
+            for o in g[1:]:
+                o["status"] = f"duplicate of {g[0]['id']}"
+
+    groups = defaultdict(list)
+    for o in out:
+        if live(o) and o["role"] == "single":
+            groups[(o["category"], o["key"])].append(o)
+    for g in groups.values():
+        if len(g) < 2:
+            continue
+        g.sort(key=lambda o: -size(o))
+        paths = [o["path"].split("/") for o in g]
+        pre = 0
+        while all(len(p) > pre for p in paths) and len({p[pre] for p in paths}) == 1:
+            pre += 1
+        suf = 0
+        while all(len(p) - suf > pre for p in paths) and len({p[len(p) - 1 - suf] for p in paths}) == 1:
+            suf += 1
+        diffs = [p[pre:len(p) - suf] for p in paths]
+        norms = {tuple(strip_variant(x)[0] for x in d) for d in diffs}
+        labels = [variant_label([w for x in d for w in strip_variant(x)[1]]) for d in diffs]
+        if len(norms) == 1 and len(set(labels)) == len(g):
+            for o, label in zip(g, labels):
+                o["group_id"] = g[0]["id"]; o["role"] = "variant"; o["variant_label"] = label
+            continue
+        for i, (o, d) in enumerate(zip(g, diffs), 1):
+            cleaned = [clean(x) for x in d]
+            tell = next((x for x in reversed(cleaned) if meaningful_tell(x, o["title"])), "")
+            tell = "" if tell and all(w in NOISE_WORDS for w in re.split(r"[^a-z0-9']+", tell.lower()) if w) else tell
+            o["title"] = f"{o['title']} – {tell}" if tell else (o["title"] if i == 1 else f"{o['title']} {i}")
+
+    seen = defaultdict(int)
+    for o in out:
+        if live(o) and o["group_id"] == o["id"]:
+            k = (o["category"], o["title"].lower()); seen[k] += 1
+            if seen[k] > 1:
+                o["title"] = f"{o['title']} {seen[k]}"
+    for o in out:
+        if o["role"] in ("variant", "merge") and o["group_id"] != o["id"]:
+            o["status"] = f"{o['role']} of {o['group_id']}"
+
+
+def apply_overrides(out):
+    """Hand corrections in overrides.csv (path, title, category, subcategory, status, join, variant_label).
+    Empty cells leave the value alone; join = path of the pack this one becomes a version of."""
+    if not OVERRIDES.exists():
+        return
+    by_path = {o["path"]: o for o in out}
+    for r in csv.DictReader(open(OVERRIDES, encoding="utf-8")):
+        o = by_path.get(r["path"].strip())
+        if not o:
+            print("override: no pack at", r["path"]); continue
+        for k in ("title", "category", "subcategory", "status", "variant_label"):
+            if r.get(k, "").strip():
+                o[k] = r[k].strip()
+        if r.get("join", "").strip():
+            lead = by_path.get(r["join"].strip())
+            if lead:
+                lead["role"] = lead["role"] if lead["role"] != "single" else "variant"
+                o["group_id"] = lead["id"]; o["role"] = "variant"; o["status"] = f"variant of {lead['id']}"
+
+
 def main():
     thumbs = {r["path"]: r for r in csv.DictReader(open(SCAN / "thumbs.csv", encoding="utf-8-sig"))}
-    rows = [r for r in csv.DictReader(open(SCAN / "items_v2.csv", encoding="utf-8-sig")) if r["status"] == "ready"]
+    every = list(csv.DictReader(open(SCAN / "items_v2.csv", encoding="utf-8-sig")))
+    all_paths = [r["path"] for r in every]
+    rows = [r for r in every if r["status"] == "ready"]
     out = []
     for r in rows:
         title, how, cat, sub, status, fmts, counts = classify(r)
@@ -319,61 +450,8 @@ def main():
                     "size_mb": r["size_mb"], "formats": " ".join(fmts),
                     "format_counts": " ".join(f"{k}:{v}" for k, v in sorted(counts.items(), key=lambda kv: -kv[1])),
                     "thumb_key": th.get("key", ""), "screenshots": shots, "group": r["group"]})
-    # Same pack name found more than once:
-    #  - Google Drive export parts (-001/-002) of one pack  -> merged on disk into the biggest part
-    #  - identical copies (same file count and size)        -> extra copies skipped as duplicates
-    #  - versions of one design (supported/unsupported, laser/router, metric/inch, file type)
-    #                                                       -> one item, a download button per version
-    #  - otherwise different designs that share a name      -> title gets the folder that tells them apart
-    groups = defaultdict(list)
-    for o in out:
-        if o["status"] in ("ready", "no image"):
-            groups[(o["category"], o["key"])].append(o)
-    for o in out:
-        o["group_id"] = o["id"]; o["role"] = "single"; o["variant_label"] = ""
-    drive = re.compile(r"\d{8}T\d{6}Z-\d{3}")
-    for (_, _), g in groups.items():
-        if len(g) < 2:
-            continue
-        g.sort(key=lambda o: -float(o["size_mb"] or 0))
-        lead = g[0]
-        if all(drive.search(o["path"]) for o in g) and len({drive.sub("", o["path"]) for o in g}) == 1:
-            for o in g:
-                o["group_id"] = lead["id"]; o["role"] = "merge"
-            continue
-        same = all(o["files"] == lead["files"] and abs(float(o["size_mb"] or 0) - float(lead["size_mb"] or 0))
-                   <= 0.02 * max(1.0, float(lead["size_mb"] or 0)) for o in g)
-        if same:
-            for o in g[1:]:
-                o["status"] = f"duplicate of {lead['id']}"
-            continue
-        parts = [o["path"].split("/") for o in g]
-        pre = 0
-        while all(len(p) > pre for p in parts) and len({p[pre] for p in parts}) == 1:
-            pre += 1
-        suf = 0
-        while all(len(p) - suf > pre for p in parts) and len({p[len(p) - 1 - suf] for p in parts}) == 1:
-            suf += 1
-        diffs = [[clean(x) for x in p[pre:len(p) - suf]] for p in parts]
-        words = {w.lower() for d in diffs for x in d for w in re.split(r"[ ·&,]+", x) if w}
-        if words and words <= VARIANT_WORDS and len({tuple(d) for d in diffs}) == len(g):
-            for o, d in zip(g, diffs):
-                o["group_id"] = lead["id"]; o["role"] = "variant"
-                o["variant_label"] = " · ".join(x for x in d if x) or "Standard"
-            continue
-        for i, (o, d) in enumerate(zip(g, diffs), 1):
-            tell = next((x for x in reversed(d) if meaningful_tell(x, o["title"])), "")
-            tell = "" if tell and all(w in NOISE_WORDS for w in re.split(r"[^a-z0-9']+", tell.lower()) if w) else tell
-            o["title"] = f"{o['title']} – {tell}" if tell else (o["title"] if i == 1 else f"{o['title']} {i}")
-    seen = defaultdict(int)
-    for o in out:
-        if o["status"] in ("ready", "no image") and o["group_id"] == o["id"]:
-            k = (o["category"], o["title"].lower()); seen[k] += 1
-            if seen[k] > 1:
-                o["title"] = f"{o['title']} {seen[k]}"
-    for o in out:
-        if o["role"] in ("variant", "merge") and o["group_id"] != o["id"]:
-            o["status"] = f"{o['role']} of {o['group_id']}"
+    group_packs(out, all_paths)
+    apply_overrides(out)
     with open(SCAN / "items_v3.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0].keys()))
         w.writeheader(); w.writerows(out)

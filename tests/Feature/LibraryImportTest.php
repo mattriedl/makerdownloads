@@ -28,6 +28,7 @@ class LibraryImportTest extends TestCase
         foreach ([
             'TableTopMinis/MINI (1)/Goblins/goblin.stl' => 'solid goblin',
             'TableTopMinis/MINI (1)/Goblins/goblin.obj' => 'o goblin',
+            'TableTopMinis/MINI (1)/Goblins/Warboss/boss.stl' => 'solid boss',
             'TableTopMinis/MINI (2)/Orc/supported/orc.stl' => 'solid orc s',
             'TableTopMinis/MINI (2)/Orc/unsupported/orc.stl' => 'solid orc',
             'TshirtDesigns/Xmas/tree.svg' => '<svg/>',
@@ -49,6 +50,8 @@ class LibraryImportTest extends TestCase
                 'TableTopMinis/MINI (2)/Orc/supported', '1', '0.1', 'stl', 'stl:1', '', '0', 'MINI (2)', '2', 'variant', 'Supported'],
             ['3', 'variant of 2', 'orc', 'Unsupported', 'Tabletop Miniatures', 'Fantasy Heroes & NPCs', 'Orc', 'parent', 'unsupported',
                 'TableTopMinis/MINI (2)/Orc/unsupported', '1', '0.1', 'stl', 'stl:1', '', '0', 'MINI (2)', '2', 'variant', 'Unsupported'],
+            ['5', 'HOLD (trademark: x)', 'warboss', '', 'Tabletop Miniatures', 'Monsters & Creatures', 'Warboss', 'name', 'Warboss',
+                'TableTopMinis/MINI (1)/Goblins/Warboss', '1', '0.1', 'stl', 'stl:1', '', '0', 'MINI (1)', '5', 'single', ''],
             ['4', 'HOLD (trademark: x)', 'xmas', '', 'T-Shirt Designs', 'Holidays', 'Xmas', 'name', 'Xmas',
                 'TshirtDesigns/Xmas', '1', '0.1', 'svg', 'svg:1', '', '0', 'Xmas', '4', 'single', ''],
         ];
@@ -68,7 +71,7 @@ class LibraryImportTest extends TestCase
 
     private function import(array $options = []): \Illuminate\Testing\PendingCommand
     {
-        return $this->artisan('library:import', ['--csv' => "{$this->root}/items.csv", '--thumbs' => "{$this->root}/Thumbs"] + $options);
+        return $this->artisan('library:import', ['--csv' => "{$this->root}/items.csv", '--packs' => "{$this->root}/items.csv", '--thumbs' => "{$this->root}/Thumbs"] + $options);
     }
 
     public function test_it_creates_draft_items_with_categories_images_and_format_buttons(): void
@@ -81,8 +84,8 @@ class LibraryImportTest extends TestCase
         $this->assertSame(Item::STATUS_DRAFT, $goblins->status);
         $this->assertSame('Monsters & Creatures', $goblins->category->name);
         $this->assertSame('Tabletop Miniatures', $goblins->category->parent->name);
-        $this->assertSame(['STL files', 'OBJ files', 'All files'], $goblins->links()->orderBy('sort_order')->pluck('label')->all());
-        $this->assertSame(['stl', 'obj', null], $goblins->links()->orderBy('sort_order')->pluck('formats')->all());
+        $this->assertSame(['All files', 'STL files', 'OBJ files'], $goblins->links()->orderBy('sort_order')->pluck('label')->all());
+        $this->assertSame([null, 'stl', 'obj'], $goblins->links()->orderBy('sort_order')->pluck('formats')->all());
         $this->assertNotNull($goblins->thumbnail);
         Storage::disk('public')->assertExists($goblins->thumbnail);
         $this->assertSame(1, $goblins->screenshots()->count());
@@ -91,6 +94,9 @@ class LibraryImportTest extends TestCase
         $this->assertGreaterThanOrEqual(150, mb_strlen($goblins->seo_description));
         $this->assertLessThanOrEqual(160, mb_strlen($goblins->seo_description));
         $this->assertDoesNotMatchRegularExpression('/\b(19|20)\d{2}\b/', $goblins->seo_title.$goblins->seo_description);
+
+        // A nested pack (held here) is not part of its parent's download.
+        $this->assertSame(['goblin.obj', 'goblin.stl'], array_values($goblins->links()->orderBy('sort_order')->first()->folderFiles()));
 
         $orc = Item::where('title', 'Orc')->firstOrFail();
         $this->assertSame(['Supported', 'Unsupported'], $orc->links()->orderBy('sort_order')->pluck('label')->all());

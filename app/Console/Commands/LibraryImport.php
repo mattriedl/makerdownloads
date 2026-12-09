@@ -24,6 +24,7 @@ class LibraryImport extends Command
 {
     protected $signature = 'library:import
         {--csv=/srv/library/_scan/items_v3.csv : The classified pack list}
+        {--packs=/srv/library/_scan/items_v2.csv : Every pack found by the scan (nested packs are left out of the parent download)}
         {--thumbs=/srv/library/_thumbs : Folder with one sub-folder of webp images per pack}
         {--limit=50 : How many new drafts to create in this run}
         {--category= : Only packs in this top category (e.g. "Tabletop Miniatures")}
@@ -45,6 +46,9 @@ class LibraryImport extends Command
         'Tabletop Miniatures' => 'gamepad', 'T-Shirt Designs' => 'layout', 'Graphics & Icons' => 'photo',
     ];
 
+    /** @var list<string> */
+    private array $allPacks = [];
+
     public function handle(): int
     {
         $rows = $this->readCsv($this->option('csv'));
@@ -58,6 +62,10 @@ class LibraryImport extends Command
                 $members[$m[2]][] = $row;
             }
         }
+
+        // Every pack path, whatever its status: a folder's download never includes a nested pack
+        // (it is its own item, or held back).
+        $this->allPacks = array_column($this->readCsv($this->option('packs')) ?? $rows, 'path');
 
         $wanted = array_filter(array_map('trim', explode(',', (string) $this->option('ids'))));
         $statuses = $this->option('with-no-image') ? ['ready', 'no image'] : ['ready'];
@@ -148,10 +156,11 @@ class LibraryImport extends Command
         } else {
             $formats = array_values(array_filter(explode(' ', $row['formats'])));
             if (count($formats) > 1) {
+                // The main button gets everything; single formats are the other options.
+                $links[] = ['label' => 'All files', 'path' => $row['path'], 'formats' => null];
                 foreach ($formats as $ext) {
                     $links[] = ['label' => (self::FORMAT_NAMES[$ext] ?? strtoupper($ext)).' files', 'path' => $row['path'], 'formats' => $ext];
                 }
-                $links[] = ['label' => 'All files', 'path' => $row['path'], 'formats' => null];
             } else {
                 $links[] = ['label' => 'Download', 'path' => $row['path'], 'formats' => null];
             }
@@ -160,7 +169,9 @@ class LibraryImport extends Command
         // Measure what each button really sends; drop buttons that would be empty.
         $out = [];
         foreach ($links as $link) {
-            $probe = new ItemLink(['type' => ItemLink::TYPE_FOLDER, 'file_path' => $link['path'], 'formats' => $link['formats']]);
+            $link['exclude'] = $this->nestedPacks($link['path']);
+            $probe = new ItemLink(['type' => ItemLink::TYPE_FOLDER, 'file_path' => $link['path'], 'formats' => $link['formats'],
+                'exclude_paths' => $link['exclude']]);
             $files = $probe->folderFiles();
             if ($files === []) {
                 continue;
@@ -172,13 +183,28 @@ class LibraryImport extends Command
         return $out;
     }
 
+    /** Packs inside this folder, relative to it, one per line (only the outermost ones). */
+    private function nestedPacks(string $path): ?string
+    {
+        $prefix = rtrim($path, '/').'/';
+        $inside = array_values(array_filter($this->allPacks, fn ($p) => str_starts_with($p, $prefix)));
+        sort($inside);
+        $outer = [];
+        foreach ($inside as $p) {
+            if (! $outer || ! str_starts_with($p, end($outer).'/')) {
+                $outer[] = $p;
+            }
+        }
+
+        return $outer ? implode("\n", array_map(fn ($p) => substr($p, strlen($prefix)), $outer)) : null;
+    }
+
     private function createItem(array $row, array $links): void
     {
         $category = $this->category($row['category'], $row['subcategory']);
         $formats = array_values(array_filter(explode(' ', $row['formats'])));
         $formatNames = array_values(array_unique(array_map(fn ($e) => self::FORMAT_NAMES[$e] ?? strtoupper($e), $formats)));
-        $totalBytes = (float) $row['size_mb'] * 1048576;
-        $size = self::humanSize($totalBytes ?: max(array_column($links, 'bytes')));
+        $size = self::humanSize(max(array_column($links, 'bytes')));
         [$short, $html] = $this->description($row, $formatNames, $size, $links);
 
         $item = Item::create([
@@ -199,6 +225,7 @@ class LibraryImport extends Command
                 'type' => ItemLink::TYPE_FOLDER,
                 'file_path' => $link['path'],
                 'formats' => $link['formats'],
+                'exclude_paths' => $link['exclude'],
                 'file_size' => $link['size'],
                 'sort_order' => $i,
             ]);
