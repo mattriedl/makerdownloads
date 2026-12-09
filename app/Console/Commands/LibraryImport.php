@@ -289,14 +289,17 @@ class LibraryImport extends Command
             return;
         }
         $disk = Storage::disk('public');
+        // File names carry a content hash: a replaced image gets a new URL, so no browser or
+        // Cloudflare cache keeps showing the old one.
+        $named = fn (string $file, string $base) => $base.'-'.substr(md5_file($file), 0, 8).'.webp';
         if (is_file("{$dir}/thumb.webp")) {
-            $path = "items/library/{$item->slug}.webp";
+            $path = 'items/library/'.$named("{$dir}/thumb.webp", $item->slug);
             $disk->put($path, file_get_contents("{$dir}/thumb.webp"));
             $item->forceFill(['thumbnail' => $path])->saveQuietly();
         }
         for ($n = 1; $n <= 4; $n++) {
             if (is_file("{$dir}/shot{$n}.webp")) {
-                $path = "screenshots/library/{$item->slug}-{$n}.webp";
+                $path = 'screenshots/library/'.$named("{$dir}/shot{$n}.webp", "{$item->slug}-{$n}");
                 $disk->put($path, file_get_contents("{$dir}/shot{$n}.webp"));
                 $item->screenshots()->create(['path' => $path, 'sort_order' => $n]);
             }
