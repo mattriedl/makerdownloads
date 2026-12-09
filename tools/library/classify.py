@@ -24,7 +24,7 @@ GENERIC = {
     "release", "renders", "preview", "previews", "readme", "source", "vector", "vectors", "bundle",
     "rar archives", "rar", "zip", "split", "unsplit", "merged", "complete", "full", "pack", "set", "inch",
     "base numbers", "t shirt", "t shirts", "tshirt", "tee", "shirt", "shirts", "temp", "test", "edited", "ed",
-    "metric", "inch", "inches", "mm", "laser", "router", "cnc", "dxf&eps", "dxf eps", "old", "svg png",
+    "metric", "metic", "inch", "inches", "mm", "laser", "router", "cnc", "dxf&eps", "dxf eps", "old", "svg png",
     "mini", "minis", "table top minis", "tabletop minis", "miniatures", "all miniatures images", "raw", "bundle",
 }
 MONTHS = ("january february march april may june july august september october november december "
@@ -44,7 +44,7 @@ def clean(t):
     t = re.sub(r"^(coming soon|new|wip|old)\s*[-:]\s*", "", t, flags=re.I)
     t = re.sub(r"^\d{5,}[-_ ]+", "", t)                        # 1421006-reggae
     t = re.sub(r"^\d{1,3}[ ._-]+(?=[A-Za-z])", "", t)          # 02 Butcher, 877 Mortis
-    t = re.sub(r"(\w) S[ _]DAY\b", r"\1's Day", t, flags=re.I)        # FATHER S DAY
+    t = re.sub(r"(\w)[ _]S[ _]DAY\b", r"\1's Day", t, flags=re.I)        # FATHER S DAY
     t = t.replace("_", " ").replace("+", " ")
     t = re.sub(r"(?<=\w)-(?=\w)", " ", t)
     t = split_camel(t)
@@ -56,6 +56,7 @@ def clean(t):
     t = re.sub(r"\(\s*\d+\s*\)", " ", t)                        # FATHER S DAY (6)
     t = re.sub(r"\s+", " ", t).strip(" -–_.,:;&")
     t = re.sub(r"\b(Tee|T Shirt|Tshirt)\s*(Bundle|Designs?)\s*\d*$", r"T-Shirt Designs", t, flags=re.I)
+    t = " ".join(w.capitalize() if (len(w) > 3 and w.isupper() and w.isalpha()) else w for w in t.split())
     if t and (t.islower() or t.isupper() or sum(w[:1].isupper() for w in t.split()) < len(t.split()) / 2):
         words = t.lower().split()
         t = " ".join(w if (i and w in SMALL) else w[:1].upper() + w[1:] for i, w in enumerate(words))
@@ -240,7 +241,7 @@ def formats_for(row, category):
 
 
 VARIANT_WORDS = {"supported", "unsupported", "presupported", "pre", "pre-supported", "laser", "router", "cnc",
-                 "metric", "inch", "inches", "mm", "svg", "png", "eps", "dxf", "pdf", "ai", "jpg", "stl", "obj",
+                 "metric", "metic", "inch", "inches", "mm", "svg", "png", "eps", "dxf", "pdf", "ai", "jpg", "stl", "obj",
                  "lys", "chitubox", "old", "new", "v1", "v2", "split", "unsplit", "merged", "hollow", "solid",
                  "hollowed", "bust", "full", "28mm", "32mm", "35mm", "54mm", "75mm", "dxf&eps", "standard",
                  "layered", "single", "color", "colour", "black", "white", "mono", "with", "without", "base",
@@ -277,6 +278,19 @@ def classify(row):
             sub = next((n for n, words in SHIRT_RULES if has(text, words)), "Illustrations & Art")
     fmts, counts = formats_for(row, cat)
     return title, how, cat, sub, status, fmts, counts
+
+
+TELL_NOISE = VARIANT_WORDS | {"t", "shirt", "shirts", "tshirt", "designs", "design", "formats", "format", "and",
+                              "cdr", "collection", "files", "file", "bundle", "pack", "vector", "vectors", "set"}
+
+
+def meaningful_tell(x, title):
+    if not x or generic(x):
+        return False
+    words = [w for w in re.split(r"[^a-z0-9']+", x.lower()) if w and not w.isdigit()]
+    rest = [w for w in words if w not in TELL_NOISE]
+    norm = lambda z: re.sub(r"[^a-z]", "", z.lower())
+    return bool(rest) and norm(x) not in norm(title) and norm(title) not in norm(x)
 
 
 def main():
@@ -339,7 +353,7 @@ def main():
                 o["variant_label"] = " · ".join(x for x in d if x) or "Standard"
             continue
         for i, (o, d) in enumerate(zip(g, diffs), 1):
-            tell = next((x for x in reversed(d) if x and not generic(x) and x.lower() not in o["title"].lower()), "")
+            tell = next((x for x in reversed(d) if meaningful_tell(x, o["title"])), "")
             o["title"] = f"{o['title']} – {tell}" if tell else (o["title"] if i == 1 else f"{o['title']} {i}")
     seen = defaultdict(int)
     for o in out:
