@@ -43,9 +43,42 @@ def open_img(p):
     return im.convert("RGB")
 
 
+def strengthen_line_art(im):
+    """Cutting and craft files are often hairlines in pale colours (pink cut lines, light grey) that
+    almost vanish in a small thumbnail. When an image is mostly white with thin marks, deepen the
+    colours (hue kept) and, for very sparse drawings, thicken the lines a little."""
+    import numpy as np
+    from PIL import ImageFilter
+    a = np.asarray(im.convert("RGB")).astype(np.float32)
+    ink = 255 - a.min(axis=2)                       # 0 = white paper, 255 = black ink
+    marks = ink > 12
+    share = marks.mean()
+    if share == 0 or share > 0.25:                  # blank, or a filled picture: leave it alone
+        return im
+    strong = float(np.percentile(ink[marks], 90))
+    k = min(6.0, 230.0 / max(strong, 1.0))
+    if k > 1.05:
+        a = 255 - np.clip((255 - a) * k, 0, 255)
+    out = Image.fromarray(a.astype(np.uint8))
+    if share < 0.08:                                # hairlines: one pixel thicker
+        out = out.filter(ImageFilter.MinFilter(3))
+    return out
+
+
 def render(p, tmp):
-    """Return a PIL image for one file, or None."""
+    """Return a PIL image for one file, or None (vector drawings get strengthen_line_art)."""
     e = ext(p)
+    if e in RASTER:
+        try:
+            return open_img(p)
+        except Exception as ex:
+            print(f"    render failed {p.name}: {str(ex)[:120]}", flush=True)
+            return None
+    im = render_file(p, tmp, e)
+    return strengthen_line_art(im) if im is not None and e != "stl" else im
+
+
+def render_file(p, tmp, e):
     try:
         if e in RASTER:
             return open_img(p)
