@@ -71,7 +71,7 @@ class LibraryImportTest extends TestCase
 
     private function import(array $options = []): \Illuminate\Testing\PendingCommand
     {
-        return $this->artisan('library:import', ['--csv' => "{$this->root}/items.csv", '--packs' => "{$this->root}/items.csv", '--thumbs' => "{$this->root}/Thumbs"] + $options);
+        return $this->artisan('library:import', ['--csv' => "{$this->root}/items.csv", '--packs' => "{$this->root}/items.csv", '--imported' => "{$this->root}/imported.txt", '--thumbs' => "{$this->root}/Thumbs"] + $options);
     }
 
     public function test_it_creates_draft_items_with_categories_images_and_format_buttons(): void
@@ -120,5 +120,12 @@ class LibraryImportTest extends TestCase
         $this->assertSame(1, $goblins->screenshots()->count());
         $this->assertSame(2, Item::count());
         $this->assertSame(5, ItemLink::count());
+
+        // A pack whose link was moved elsewhere (or that was regrouped under a parent folder) is not
+        // imported again: the record of published paths still covers it.
+        $this->assertStringContainsString('TableTopMinis/MINI (1)/Goblins', file_get_contents("{$this->root}/imported.txt"));
+        ItemLink::where('file_path', 'TableTopMinis/MINI (1)/Goblins')->update(['file_path' => '__unpacked/goblins']);
+        $this->import()->expectsOutputToContain('Created 0 draft(s)')->assertSuccessful();
+        $this->assertSame(2, Item::count());
     }
 }

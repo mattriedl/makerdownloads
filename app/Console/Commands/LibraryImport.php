@@ -32,6 +32,7 @@ class LibraryImport extends Command
         {--with-no-image : Also import packs that have no thumbnail}
         {--ids= : Only these classifier ids (comma separated)}
         {--refresh-images : For packs already imported, replace the thumbnail and screenshots with the current ones}
+        {--imported=/srv/library/_scan/imported-paths.txt : Library paths already published (kept up to date by this command)}
         {--dry-run : Show what would be created without saving anything}';
 
     protected $description = 'Create draft items from the classified download library (makerdownloads.com)';
@@ -51,6 +52,9 @@ class LibraryImport extends Command
     /** @var list<string> */
     private array $allPacks = [];
 
+    /** @var list<string> library paths that already belong to an item */
+    private array $imported = [];
+
     public function handle(): int
     {
         $rows = $this->readCsv($this->option('csv'));
@@ -68,6 +72,13 @@ class LibraryImport extends Command
         // Every pack path, whatever its status: a folder's download never includes a nested pack
         // (it is its own item, or held back).
         $this->allPacks = array_column($this->readCsv($this->option('packs')) ?? $rows, 'path');
+
+        // Packs already on the site: the record of published paths, plus every current folder link
+        // (links can move, e.g. to an unpacked copy, so the record is what stays reliable).
+        $record = is_readable((string) $this->option('imported')) ? file((string) $this->option('imported'), FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) : [];
+        $this->imported = array_values(array_unique(array_merge(
+            $record, ItemLink::where('type', ItemLink::TYPE_FOLDER)->pluck('file_path')->all()
+        )));
 
         $wanted = array_filter(array_map('trim', explode(',', (string) $this->option('ids'))));
         $statuses = $this->option('with-no-image') ? ['ready', 'no image'] : ['ready'];
@@ -97,6 +108,11 @@ class LibraryImport extends Command
             }
 
             $sources = array_merge([$row], $members[$row['id']] ?? []);
+            if ($this->overlapsImported(array_column($sources, 'path'))) {
+                $skipped++;
+
+                continue;
+            }
             $links = $this->plannedLinks($row, $sources);
             if ($links === []) {
                 $this->warn("No files found for #{$row['id']} {$row['path']}");
@@ -113,6 +129,7 @@ class LibraryImport extends Command
             }
 
             DB::transaction(fn () => $this->createItem($row, $links));
+            $this->remember(array_column($sources, 'path'));
             $created++;
             $this->line("Created #{$row['id']}: {$row['title']}");
         }
@@ -200,6 +217,29 @@ class LibraryImport extends Command
         }
 
         return $out;
+    }
+
+    /** True when a path is, contains, or sits inside a path that is already on the site. */
+    private function overlapsImported(array $paths): bool
+    {
+        foreach ($paths as $path) {
+            foreach ($this->imported as $done) {
+                if ($path === $done || str_starts_with($path, $done.'/') || str_starts_with($done, $path.'/')) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    private function remember(array $paths): void
+    {
+        $this->imported = array_merge($this->imported, $paths);
+        $file = (string) $this->option('imported');
+        if ($file !== '' && is_dir(dirname($file)) && is_writable(dirname($file))) {
+            file_put_contents($file, implode("\n", $paths)."\n", FILE_APPEND | LOCK_EX);
+        }
     }
 
     /** Packs inside this folder, relative to it, one per line (only the outermost ones). */
