@@ -37,7 +37,7 @@
                        data-large="{{ \App\Support\Images::url($shot->path, 1200) }}" data-full="{{ asset('storage/'.$shot->path) }}" data-alt="{{ $alt($shot, $i) }}" data-caption="{{ $shot->caption }}" title="{{ $shot->caption }}"
                        class="block overflow-hidden rounded-md border-2 {{ $i === 0 ? 'border-brand' : 'border-transparent' }} bg-raised hover:border-rule focus-visible:border-brand"
                        aria-label="Show image {{ $i + 1 }}" @if ($i === 0) aria-current="true" @endif>
-                        <img src="{{ \App\Support\Images::url($shot->path, 240) }}" alt="" loading="lazy" decoding="async" class="aspect-square w-full object-cover">
+                        <img src="{{ \App\Support\Images::url($shot->path, 240) }}" alt="{{ $alt($shot, $i) }}" loading="lazy" decoding="async" class="aspect-square w-full object-cover">
                     </a>
                 </li>
             @endforeach

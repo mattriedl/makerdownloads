@@ -40,7 +40,7 @@
 
         @if ($post->image)
             <figure class="mt-5">
-                <img src="{{ asset('storage/'.$post->image) }}" alt="" class="w-full rounded-lg border border-rule">
+                <img src="{{ asset('storage/'.$post->image) }}" alt="{{ $post->title }}" class="w-full rounded-lg border border-rule">
                 @if ($post->image_credit)<figcaption class="mt-1 text-xs text-muted">{{ $post->image_credit }}</figcaption>@endif
             </figure>
         @endif

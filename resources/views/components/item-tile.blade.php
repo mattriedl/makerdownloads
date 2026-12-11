@@ -2,7 +2,7 @@
 {{-- Featured tile used on the homepage only, where pictures help people browse --}}
 <article class="group relative flex flex-col overflow-hidden rounded-lg border border-rule bg-surface hover:border-brand">
     @if ($item->thumbnail)
-        <img src="{{ asset('storage/'.$item->thumbnail) }}" alt="" loading="lazy" class="aspect-[16/10] w-full object-cover">
+        <img src="{{ asset('storage/'.$item->thumbnail) }}" alt="{{ $item->title }}" loading="lazy" class="aspect-[16/10] w-full object-cover">
     @else
         <div class="grid aspect-[16/10] place-items-center" style="background: hsl({{ crc32($item->title) % 360 }} 40% 24%)">
             <x-item-thumb :item="$item" class="size-16 text-2xl ring-4 ring-black/10"/>

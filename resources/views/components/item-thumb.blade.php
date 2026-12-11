@@ -1,7 +1,7 @@
 @props(['item', 'class' => 'size-14'])
 @if ($item->thumbnail)
     {{-- Shown at 96px at most; a 192px copy stays sharp on high-density screens --}}
-    <img src="{{ \App\Support\Images::url($item->thumbnail, 192) }}" alt="" loading="lazy" decoding="async" width="96" height="96" class="{{ $class }} shrink-0 rounded-md bg-raised object-cover">
+    <img src="{{ \App\Support\Images::url($item->thumbnail, 192) }}" alt="{{ $item->title }}" loading="lazy" decoding="async" width="96" height="96" class="{{ $class }} shrink-0 rounded-md bg-raised object-cover">
 @else
     {{-- No image yet: a lettered tile in a color derived from the title, so lists stay scannable --}}
     @php
