@@ -100,7 +100,9 @@ def render_stl(p, tmp, res=1600):
     light /= np.linalg.norm(light)
     shade = 0.22 + 0.78 * np.abs(n @ light)                                # two-sided (open meshes)
     area = 0.5 * np.abs((px[:, 1] - px[:, 0]) * (py[:, 2] - py[:, 0]) - (px[:, 2] - px[:, 0]) * (py[:, 1] - py[:, 0]))
-    k = np.clip(np.ceil(area * 2.5), 1, 600).astype(np.int64)
+    # Big flat faces need many samples or the far side shows through as speckle; the overall
+    # budget below still caps the total for very detailed models.
+    k = np.clip(np.ceil(area * 2.5), 1, 2_000_000).astype(np.int64)
     budget = 18_000_000
     if k.sum() > budget:
         k = np.maximum(1, (k * budget // k.sum()))

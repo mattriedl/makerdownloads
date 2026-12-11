@@ -7,7 +7,7 @@ Input:  /tmp/gallery-items.json (exported by `php artisan library:gallery --expo
 Output: /srv/library/__gallery/<slug>/NN.webp (1200px max) and manifest.json [{file, caption}]
 
 Per item, in order:
-  1. the pack's own preview pictures (all of them, up to 12);
+  1. the pack's own preview pictures (up to 12, or up to MAX when the pack has nothing else to show);
   2. one image per design (one format per design name: PNG/JPG, else SVG, else EPS/AI/PDF, else DXF);
   3. one rendered view per 3D model (clean, unsupported versions; one per model name).
 At most MAX images. A pack with more designs/models than fit gets an even sample across the
@@ -72,7 +72,9 @@ def collect(item):
                     key = re.sub(r"[_\- ]*(v\d+(\.\d+)*)?$", "", p.stem.lower())
                     models.setdefault(key, p)
     previews.sort(key=lambda p: -p.stat().st_size)
-    return previews[:MAX_PREVIEWS], list(designs.values()), list(models.values())
+    pieces = list(designs.values()) + list(models.values())
+    # Picture-only packs (no designs or models to show) may fill the whole gallery with their previews.
+    return previews[: MAX_PREVIEWS if pieces else MAX], list(designs.values()), list(models.values())
 
 
 def spread(items, n):
