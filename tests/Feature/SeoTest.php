@@ -73,6 +73,22 @@ class SeoTest extends TestCase
         $this->get('/'.str_repeat('a', 32).'.txt')->assertNotFound();
     }
 
+    public function test_scheduled_items_are_released_when_due_and_pinged(): void
+    {
+        $due = Item::create(['title' => 'Due now', 'category_id' => Category::value('id'), 'status' => Item::STATUS_SCHEDULED, 'published_at' => now()->addHour()]);
+        $later = Item::create(['title' => 'Due tomorrow', 'category_id' => Category::value('id'), 'status' => Item::STATUS_SCHEDULED, 'published_at' => now()->addDay()]);
+
+        $this->travel(2)->hours();
+        Queue::fake();
+        $this->artisan('content:release-scheduled')->assertSuccessful();
+
+        $this->assertSame(Item::STATUS_PUBLISHED, $due->fresh()->status);
+        $this->assertSame(Item::STATUS_SCHEDULED, $later->fresh()->status);
+        Queue::assertPushed(PingIndexNow::class, fn ($job) => $job->urls === [url('/download/due-now')]);
+        $this->get('/download/due-now')->assertOk();
+        $this->get('/download/due-tomorrow')->assertNotFound();
+    }
+
     public function test_publishing_queues_an_indexnow_ping_and_the_job_posts_the_urls(): void
     {
         Queue::fake();
