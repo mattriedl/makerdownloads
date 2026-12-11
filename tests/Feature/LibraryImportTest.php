@@ -123,6 +123,16 @@ class LibraryImportTest extends TestCase
 
         // A pack whose link was moved elsewhere (or that was regrouped under a parent folder) is not
         // imported again: the record of published paths still covers it.
+        // Corrections in the list reach imported items with --refresh-text (old address redirects).
+        $csv = file_get_contents("{$this->root}/items.csv");
+        file_put_contents("{$this->root}/items.csv", str_replace(',Goblins,name,', ',"Goblin Raiders",name,', $csv));
+        $this->import(['--refresh-text' => true])->assertSuccessful();
+        $raiders = Item::where('title', 'Goblin Raiders')->firstOrFail();
+        $this->assertStringContainsString('Goblin Raiders', $raiders->description.$raiders->seo_title);
+        $this->assertSame('goblin-raiders', $raiders->slug);
+        file_put_contents("{$this->root}/items.csv", $csv);
+        $this->import(['--refresh-text' => true])->assertSuccessful();
+
         $this->assertStringContainsString('TableTopMinis/MINI (1)/Goblins', file_get_contents("{$this->root}/imported.txt"));
         ItemLink::where('file_path', 'TableTopMinis/MINI (1)/Goblins')->update(['file_path' => '__unpacked/goblins']);
         $this->import()->expectsOutputToContain('Created 0 draft(s)')->assertSuccessful();

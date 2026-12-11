@@ -205,14 +205,19 @@ SHIRT_RULES = [
 GRAPHICS_RULES = [
     ("Icons & UI", ["icons?", "buttons?", "xbuttons", "ui", "cartelle", "applicazioni", "folders?", "cursors?",
                     "widgets?", "macos ?x?", "windows", "dock"]),
-    ("Laser Cut & Craft", ["laser", "laser cut", "router", "cnc", "shadow box", "card holder", "ornaments?", "cricut", "silhouette", "papercut", "paper cut", "3d mandala",
+    ("Laser Cut & Craft", ["laser", "laser cut", "router", "cnc", "accessories", "3d letters", "3d numbers",
+                           "keychains?", "bookmarks?", "earrings?", "bracelets?", "braceletes", "organi[sz]ers?",
+                           "gift card", "money holders?", "notebook covers?", "medals?", "card stand", "beard combs?",
+                           "400 ornaments", "shadow box", "card holder", "ornaments?", "cricut", "silhouette", "papercut", "paper cut", "3d mandala",
                            "layered"]),
     ("Fonts & Alphabets", ["fonts?", "alphabets?", "letters", "monograms?", "numbers?", "typefaces?"]),
     ("Illustrations & Clip Art", ["illustrations?", "clip ?art", "paintings?", "drawings?", "vectors?", "sketch"]),
 ]
 NOT_A_SHIRT = ["icons?", "buttons?", "xbuttons", "cartelle", "applicazioni", "macos ?x?", "vlc", "media player",
                "wallpapers?", "cursors?", "widgets?", "ui kit", "laser cut", "laser", "router", "cnc", "fonts?", "alphabets?",
-               "paintings?", "x ?p ?icandy", "icandy", "skins?", "themes?", "base numbers", "inch"]
+               "paintings?", "x ?p ?icandy", "icandy", "accessories", "3d letters", "3d numbers", "keychains?",
+               "bookmarks?", "earrings?", "bracelets?", "braceletes", "organi[sz]ers?", "gift card", "money holders?",
+               "notebook covers?", "medals?", "card stand", "beard combs?", "400 ornaments", "skins?", "themes?", "base numbers", "inch"]
 
 # Brand / franchise names: held until Matt decides (same idea as the v2 trademark hold, wider net).
 TRADEMARKS = ["warhammer", "40k", "eldar", "aeldari", "space marines?", "sisters of battle", "necrons?", "tau",

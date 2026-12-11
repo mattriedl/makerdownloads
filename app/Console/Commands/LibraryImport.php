@@ -32,6 +32,7 @@ class LibraryImport extends Command
         {--with-no-image : Also import packs that have no thumbnail}
         {--ids= : Only these classifier ids (comma separated)}
         {--refresh-images : For packs already imported, replace the thumbnail and screenshots with the current ones}
+        {--refresh-text : For packs already imported, re-apply title, category, description and SEO fields from the list}
         {--imported=/srv/library/_scan/imported-paths.txt : Library paths already published (kept up to date by this command)}
         {--dry-run : Show what would be created without saving anything}';
 
@@ -102,6 +103,10 @@ class LibraryImport extends Command
                 if ($this->option('refresh-images') && ! $dry && $existing->item) {
                     $this->refreshImages($existing->item, $row['thumb_key']);
                     $refreshed = ($refreshed ?? 0) + 1;
+                }
+                if ($this->option('refresh-text') && ! $dry && $existing->item) {
+                    $this->refreshText($existing->item, $row);
+                    $this->line("Updated text #{$row['id']}: {$existing->item->title}");
                 }
 
                 continue;
@@ -256,6 +261,33 @@ class LibraryImport extends Command
         }
 
         return $outer ? implode("\n", array_map(fn ($p) => substr($p, strlen($prefix)), $outer)) : null;
+    }
+
+    /**
+     * Re-apply the list's title, category, description and SEO fields to an imported item (e.g.
+     * after a correction in overrides.csv). A changed title changes the slug; HasPublicUrl keeps
+     * the old address working with a 301.
+     */
+    private function refreshText(Item $item, array $row): void
+    {
+        $category = $this->category($row['category'], $row['subcategory']);
+        $formats = array_values(array_filter(explode(' ', $row['formats'])));
+        $formatNames = array_values(array_unique(array_map(fn ($e) => self::FORMAT_NAMES[$e] ?? strtoupper($e), $formats)));
+        $links = $item->links()->orderBy('sort_order')->get()->map(fn ($l) => ['label' => $l->label])->all();
+        [$short, $html] = $this->description($row, $formatNames, (string) $item->file_size, $links);
+
+        $title = Str::limit($row['title'], 120, '');
+        $item->update([
+            'category_id' => $category->id,
+            'title' => $title,
+            // the address follows a corrected title (HasSlug de-duplicates it; the old one redirects)
+            'slug' => $title !== $item->title ? Str::slug($title) : $item->slug,
+            'short_description' => Str::limit($short, 300, '…'),
+            'description' => $html,
+            'file_type' => Str::limit(implode(', ', $formatNames), 50, ''),
+            'seo_title' => $this->seoTitle($row, $formatNames),
+            'seo_description' => $this->seoDescription($row, $formatNames),
+        ]);
     }
 
     private function createItem(array $row, array $links): void
