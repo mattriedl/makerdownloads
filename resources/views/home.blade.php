@@ -23,7 +23,7 @@
                         '@id' => $siteUrl.'/#organization',
                         'name' => setting('site_name', config('app.name')),
                         'url' => $siteUrl.'/',
-                        'logo' => setting('logo') ? asset('storage/'.setting('logo')) : null,
+                        'logo' => setting('logo') ? asset('storage/'.setting('logo')) : \App\Support\Branding::url(\App\Support\Themes::current(), 'icon-512.png'),
                     ]),
                 ])),
             ];

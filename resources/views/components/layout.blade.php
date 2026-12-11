@@ -17,6 +17,9 @@
     $siteTheme = \App\Support\Themes::current();
     $theme = \App\Support\Themes::mode($siteTheme); // dark, light or auto
     $logo = setting('logo_dark') && $theme !== 'light' ? setting('logo_dark') : setting('logo');
+    // With no uploaded logo, use the active theme's own (public/branding/{theme}/).
+    $themeLogo = $logo ? null : \App\Support\Branding::url($siteTheme, 'logo.svg');
+    $themeLogoDark = $themeLogo && $theme !== 'light' ? \App\Support\Branding::url($siteTheme, 'logo-dark.svg') : null;
     $nav = app(\App\Support\SiteData::class);
 @endphp
 <!DOCTYPE html>
@@ -35,7 +38,13 @@
     @if ($ogImage)<meta property="og:image" content="{{ $ogImage }}"><meta name="twitter:card" content="summary_large_image">@endif
     @if (setting('google_site_verification'))<meta name="google-site-verification" content="{{ setting('google_site_verification') }}">@endif
     @if (setting('bing_site_verification'))<meta name="msvalidate.01" content="{{ setting('bing_site_verification') }}">@endif
-    @if (setting('favicon'))<link rel="icon" href="{{ asset('storage/'.setting('favicon')) }}">@endif
+    @if (setting('favicon'))
+        <link rel="icon" href="{{ asset('storage/'.setting('favicon')) }}">
+    @elseif ($themeFavicon = \App\Support\Branding::url($siteTheme, 'favicon.svg'))
+        <link rel="icon" href="{{ $themeFavicon }}" type="image/svg+xml">
+        @if ($themeFaviconPng = \App\Support\Branding::url($siteTheme, 'favicon-32.png'))<link rel="icon" href="{{ $themeFaviconPng }}" sizes="32x32" type="image/png">@endif
+    @endif
+    @if ($appleIcon = \App\Support\Branding::url($siteTheme, 'apple-touch-icon.png'))<link rel="apple-touch-icon" href="{{ $appleIcon }}">@endif
     @if ($theme === 'auto')
         <script>if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.classList.add('dark');</script>
     @endif
@@ -66,6 +75,13 @@
         <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2" aria-label="{{ $siteName }} home">
             @if ($logo)
                 <img src="{{ asset('storage/'.$logo) }}" alt="{{ $siteName }}" class="h-8 w-auto">
+            @elseif ($themeLogoDark && $theme === 'dark')
+                <img src="{{ $themeLogoDark }}" alt="{{ $siteName }}" class="h-8 w-auto">
+            @elseif ($themeLogoDark)
+                <img src="{{ $themeLogo }}" alt="{{ $siteName }}" class="h-8 w-auto dark:hidden">
+                <img src="{{ $themeLogoDark }}" alt="{{ $siteName }}" class="hidden h-8 w-auto dark:block">
+            @elseif ($themeLogo)
+                <img src="{{ $themeLogo }}" alt="{{ $siteName }}" class="h-8 w-auto">
             @else
                 <span class="grid size-8 place-items-center rounded-md bg-brand text-brand-ink"><x-ui-icon name="download" class="size-5"/></span>
                 <span class="font-display text-xl font-bold">{{ $siteName }}</span>
