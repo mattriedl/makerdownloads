@@ -48,7 +48,7 @@
 
     <dialog data-gallery-dialog class="m-auto max-h-[95vh] w-[min(80rem,96vw)] rounded-[var(--r-panel)] border border-rule bg-surface p-0 text-ink backdrop:bg-black/80">
         <div class="relative">
-            <img data-gallery-full alt="" class="mx-auto max-h-[88vh] w-auto object-contain">
+            <img data-gallery-full src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" class="mx-auto max-h-[88vh] w-auto object-contain">
             <button type="button" data-gallery-close class="absolute right-2 top-2 grid size-10 place-items-center rounded-full bg-surface/90 shadow" aria-label="Close"><x-ui-icon name="x" class="size-5"/></button>
             @if ($shots->count() > 1)
                 <button type="button" data-gallery-prev class="absolute left-2 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-surface/90 shadow" aria-label="Previous image"><x-ui-icon name="chevron-left" class="size-5"/></button>
