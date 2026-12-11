@@ -83,6 +83,11 @@ class ItemLink extends Model
     {
         $formats = $this->formatList();
         if ($formats) {
+            // The admin's "Lychee files" label beats the raw extensions ("LYS + LYT").
+            if (preg_match('/^(.+) files$/i', trim((string) $this->label), $m)) {
+                return $m[1].' files only';
+            }
+
             return implode(' + ', array_map('strtoupper', $formats)).' files only';
         }
         if (in_array(strtolower(trim((string) $this->label)), ['', 'download', 'all files', 'all formats'], true)) {

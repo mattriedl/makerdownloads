@@ -47,6 +47,9 @@ class DownloadOptionsTest extends TestCase
 
         $this->assertSame('Complete pack', $all->optionName());
         $this->assertSame('STL files only', $stl->optionName());
+        $lychee = new ItemLink(['label' => 'Lychee files', 'type' => ItemLink::TYPE_FOLDER, 'formats' => 'lys,lyt']);
+        $this->assertSame('Lychee files only', $lychee->optionName());
+        $this->assertSame('LYS + LYT files only', (new ItemLink(['label' => 'Extras', 'formats' => 'lys,lyt']))->optionName());
 
         $this->assertSame('3 STL, 1 OBJ', LinkContents::describe(['stl' => 3, 'obj' => 1]));
         $contents = LinkContents::for($all);
