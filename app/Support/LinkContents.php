@@ -19,7 +19,7 @@ class LinkContents
     public const PACKED = ['rar', '7z', 'zip', 'tar', 'gz'];
 
     /** Picture types that only travel along as previews in a folder of other files. */
-    private const PREVIEWS = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
+    private const PREVIEWS = ['jpg', 'jpeg', 'jfif', 'png', 'webp', 'gif'];
 
     /**
      * @return array{
