@@ -164,6 +164,7 @@ document.querySelectorAll('[data-gallery]').forEach((gallery) => {
     const index = gallery.querySelector('[data-gallery-index]');
     const dialog = gallery.querySelector('[data-gallery-dialog]');
     const full = gallery.querySelector('[data-gallery-full]');
+    const caption = gallery.querySelector('[data-gallery-caption]');
     let current = 0;
 
     const show = (i) => {
@@ -172,6 +173,7 @@ document.querySelectorAll('[data-gallery]').forEach((gallery) => {
         const t = thumbs[current];
         main.src = t.dataset.large;
         main.alt = t.dataset.alt;
+        if (caption) caption.textContent = t.dataset.caption || '';
         if (full && dialog?.open) { full.src = t.dataset.full; full.alt = t.dataset.alt; }
         if (index) index.textContent = String(current + 1);
         thumbs.forEach((el, n) => {

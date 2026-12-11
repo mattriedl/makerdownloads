@@ -27,12 +27,14 @@
         @endif
     </div>
 
+    <p data-gallery-caption class="-mt-1 min-h-5 text-sm text-muted">{{ $shots[0]->caption }}</p>
+
     @if ($shots->count() > 1)
         <ul class="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-8" aria-label="All images">
             @foreach ($shots as $i => $shot)
                 <li>
                     <a href="{{ asset('storage/'.$shot->path) }}" data-gallery-thumb="{{ $i }}"
-                       data-large="{{ \App\Support\Images::url($shot->path, 1200) }}" data-full="{{ asset('storage/'.$shot->path) }}" data-alt="{{ $alt($shot, $i) }}"
+                       data-large="{{ \App\Support\Images::url($shot->path, 1200) }}" data-full="{{ asset('storage/'.$shot->path) }}" data-alt="{{ $alt($shot, $i) }}" data-caption="{{ $shot->caption }}" title="{{ $shot->caption }}"
                        class="block overflow-hidden rounded-md border-2 {{ $i === 0 ? 'border-brand' : 'border-transparent' }} bg-raised hover:border-rule focus-visible:border-brand"
                        aria-label="Show image {{ $i + 1 }}" @if ($i === 0) aria-current="true" @endif>
                         <img src="{{ \App\Support\Images::url($shot->path, 240) }}" alt="" loading="lazy" decoding="async" class="aspect-square w-full object-cover">
