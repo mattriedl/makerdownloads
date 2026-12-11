@@ -118,7 +118,9 @@ class LibraryImport extends Command
             }
 
             $sources = array_merge([$row], $members[$row['id']] ?? []);
-            if ($this->overlapsImported(array_column($sources, 'path'))) {
+            // The same pack can sit in two places of the library (e.g. a MINI folder and +Tabletop):
+            // an item with the same title in the same top category means it is already on the site.
+            if ($this->overlapsImported(array_column($sources, 'path')) || $this->sameTitleExists($row)) {
                 $skipped++;
 
                 continue;
@@ -263,6 +265,13 @@ class LibraryImport extends Command
         $this->lastSlot = $next;
 
         return ['status' => Item::STATUS_SCHEDULED, 'published_at' => $next->utc()];
+    }
+
+    private function sameTitleExists(array $row): bool
+    {
+        return Item::withTrashed()->where('title', $row['title'])
+            ->whereHas('category', fn ($q) => $q->whereHas('parent', fn ($p) => $p->where('name', $row['category'])))
+            ->exists();
     }
 
     /** True when a path is, contains, or sits inside a path that is already on the site. */
