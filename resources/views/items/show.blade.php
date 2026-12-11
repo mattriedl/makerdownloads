@@ -108,9 +108,23 @@
         @endif
 
         @if ($item->video_url && preg_match('~(?:youtu\.be/|v=|embed/)([\w-]{11})~', $item->video_url, $yt))
-            <div class="mt-6 aspect-video overflow-hidden rounded-lg border border-rule">
-                <iframe src="https://www.youtube-nocookie.com/embed/{{ $yt[1] }}" title="{{ $item->title }} video" loading="lazy" class="size-full" allowfullscreen></iframe>
-            </div>
+            @if (\App\Support\Consent::enabled())
+                {{-- YouTube can set cookies once the video loads: it waits for "Functional" consent or a click on Play. --}}
+                <div class="relative mt-6 aspect-video overflow-hidden rounded-lg border border-rule" data-consent-embed>
+                    <iframe data-consent="functional" data-src="https://www.youtube-nocookie.com/embed/{{ $yt[1] }}" title="{{ $item->title }} video" loading="lazy" class="size-full" allowfullscreen></iframe>
+                    <div class="consent-embed" data-consent-placeholder="functional">
+                        <p>This video is hosted by YouTube, which may set cookies when it plays.</p>
+                        <p class="flex flex-wrap justify-center gap-2">
+                            <button type="button" class="btn-quiet" data-consent-load><x-ui-icon name="video" class="size-4"/>Play video</button>
+                            <button type="button" class="btn-quiet" data-consent-open>Cookie settings</button>
+                        </p>
+                    </div>
+                </div>
+            @else
+                <div class="mt-6 aspect-video overflow-hidden rounded-lg border border-rule">
+                    <iframe src="https://www.youtube-nocookie.com/embed/{{ $yt[1] }}" title="{{ $item->title }} video" loading="lazy" class="size-full" allowfullscreen></iframe>
+                </div>
+            @endif
         @endif
 
         <x-ad-slot zone="item_above_details" :category="$item->category_id" class="my-6"/>

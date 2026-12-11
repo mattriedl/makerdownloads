@@ -56,9 +56,9 @@ class SiteSettings extends Page
         'general' => ['site_name', 'site_tagline', 'site_url', 'site_email', 'timezone', 'items_per_page', 'registration_enabled', 'maintenance_message'],
         'branding' => ['logo', 'logo_dark', 'favicon', 'site_theme', 'theme', 'primary_color', 'accent_color', 'footer_text', 'social_links'],
         'seo' => ['seo_home_title', 'seo_home_description', 'seo_title_suffix', 'og_image', 'google_analytics_id', 'google_site_verification', 'bing_site_verification', 'robots_txt_extra', 'search_engines_blocked'],
-        'ads' => ['ads_enabled', 'bannerpromote_script_url', 'countdown_enabled', 'countdown_seconds', 'content_protection', 'content_protection_message', 'adsense_publisher_id', 'ads_txt', 'consent_banner_enabled', 'consent_cmp_code'],
+        'ads' => ['ads_enabled', 'bannerpromote_script_url', 'countdown_enabled', 'countdown_seconds', 'content_protection', 'content_protection_message', 'adsense_publisher_id', 'ads_txt', 'consent_manager', 'consent_mode', 'consent_optin_countries', 'consent_cmp_code', 'consent_cmp_code_consent'],
         'community' => ['reviews_enabled', 'reviews_require_approval', 'comments_enabled', 'comments_require_approval'],
-        'integrations' => ['google_login_enabled', 'google_client_id', 'google_client_secret', 'captcha_provider', 'captcha_site_key', 'captcha_secret_key', 'live_chat_code', 'head_code', 'body_end_code', 'custom_css'],
+        'integrations' => ['google_login_enabled', 'google_client_id', 'google_client_secret', 'captcha_provider', 'captcha_site_key', 'captcha_secret_key', 'live_chat_code', 'live_chat_code_consent', 'head_code', 'head_code_consent', 'body_end_code', 'body_end_code_consent', 'custom_css'],
         'notifications' => ['mail_from_name', 'mail_from_address', 'admin_notify_email', 'sms_provider', 'sms_api_key', 'sms_from', 'admin_notify_phone'],
         'payments' => ['memberships_enabled', 'currency'],
     ];
@@ -160,10 +160,26 @@ class SiteSettings extends Page
                         TextInput::make('adsense_publisher_id')->label('AdSense publisher ID')->placeholder('pub-0000000000000000'),
                         Textarea::make('ads_txt')->label('ads.txt')->rows(4)->columnSpanFull()
                             ->helperText('Served at /ads.txt. AdSense needs a line like: google.com, pub-XXXX, DIRECT, f08c47fec0942fa0'),
-                        Toggle::make('consent_banner_enabled')->label('Show the cookie consent banner'),
-                        Textarea::make('consent_cmp_code')->label('Consent management (CMP) code')->rows(4)->columnSpanFull()
-                            ->helperText('AdSense requires a Google-certified CMP for visitors in the EU, UK and Switzerland. Paste its snippet here.'),
                     ]),
+                    Section::make('Cookie consent')->columns(2)
+                        ->description('The built-in banner asks visitors before optional cookies are used and holds back analytics, ad and embed code until they agree. The cookie and privacy policy pages describe it.')
+                        ->schema([
+                            Select::make('consent_manager')->label('Consent manager')->live()->options([
+                                'builtin' => 'Built-in cookie banner (recommended)',
+                                'external' => 'Another consent tool, pasted below',
+                                'off' => 'Off (no banner)',
+                            ])->selectablePlaceholder(false),
+                            Select::make('consent_mode')->label('Ask before optional cookies')->options([
+                                'regional' => 'In the EU, EEA, UK and Switzerland; elsewhere visitors can opt out',
+                                'optin' => 'Everywhere',
+                            ])->selectablePlaceholder(false)->visible(fn (Get $get) => $get('consent_manager') === 'builtin'),
+                            TextInput::make('consent_optin_countries')->label('Also ask first in these countries')
+                                ->placeholder('e.g. BR, CA')->helperText('Two-letter country codes, separated by commas.')
+                                ->visible(fn (Get $get) => $get('consent_manager') === 'builtin' && $get('consent_mode') !== 'optin'),
+                            Textarea::make('consent_cmp_code')->label('Consent tool or tag code')->rows(4)->columnSpanFull()
+                                ->helperText('With another consent tool, paste its snippet here (AdSense needs a Google-certified one for EU, UK and Swiss visitors). With the built-in banner, code here waits for consent like the custom code fields.'),
+                            self::consentSelect('consent_cmp_code_consent')->visible(fn (Get $get) => $get('consent_manager') === 'builtin'),
+                        ]),
                 ]),
                 Tab::make('Reviews & comments')->icon(Heroicon::OutlinedChatBubbleLeftRight)->schema([
                     Section::make()->columns(2)->schema([
@@ -190,8 +206,11 @@ class SiteSettings extends Page
                     ]),
                     Section::make('Custom code')->schema([
                         Textarea::make('live_chat_code')->label('Live chat widget code')->rows(3),
+                        self::consentSelect('live_chat_code_consent'),
                         Textarea::make('head_code')->label('Code in <head>')->rows(3),
+                        self::consentSelect('head_code_consent'),
                         Textarea::make('body_end_code')->label('Code before </body>')->rows(3),
+                        self::consentSelect('body_end_code_consent'),
                         Textarea::make('custom_css')->label('Custom CSS')->rows(5),
                     ]),
                 ]),
@@ -265,5 +284,18 @@ class SiteSettings extends Page
         }
 
         Notification::make()->success()->title($changed ? 'Settings saved' : 'Nothing changed')->send();
+    }
+
+    /** "Which cookie category does this code belong to?" for a custom code field. */
+    private static function consentSelect(string $name): Select
+    {
+        return Select::make($name)->label('Runs after the visitor allows')->options([
+            'auto' => 'Detect from the code (Google Analytics/Tag Manager = analytics, ad networks = advertising)',
+            'analytics' => 'Analytics cookies',
+            'advertising' => 'Advertising cookies',
+            'functional' => 'Functional cookies',
+            'necessary' => 'Always run (strictly necessary only)',
+        ])->default('auto')->selectablePlaceholder(false)
+            ->helperText('Applies when the built-in cookie banner is on.');
     }
 }

@@ -411,3 +411,230 @@
     -webkit-user-select: none;
     user-select: none;
 }
+
+/* ---- Cookie consent banner and settings (resources/views/partials/consent.blade.php) ---- */
+.consent-banner {
+    position: fixed;
+    inset-inline: 0.75rem;
+    bottom: 0.75rem;
+    z-index: 60;
+    display: flex;
+    justify-content: center;
+}
+
+.consent-banner[hidden],
+.consent-embed[hidden],
+[data-consent-region][hidden],
+.consent-note[hidden] {
+    display: none;
+}
+
+.consent-card {
+    @apply flex w-full max-w-4xl flex-col gap-4 border border-rule bg-surface p-4 text-sm text-ink shadow-2xl sm:p-5 md:flex-row md:items-end;
+    border-radius: var(--r-panel);
+}
+
+.consent-copy {
+    @apply min-w-0 flex-1;
+}
+
+.consent-title {
+    @apply font-display text-lg font-semibold text-ink;
+}
+
+.consent-text {
+    @apply mt-1 text-muted;
+}
+
+.consent-links {
+    @apply mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm;
+}
+
+.consent-links a {
+    @apply text-ink underline underline-offset-2 hover:text-brand;
+}
+
+.consent-actions {
+    @apply flex flex-wrap gap-2 md:flex-nowrap;
+}
+
+.consent-btn {
+    @apply inline-flex min-h-10 flex-1 items-center justify-center whitespace-nowrap rounded-md px-4 py-2 text-sm font-semibold md:flex-none;
+}
+
+/* Accept and Reject share one look so neither choice is pushed. */
+.consent-btn-equal {
+    @apply bg-brand text-brand-ink;
+}
+
+.consent-btn-equal:hover {
+    filter: brightness(1.08);
+}
+
+.consent-btn-secondary {
+    @apply border border-rule bg-raised text-ink hover:border-brand;
+}
+
+.consent-dialog {
+    @apply m-auto w-[min(40rem,calc(100vw-1.5rem))] border border-rule bg-surface p-0 text-sm text-ink shadow-2xl;
+    border-radius: var(--r-panel);
+    max-height: calc(100vh - 2rem);
+}
+
+.consent-dialog::backdrop {
+    background: rgb(0 0 0 / 0.55);
+}
+
+.consent-dialog-body {
+    @apply p-5 sm:p-6;
+}
+
+.consent-dialog-head {
+    @apply flex items-start justify-between gap-4;
+}
+
+.consent-close {
+    @apply -mr-1 rounded p-1 text-muted hover:text-ink;
+}
+
+.consent-note {
+    @apply mt-3 rounded-md border border-rule bg-brand-soft p-3 text-ink;
+}
+
+.consent-list {
+    @apply mt-4 divide-y divide-rule border-y border-rule;
+}
+
+.consent-row {
+    @apply flex items-start justify-between gap-4 py-3;
+}
+
+.consent-row-title {
+    @apply block font-semibold text-ink;
+}
+
+.consent-row-text {
+    @apply mt-0.5 text-muted;
+}
+
+.consent-always {
+    @apply ml-2 rounded bg-raised px-1.5 py-0.5 text-[11px] font-medium text-muted;
+}
+
+/* Switches: a checkbox drawn as a toggle */
+.consent-switch {
+    @apply relative mt-1 h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full border border-rule bg-raised transition-colors;
+}
+
+.consent-switch::after,
+.consent-switch.is-locked > span {
+    content: '';
+    @apply absolute top-0.5 left-0.5 size-[1.125rem] rounded-full bg-muted transition-transform;
+}
+
+.consent-switch:checked,
+.consent-switch.is-locked {
+    @apply border-brand bg-brand;
+}
+
+.consent-switch:checked::after,
+.consent-switch.is-locked > span {
+    @apply translate-x-5 bg-brand-ink;
+}
+
+.consent-switch.is-locked {
+    @apply cursor-not-allowed opacity-60;
+}
+
+.consent-dialog-actions {
+    @apply mt-5 flex-wrap justify-end md:flex-wrap;
+}
+
+/* Placeholder over a video that waits for consent */
+.consent-embed {
+    @apply absolute inset-0 grid place-content-center gap-3 bg-raised p-4 text-center text-sm text-muted;
+}
+
+/* Midnight: navy card with a green rule along the top */
+[data-theme='midnight'] .consent-card {
+    border-top: 3px solid var(--c-brand);
+}
+
+/* Studio: white card on a hairline, cobalt buttons with the soft lift of its download button */
+[data-theme='studio'] .consent-card,
+[data-theme='studio'] .consent-dialog {
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgb(18 25 38 / 0.06), 0 18px 40px -12px rgb(18 25 38 / 0.28);
+}
+
+[data-theme='studio'] .consent-card {
+    border-top: 3px solid var(--c-brand);
+}
+
+[data-theme='studio'] .consent-btn {
+    border-radius: 0.6rem;
+}
+
+[data-theme='studio'] .consent-btn-equal {
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.25) inset, 0 6px 16px -6px rgb(42 85 199 / 0.55);
+}
+
+[data-theme='studio'] .consent-title {
+    letter-spacing: -0.02em;
+}
+
+/* Graphite: warm charcoal card, amber glow, rounder controls */
+[data-theme='graphite'] .consent-card,
+[data-theme='graphite'] .consent-dialog {
+    background: #202327;
+    box-shadow: 0 24px 50px -20px rgb(0 0 0 / 0.75), 0 0 0 1px rgb(214 162 74 / 0.18);
+}
+
+[data-theme='graphite'] .consent-btn {
+    border-radius: 0.75rem;
+}
+
+[data-theme='graphite'] .consent-btn-equal {
+    box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.22), 0 8px 22px -10px rgb(214 162 74 / 0.6);
+}
+
+[data-theme='graphite'] .consent-title {
+    font-weight: 700;
+    letter-spacing: -0.015em;
+}
+
+/* Sage: printed feel, forest band like its header, serif title, square corners */
+[data-theme='sage'] .consent-card {
+    border-top: 2px solid var(--c-ink);
+    background: #fbfcfa;
+}
+
+[data-theme='sage'] .consent-dialog {
+    background: #fbfcfa;
+    border-top: 4px solid #1f4a36;
+}
+
+[data-theme='sage'] .consent-btn,
+[data-theme='sage'] .consent-note {
+    border-radius: 0.25rem;
+}
+
+[data-theme='sage'] .consent-title {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+/* Aubergine: plum card with soft depth and pill buttons */
+[data-theme='aubergine'] .consent-card,
+[data-theme='aubergine'] .consent-dialog {
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 60px -24px rgb(0 0 0 / 0.8);
+}
+
+[data-theme='aubergine'] .consent-btn,
+[data-theme='aubergine'] .consent-always {
+    border-radius: 9999px;
+}
+
+[data-theme='aubergine'] .consent-note {
+    border-radius: 0.75rem;
+}

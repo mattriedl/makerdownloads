@@ -51,15 +51,16 @@
     @if ($siteTheme === 'midnight')<style>:root, .dark { --c-brand: {{ setting('primary_color', '#22c55e') }}; }</style>@endif
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    {{-- Optional tags wait for the visitor's cookie choice (App\Support\Consent, resources/js/consent.js). --}}
     @if (setting('ads_enabled', true) && setting('adsense_publisher_id'))
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-{{ setting('adsense_publisher_id') }}" crossorigin="anonymous"></script>
+        {!! \App\Support\Consent::gate('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-'.e(setting('adsense_publisher_id')).'" crossorigin="anonymous"></script>', 'advertising') !!}
     @endif
     @if (setting('google_analytics_id'))
-        <script async src="https://www.googletagmanager.com/gtag/js?id={{ setting('google_analytics_id') }}"></script>
-        <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',@json(setting('google_analytics_id')));</script>
+        {!! \App\Support\Consent::gate('<script async src="https://www.googletagmanager.com/gtag/js?id='.e(setting('google_analytics_id')).'"></script>'
+            .'<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());gtag(\'config\','.json_encode((string) setting('google_analytics_id'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP).');</script>', 'analytics') !!}
     @endif
-    {!! setting('consent_cmp_code') !!}
-    {!! setting('head_code') !!}
+    {!! \App\Support\Consent::code('consent_cmp_code') !!}
+    {!! \App\Support\Consent::code('head_code') !!}
     @if (setting('custom_css'))<style>{!! strip_tags(setting('custom_css')) !!}</style>@endif
     {{ $head ?? '' }}
 </head>
@@ -215,18 +216,19 @@
     </div>
     <div class="border-t border-rule py-4 text-center text-xs text-muted">
         © {{ date('Y') }} {{ $siteName }}. Downloads link to their publishers; trademarks belong to their owners.
+        @if (\App\Support\Consent::enabled())
+            <span class="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1">
+                <button type="button" class="underline-offset-2 hover:text-ink hover:underline" data-consent-open>Cookie settings</button>
+                <button type="button" class="underline-offset-2 hover:text-ink hover:underline" data-consent-open="optout">Do Not Sell or Share My Personal Information</button>
+            </span>
+        @endif
     </div>
 </footer>
 
 <x-ad-slot zone="sticky_mobile_footer" class="fixed inset-x-0 bottom-0 z-40 bg-surface/95 py-1 md:hidden"/>
 
-@if (setting('consent_banner_enabled', true) && ! setting('consent_cmp_code'))
-    <div id="cookie-notice" class="fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-xl items-center gap-3 rounded-lg border border-rule bg-raised p-3 text-sm shadow-lg md:bottom-4" role="region" aria-label="Cookie notice" hidden>
-        <p class="flex-1 text-muted">We use cookies for sign-in, analytics and ads.
-            @if ($nav->footerPages()->firstWhere('slug', 'cookie-policy'))<a href="{{ route('pages.show', 'cookie-policy') }}" class="text-ink underline">Cookie policy</a>@endif
-        </p>
-        <button type="button" class="rounded bg-brand px-3 py-1.5 font-semibold text-brand-ink">OK</button>
-    </div>
+@if (\App\Support\Consent::enabled())
+    @include('partials.consent')
 @endif
 
 @if (app(\App\Support\AdTracker::class)->needsBannerPromote)
@@ -246,7 +248,7 @@
     </script>
     <script src="{{ \App\Support\BannerPromote::scriptUrl() }}" async></script>
 @endif
-{!! setting('live_chat_code') !!}
-{!! setting('body_end_code') !!}
+{!! \App\Support\Consent::code('live_chat_code') !!}
+{!! \App\Support\Consent::code('body_end_code') !!}
 </body>
 </html>

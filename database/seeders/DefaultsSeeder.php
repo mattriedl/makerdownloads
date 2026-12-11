@@ -148,8 +148,12 @@ class DefaultsSeeder extends Seeder
                 'content_protection_message' => 'This function has been disabled on this website.',
                 'adsense_publisher_id' => null,
                 'ads_txt' => null,
-                'consent_banner_enabled' => true,
-                'consent_cmp_code' => null, // Google-certified CMP snippet for EU/UK visitors
+                'consent_banner_enabled' => true, // replaced by consent_manager
+                'consent_manager' => 'builtin', // builtin (App\Support\Consent), external (consent_cmp_code), off
+                'consent_mode' => 'regional', // regional: opt-in in EEA/UK/CH, opt-out elsewhere; optin: everywhere
+                'consent_optin_countries' => null,
+                'consent_cmp_code' => null, // another CMP's snippet, or tag code that waits for consent
+                'consent_cmp_code_consent' => 'auto',
             ],
             'community' => [
                 'reviews_enabled' => true,
@@ -161,8 +165,11 @@ class DefaultsSeeder extends Seeder
                 'captcha_provider' => 'turnstile', // turnstile, recaptcha, none
                 'captcha_site_key' => null,
                 'live_chat_code' => null,
+                'live_chat_code_consent' => 'auto',
                 'head_code' => null,
+                'head_code_consent' => 'auto',
                 'body_end_code' => null,
+                'body_end_code_consent' => 'auto',
                 'custom_css' => null,
                 'google_login_enabled' => false,
                 'google_client_id' => null,

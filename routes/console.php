@@ -10,3 +10,4 @@ Schedule::command('links:check')->dailyAt('02:15')->withoutOverlapping(120)->run
 // Housekeeping
 Schedule::command('queue:prune-failed --hours=168')->daily();
 Schedule::command('auth:clear-resets')->daily();
+Schedule::command('model:prune', ['--model' => [\App\Models\ConsentLog::class]])->daily();

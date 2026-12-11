@@ -27,7 +27,8 @@
                          loading="lazy" class="mx-auto h-auto max-w-full rounded">
                 </a>
             @else
-                {!! $ad->code !!}
+                {{-- Pasted ad code may set the ad network's cookies, so it waits for advertising consent. --}}
+                {!! \App\Support\Consent::gate((string) $ad->code, 'advertising') !!}
             @endif
         </div>
     @else

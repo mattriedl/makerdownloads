@@ -7,6 +7,7 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BrowseController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\ConsentController;
 use App\Http\Controllers\CopyrightNoticeController;
 use App\Http\Controllers\DownloadController;
 use App\Http\Controllers\FallbackController;
@@ -73,6 +74,10 @@ Route::get('/copyright-notice', [CopyrightNoticeController::class, 'create'])->n
 Route::post('/copyright-notice', [CopyrightNoticeController::class, 'store'])->middleware('throttle:5,60')->name('copyright.store');
 Route::get('/contact', [ContactController::class, 'create'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:5,10')->name('contact.store');
+
+// Cookie banner choices (no CSRF token: cached pages and first visits may not have one)
+Route::post('/consent', [ConsentController::class, 'store'])
+    ->middleware('throttle:20,1')->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class)->name('consent.store');
 
 // Ads
 Route::get('/ads/{ad}/click', [AdController::class, 'click'])->middleware('throttle:60,1')->name('ads.click');

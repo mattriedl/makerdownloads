@@ -8,7 +8,10 @@ use Illuminate\Console\Command;
 /** Loads the legal pages kept in tools/legal/*.html into the pages table (see tools/legal/README.md). */
 class LoadLegalPages extends Command
 {
-    protected $signature = 'pages:load-legal {--dry-run : Show what would change}';
+    protected $signature = 'pages:load-legal
+        {--dry-run : Show what would change}
+        {--only= : Comma-separated slugs to load, e.g. cookie-policy,privacy-policy}
+        {--existing : Only update pages that already exist}';
 
     protected $description = 'Load About, Privacy, Terms, DMCA and Cookie pages from tools/legal';
 
@@ -31,7 +34,15 @@ class LoadLegalPages extends Command
         $email = (string) (setting('site_email') ?: 'admin@'.parse_url(config('app.url'), PHP_URL_HOST));
         $updated = now()->format('F j, Y');
 
+        $only = array_filter(array_map('trim', explode(',', (string) $this->option('only'))));
+
         foreach (self::PAGES as $slug => [$file, $title, $seoTitle, $seoDescription]) {
+            if ($only && ! in_array($slug, $only, true)) {
+                continue;
+            }
+            if ($this->option('existing') && ! Page::where('slug', $slug)->exists()) {
+                continue;
+            }
             $html = file_get_contents(base_path('tools/legal/'.$file));
             $body = strtr($html, ['{{site_email}}' => e($email), '{{updated}}' => $updated]);
             $page = Page::firstOrNew(['slug' => $slug]);
