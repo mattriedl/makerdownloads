@@ -349,6 +349,7 @@ class LibraryImport extends Command
             .'<h2>How to use it</h2><p>'.e($use).'</p>'
             .'<p>Downloads come as a zip built for you on the spot. Pick a single format to keep the download small.'
             .($archives ? ' Inside the zip, open the '.implode(' / ', $archives).' archive with a free tool such as 7-Zip (Windows) or Keka (Mac).' : '')
+            .(preg_match('/(^|\s)\d{3}:/', $row['format_counts'] ?? '') ? ' The archive is split into numbered parts (.001, .002 …): keep them in one folder and open the .001 file.' : '')
             .'</p>';
 
         return [$short, $html];

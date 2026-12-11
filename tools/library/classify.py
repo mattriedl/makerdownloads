@@ -233,6 +233,9 @@ TRADEMARKS = ["warhammer", "40k", "eldar", "aeldari", "space marines?", "sisters
               "escudos", "dibujos animados", "cartoon characters", "cartoons?", "superheroes", "super heroes",
               "anime", "logos", "loghi", "brands?"]
 
+# Whole folders held back (all Warhammer 40k / Age of Sigmar; their downloads are deferred too).
+HOLD_PATHS = ["TableTopMinis/MINI (236)", "TableTopMinis/+Tabletop & Miniatures/Herasy Labs 37"]
+
 THREE_D = ["stl", "obj", "3mf", "lys", "ctb", "chitubox", "blend", "fbx", "ztl", "step", "stp", "gcode"]
 DESIGN = ["svg", "png", "eps", "ai", "pdf", "psd", "dxf", "cdr", "jpg", "jpeg", "tif", "tiff", "webp"]
 ARCHIVE = ["rar", "7z", "zip"]
@@ -250,6 +253,11 @@ def formats_for(row, category):
     else:
         main = [e for e in DESIGN + ARCHIVE if counts.get(e)]
     main.sort(key=lambda e: -counts[e])
+    # Split archives (pack.7z.001, .002 ...): one pack in numbered parts. With nothing else in the
+    # folder they are the download ("7z", a single button with every part); next to other files
+    # the "All files" button already includes them.
+    if not main and any(re.fullmatch(r"\d{3}", e) for e in counts):
+        main = ["7z"]
     return main[:4], counts
 
 
@@ -274,7 +282,9 @@ def classify(row):
     title, how = best_title(row)
     text = " " + " ".join([title, row["title"], row["path"]]).lower().replace("_", " ").replace("-", " ") + " "
     status = "ready"
-    if "250000+ fonts, svgs & icons" in row["path"].lower():
+    if any(row["path"].startswith(p) for p in HOLD_PATHS):
+        status = "HOLD (trademark: warhammer)"
+    elif "250000+ fonts, svgs & icons" in row["path"].lower():
         status = "HOLD (license: old icon & font collection)"
     hold = None if status != "ready" else next((w for w in TRADEMARKS if has(text, [w])), None)
     if hold:
