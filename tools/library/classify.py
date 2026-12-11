@@ -229,12 +229,14 @@ TRADEMARKS = ["warhammer", "40k", "eldar", "aeldari", "space marines?", "sisters
               "world of warcraft", "warcraft", "overwatch", "league of legends", "one piece", "naruto",
               "dragon ?ball", "attack on titan", "demon slayer", "my little pony", "barbie", "hello kitty",
               "sesame street", "peppa", "paw patrol", "bluey", "grinch", "snoopy", "peanuts",
+              "aladdin", "warner bros", "disney", "smurfs", "ratatouille", "little mermaid", "peter pan",
               "football teams", "football shields", "times brasileiros", "times internacionais", "equipos de f",
               "escudos", "dibujos animados", "cartoon characters", "cartoons?", "superheroes", "super heroes",
               "anime", "logos", "loghi", "brands?"]
 
 # Whole folders held back (all Warhammer 40k / Age of Sigmar; their downloads are deferred too).
-HOLD_PATHS = ["TableTopMinis/MINI (236)", "TableTopMinis/+Tabletop & Miniatures/Herasy Labs 37"]
+HOLD_PATHS = ["TableTopMinis/MINI (236)", "TableTopMinis/+Tabletop & Miniatures/Herasy Labs 37",
+              "TshirtDesigns/200 000/1/1/800 Characters"]  # 800 Characters: Disney, Warner, Garfield, Smurfs ...
 
 THREE_D = ["stl", "obj", "3mf", "lys", "ctb", "chitubox", "blend", "fbx", "ztl", "step", "stp", "gcode"]
 DESIGN = ["svg", "png", "eps", "ai", "pdf", "psd", "dxf", "cdr", "jpg", "jpeg", "tif", "tiff", "webp"]
@@ -283,7 +285,7 @@ def classify(row):
     text = " " + " ".join([title, row["title"], row["path"]]).lower().replace("_", " ").replace("-", " ") + " "
     status = "ready"
     if any(row["path"].startswith(p) for p in HOLD_PATHS):
-        status = "HOLD (trademark: warhammer)"
+        status = "HOLD (trademark: " + ("characters" if "800 Characters" in row["path"] else "warhammer") + ")"
     elif "250000+ fonts, svgs & icons" in row["path"].lower():
         status = "HOLD (license: old icon & font collection)"
     hold = None if status != "ready" else next((w for w in TRADEMARKS if has(text, [w])), None)
