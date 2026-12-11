@@ -9,8 +9,9 @@
     <div class="grid gap-8 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:items-start">
         <div class="space-y-4 lg:sticky lg:top-4">
             <section class="panel p-6 text-center" data-countdown="{{ $seconds }}" aria-live="polite">
-                <p class="text-sm text-muted">{{ $link->label }}</p>
+                <p class="text-sm text-muted">{{ $link->optionName() }}</p>
                 <h1 class="mt-1 text-xl font-semibold leading-tight">{{ $item->title }}</h1>
+                @include('items.countdown._option', ['class' => 'mt-1 text-xs text-muted'])
                 <p class="mt-1 text-sm text-muted">@if ($item->version)v{{ $item->version }}@endif @if ($size) · {{ $size }}@endif</p>
 
                 {{-- A ring that fills as the seconds run down --}}

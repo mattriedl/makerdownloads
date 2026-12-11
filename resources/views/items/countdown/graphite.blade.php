@@ -18,8 +18,9 @@
                     <div class="min-w-0">
                         <h1 class="text-3xl leading-tight sm:text-4xl">{{ $item->title }}</h1>
                         <p class="mt-1 text-sm text-muted">
-                            {{ $link->label }}@if ($item->version) · v{{ $item->version }}@endif @if ($size) · {{ $size }}@endif
+                            <span class="font-medium text-ink">{{ $link->optionName() }}</span>@if ($item->version) · v{{ $item->version }}@endif @if ($size) · {{ $size }}@endif
                         </p>
+                        @include('items.countdown._option', ['class' => 'mt-1 text-sm text-muted'])
                     </div>
                     <p data-waiting class="shrink-0 text-right leading-none">
                         <span data-seconds class="font-display text-6xl font-bold tabular-nums text-brand">{{ $seconds }}</span><span class="ml-1 text-xl text-muted">s</span>

@@ -15,13 +15,14 @@
         <div class="min-w-0 space-y-4">
             <section class="panel overflow-hidden" data-countdown="{{ $seconds }}" aria-live="polite">
                 <div class="border-b border-rule px-6 py-4 sm:px-7">
-                    <p class="text-sm text-muted">{{ $link->label }}</p>
+                    <p class="text-sm text-muted">{{ $link->optionName() }}</p>
                     <h1 class="mt-1 text-2xl font-bold leading-tight sm:text-3xl">{{ $item->title }}</h1>
                     <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
                         @if ($item->version)<span>Version {{ $item->version }}</span>@endif
                         @if ($size)<span>{{ $size }}</span>@endif
                         @if ($item->category)<span>{{ $item->category->name }}</span>@endif
                     </p>
+                    @include('items.countdown._option', ['class' => 'mt-1 text-sm text-muted'])
                 </div>
 
                 <div class="px-6 py-5 sm:px-7">

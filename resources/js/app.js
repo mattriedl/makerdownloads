@@ -116,3 +116,44 @@ if (document.body.hasAttribute('data-protect')) {
         if (blocked) event.preventDefault();
     });
 }
+
+// Screenshot gallery: thumbnails switch the large image, arrows and keys step through, click opens full screen.
+document.querySelectorAll('[data-gallery]').forEach((gallery) => {
+    const thumbs = [...gallery.querySelectorAll('[data-gallery-thumb]')];
+    const main = gallery.querySelector('[data-gallery-main]');
+    const index = gallery.querySelector('[data-gallery-index]');
+    const dialog = gallery.querySelector('[data-gallery-dialog]');
+    const full = gallery.querySelector('[data-gallery-full]');
+    let current = 0;
+
+    const show = (i) => {
+        if (!thumbs.length) return;
+        current = (i + thumbs.length) % thumbs.length;
+        const t = thumbs[current];
+        main.src = t.dataset.large;
+        main.alt = t.dataset.alt;
+        if (full && dialog?.open) { full.src = t.dataset.full; full.alt = t.dataset.alt; }
+        if (index) index.textContent = String(current + 1);
+        thumbs.forEach((el, n) => {
+            el.classList.toggle('border-brand', n === current);
+            el.classList.toggle('border-transparent', n !== current);
+            n === current ? el.setAttribute('aria-current', 'true') : el.removeAttribute('aria-current');
+        });
+    };
+
+    thumbs.forEach((t, n) => t.addEventListener('click', (e) => { e.preventDefault(); show(n); }));
+    gallery.querySelectorAll('[data-gallery-prev]').forEach((b) => b.addEventListener('click', () => show(current - 1)));
+    gallery.querySelectorAll('[data-gallery-next]').forEach((b) => b.addEventListener('click', () => show(current + 1)));
+    gallery.querySelector('[data-gallery-open]')?.addEventListener('click', () => {
+        if (!dialog || !full) return;
+        full.src = thumbs[current].dataset.full;
+        full.alt = thumbs[current].dataset.alt;
+        dialog.showModal();
+    });
+    gallery.querySelector('[data-gallery-close]')?.addEventListener('click', () => dialog.close());
+    dialog?.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    dialog?.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') show(current - 1);
+        if (e.key === 'ArrowRight') show(current + 1);
+    });
+});

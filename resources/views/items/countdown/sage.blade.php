@@ -16,8 +16,9 @@
                 <dl class="mt-4 grid max-w-md grid-cols-3 gap-4 text-sm">
                     <div><dt class="text-muted">Version</dt><dd class="mt-0.5 font-medium">{{ $item->version ?: '—' }}</dd></div>
                     <div><dt class="text-muted">Size</dt><dd class="mt-0.5 font-medium">{{ $size ?: '—' }}</dd></div>
-                    <div><dt class="text-muted">From</dt><dd class="mt-0.5 truncate font-medium">{{ $link->label }}</dd></div>
+                    <div><dt class="text-muted">Option</dt><dd class="mt-0.5 truncate font-medium">{{ $link->optionName() }}</dd></div>
                 </dl>
+                @include('items.countdown._option', ['class' => 'mt-3 text-sm text-muted'])
             </div>
 
             {{-- The stub: dashed edge with two notches, the seconds in large serif figures --}}

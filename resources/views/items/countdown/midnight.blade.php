@@ -27,10 +27,11 @@
                     </div>
 
                     <div class="min-w-0 flex-1 text-center sm:text-left">
-                        <p class="text-sm text-muted">{{ $link->label }} for</p>
+                        <p class="text-sm text-muted">{{ $link->optionName() }} for</p>
                         <h1 class="mt-1 font-display text-3xl font-bold leading-tight">{{ $item->title }}
                             @if ($item->version)<span class="font-sans text-base font-medium text-muted">{{ $item->version }}</span>@endif
                         </h1>
+                        @include('items.countdown._option', ['class' => 'mt-1 text-sm text-muted'])
                         <div data-waiting class="mt-3">
                             <p class="font-medium">Your download link will be ready in a few seconds.</p>
                             <p class="mt-0.5 text-sm text-muted">Keep this tab open. The button appears right here.</p>

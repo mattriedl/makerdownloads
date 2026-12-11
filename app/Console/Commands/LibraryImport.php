@@ -311,14 +311,21 @@ class LibraryImport extends Command
     {
         $title = e($row['title']);
         $sub = e($row['subcategory']);
-        $fmt = $formats ? implode(', ', $formats) : 'the original files';
+        // Packs that are themselves archives (RAR, 7Z) say so, rather than listing "RAR" as a model format.
+        $archives = array_values(array_intersect(array_map('strtoupper', $formats), ['RAR', '7Z']));
+        $others = array_values(array_diff($formats, $archives));
+        $fmt = $archives
+            ? ($others ? implode(', ', $others).', plus files packed in a '.implode(' / ', $archives).' archive' : 'files packed in a '.implode(' / ', $archives).' archive')
+            : ($formats ? implode(', ', $formats) : 'the original files');
         $files = (int) $row['files'];
         $fileWord = $files === 1 ? 'file' : 'files';
 
         [$short, $intro, $use] = match ($row['category']) {
             'Tabletop Miniatures' => [
                 "{$row['title']}: 3D-printable tabletop miniature files ({$fmt}) from our {$row['subcategory']} collection, ready for your slicer.",
-                "<strong>{$title}</strong> is a 3D-printable tabletop miniature pack from our {$sub} collection. It contains {$files} {$fileWord} in {$fmt} format, ready to load into your slicer.",
+                $archives
+                    ? "<strong>{$title}</strong> is a 3D-printable tabletop miniature pack from our {$sub} collection. It comes as {$fmt}, ready to unpack and load into your slicer."
+                    : "<strong>{$title}</strong> is a 3D-printable tabletop miniature pack from our {$sub} collection. It contains {$files} {$fileWord} in {$fmt} format, ready to load into your slicer.",
                 'Print on a resin or FDM printer. Check the scale for your game system, and add supports in your slicer if the pack does not include a pre-supported version.',
             ],
             'T-Shirt Designs' => [
@@ -340,7 +347,9 @@ class LibraryImport extends Command
         $html = "<p>{$intro}</p>"
             ."<h2>What's included</h2><ul><li>Formats: ".e($fmt)."</li><li>Files: {$files}</li><li>Download size: ".e($size)."</li>{$buttons}</ul>"
             .'<h2>How to use it</h2><p>'.e($use).'</p>'
-            .'<p>Downloads come as a zip built for you on the spot. Pick a single format to keep the download small.</p>';
+            .'<p>Downloads come as a zip built for you on the spot. Pick a single format to keep the download small.'
+            .($archives ? ' Inside the zip, open the '.implode(' / ', $archives).' archive with a free tool such as 7-Zip (Windows) or Keka (Mac).' : '')
+            .'</p>';
 
         return [$short, $html];
     }

@@ -75,6 +75,23 @@ class ItemLink extends Model
         return $this->type === self::TYPE_FOLDER;
     }
 
+    /**
+     * The option's name as visitors see it: "Complete pack" for a whole-folder link with a generic
+     * label, "STL files only" for a single-format link, otherwise the admin's own label ("Part 1").
+     */
+    public function optionName(): string
+    {
+        $formats = $this->formatList();
+        if ($formats) {
+            return implode(' + ', array_map('strtoupper', $formats)).' files only';
+        }
+        if (in_array(strtolower(trim((string) $this->label)), ['', 'download', 'all files', 'all formats'], true)) {
+            return 'Complete pack';
+        }
+
+        return $this->label;
+    }
+
     /** Lower-case extensions this link includes; empty = every file in the folder. */
     public function formatList(): array
     {

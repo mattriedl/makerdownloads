@@ -77,24 +77,7 @@
                 <p class="mt-4 max-w-[70ch] text-[15.5px]">{{ $item->short_description }}</p>
             @endif
 
-            <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
-                @if ($primary = $item->activeLinks->first())
-                    <a href="{{ route('items.get', [$item, $primary]) }}" class="btn-download sm:min-w-64" rel="nofollow">
-                        <x-ui-icon name="download" class="size-6"/> Download {{ $item->file_size ? '('.$item->file_size.')' : '' }}
-                    </a>
-                @else
-                    <p class="rounded-md border border-rule px-4 py-3 text-muted">No download available right now.</p>
-                @endif
-                @if ($item->activeLinks->count() > 1)
-                    <details class="relative">
-                        <summary class="btn-quiet cursor-pointer list-none">Other download links ({{ $item->activeLinks->count() - 1 }})</summary>
-                        <ul class="absolute z-10 mt-2 w-72 rounded-md border border-rule bg-raised p-1 shadow-lg">
-                            @foreach ($item->activeLinks->skip(1) as $link)
-                                <li><a href="{{ route('items.get', [$item, $link]) }}" rel="nofollow" class="block rounded px-3 py-2 text-sm hover:bg-surface">{{ $link->label }} @if ($link->file_size)<span class="text-muted">{{ $link->file_size }}</span>@endif</a></li>
-                            @endforeach
-                        </ul>
-                    </details>
-                @endif
+            <div class="mt-5 flex flex-wrap items-center gap-3">
                 @auth
                     <form method="post" action="{{ route('items.favorite', $item) }}">
                         @csrf
@@ -105,26 +88,22 @@
                 @else
                     <a href="{{ route('login') }}" class="btn-quiet"><x-ui-icon name="star" class="size-4"/> Save</a>
                 @endauth
-                <span class="flex items-center gap-1.5 text-xs text-muted sm:ml-auto"><x-ui-icon name="shield" class="size-4"/>Links checked daily</span>
+                @if ($item->activeLinks->isNotEmpty())
+                    {{-- The download options sit below the screenshots and details, so visitors look through the item first --}}
+                    <p class="flex items-center gap-1.5 text-sm text-muted">
+                        <x-ui-icon name="download" class="size-4"/>
+                        {{ $item->activeLinks->count() > 1 ? $item->activeLinks->count().' download options' : 'Download' }} further down this page, after the details
+                    </p>
+                @endif
             </div>
-            <x-member-cta variant="inline" class="mt-4"/>
         </header>
 
         <x-ad-slot zone="item_below_download" :category="$item->category_id" :label="true" class="my-5"/>
 
         @if ($item->screenshots->isNotEmpty())
             <section class="mt-6" aria-labelledby="screens">
-                <h2 id="screens" class="section-title mb-3">Screenshots</h2>
-                <div class="scrollbar-none -mx-4 flex snap-x gap-3 overflow-x-auto px-4">
-                    @foreach ($item->screenshots as $shot)
-                        <figure class="shrink-0 snap-start">
-                            <a href="{{ asset('storage/'.$shot->path) }}" target="_blank">
-                                <img src="{{ asset('storage/'.$shot->path) }}" alt="{{ $shot->caption ?: $item->title.' screenshot '.$loop->iteration }}" loading="lazy" class="h-48 w-auto rounded-md border border-rule sm:h-60">
-                            </a>
-                            @if ($shot->caption)<figcaption class="mt-1 text-xs text-muted">{{ $shot->caption }}</figcaption>@endif
-                        </figure>
-                    @endforeach
-                </div>
+                <h2 id="screens" class="section-title mb-3">Images</h2>
+                <x-gallery :item="$item"/>
             </section>
         @endif
 
@@ -167,6 +146,8 @@
                 </button>
             </aside>
         </div>
+
+        @include('items._downloads')
 
         @if ($item->changelog || $item->versions->isNotEmpty())
             <section class="mt-8" aria-labelledby="changes">
