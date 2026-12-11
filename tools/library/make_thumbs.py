@@ -74,6 +74,36 @@ def render(p, tmp):
     return None
 
 
+def stand_upright(v):
+    """Models are drawn Z-up, but some packs export Y-up (a figure then lies on its back). The side
+    a model stands on carries a large flat face (a base, a floor): find the extreme side with the
+    most outward-facing flat area and turn the model so that side is the bottom. Only clear cases
+    move: the winning side needs 3x the flat area of the side opposite it and of the current bottom,
+    so thin panels and tiles (flat on both faces) stay as they are."""
+    import numpy as np
+    n = np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0])
+    a = 0.5 * np.linalg.norm(n, axis=1)
+    n = n / (2 * a[:, None] + 1e-12)
+    c = v.mean(1)
+    lo, hi = v.reshape(-1, 3).min(0), v.reshape(-1, 3).max(0)
+    ext = np.maximum(hi - lo, 1e-9)
+    flat = {}
+    for ax in range(3):
+        for sgn in (-1, 1):
+            near = (c[:, ax] - lo[ax] < 0.03 * ext[ax]) if sgn < 0 else (hi[ax] - c[:, ax] < 0.03 * ext[ax])
+            flat[(ax, sgn)] = float(a[near & (n[:, ax] * sgn > 0.95)].sum())
+    bottom = max(flat, key=flat.get)
+    if bottom == (2, -1) or flat[bottom] < 3 * max(flat[(bottom[0], -bottom[1])], flat[(2, -1)], 1e-9):
+        return v
+    ax, sgn = bottom
+    x, y, z = v[..., 0], v[..., 1], v[..., 2]
+    if ax == 2:                                  # upside down: turn over about X
+        return np.stack([x, -y, -z], -1)
+    if ax == 1:                                  # bottom at -Y: +Y becomes up (and the reverse)
+        return np.stack([x, sgn * z, -sgn * y], -1)
+    return np.stack([sgn * z, y, -sgn * x], -1)  # bottom on an X side
+
+
 def render_stl(p, tmp, res=1600):
     """Solid, shaded view of an STL: every triangle is sampled into a depth buffer (no triangles
     dropped, so no see-through holes), lit from the upper left, then downsampled for smooth edges."""
@@ -84,6 +114,7 @@ def render_stl(p, tmp, res=1600):
     v = mesh.Mesh.from_file(str(p)).vectors.astype(np.float32)          # (N, 3, 3)
     if len(v) == 0:
         return None
+    v = stand_upright(v)
     az, el = np.radians(-50), np.radians(20)
     rz = np.array([[np.cos(az), -np.sin(az), 0], [np.sin(az), np.cos(az), 0], [0, 0, 1]], np.float32)
     v = v @ rz.T
