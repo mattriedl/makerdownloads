@@ -138,4 +138,23 @@ class LibraryImportTest extends TestCase
         $this->import()->expectsOutputToContain('Created 0 draft(s)')->assertSuccessful();
         $this->assertSame(2, Item::count());
     }
+
+    public function test_items_can_be_scheduled_a_few_per_day_and_go_live_on_their_own(): void
+    {
+        $this->travelTo(\Carbon\Carbon::parse('2027-03-01 05:00', 'America/Los_Angeles'));
+        $this->import(['--schedule-per-day' => 2, '--schedule-hours' => '9-17'])->assertSuccessful();
+
+        $items = Item::orderBy('published_at')->get();
+        $this->assertCount(2, $items);
+        $this->assertSame([Item::STATUS_SCHEDULED, Item::STATUS_SCHEDULED], $items->pluck('status')->all());
+        $times = $items->map(fn ($i) => $i->published_at->setTimezone('America/Los_Angeles')->format('Y-m-d H:i'))->all();
+        $this->assertSame(['2027-03-01 09:00', '2027-03-01 13:00'], $times);
+        $this->get('/download/goblins')->assertNotFound();
+
+        // A later batch continues after the last slot (next day once the window is full).
+        $this->travelTo(\Carbon\Carbon::parse('2027-03-01 09:30', 'America/Los_Angeles'));
+        $this->artisan('content:release-scheduled')->assertSuccessful();
+        $this->assertSame(1, Item::where('status', Item::STATUS_PUBLISHED)->count());
+        $this->get('/download/'.$items->first()->slug)->assertOk();
+    }
 }

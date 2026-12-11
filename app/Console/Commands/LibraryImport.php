@@ -34,6 +34,9 @@ class LibraryImport extends Command
         {--refresh-images : For packs already imported, replace the thumbnail and screenshots with the current ones}
         {--refresh-text : For packs already imported, re-apply title, category, description and SEO fields from the list}
         {--imported=/srv/library/_scan/imported-paths.txt : Library paths already published (kept up to date by this command)}
+        {--schedule-per-day=0 : Instead of drafts, schedule the new items to go live this many per day, spread through the day}
+        {--schedule-hours=7-21 : Release window per day (24h, in --schedule-tz)}
+        {--schedule-tz=America/Los_Angeles : Time zone of the release window}
         {--dry-run : Show what would be created without saving anything}';
 
     protected $description = 'Create draft items from the classified download library (makerdownloads.com)';
@@ -52,6 +55,8 @@ class LibraryImport extends Command
 
     /** @var list<string> */
     private array $allPacks = [];
+
+    private ?\Carbon\CarbonImmutable $lastSlot = null;
 
     /** @var list<string> library paths that already belong to an item */
     private array $imported = [];
@@ -224,6 +229,42 @@ class LibraryImport extends Command
         return $out;
     }
 
+    /**
+     * Draft, or (with --schedule-per-day) scheduled at the next free release slot: N evenly spaced
+     * times inside the daily window, continuing after the latest item already scheduled.
+     */
+    private function publishState(): array
+    {
+        $perDay = max(0, (int) $this->option('schedule-per-day'));
+        if ($perDay === 0) {
+            return ['status' => Item::STATUS_DRAFT];
+        }
+        [$from, $to] = array_map('intval', explode('-', (string) $this->option('schedule-hours')) + [1 => 21]);
+        $tz = (string) $this->option('schedule-tz');
+        $gap = max(1, intdiv(max(1, $to - $from) * 60, $perDay));            // minutes between releases
+
+        if ($this->lastSlot === null) {
+            $latest = Item::where('status', Item::STATUS_SCHEDULED)->max('published_at');
+            $this->lastSlot = \Carbon\CarbonImmutable::parse($latest ?? now())->setTimezone($tz);
+            if ($latest === null) {
+                $this->lastSlot = $this->lastSlot->subMinutes($gap);             // first one can go right away
+            }
+        }
+        $next = $this->lastSlot->addMinutes($gap);
+        $dayStart = $next->setTime($from, 0);
+        if ($next->lt($dayStart)) {
+            $next = $dayStart;
+        } elseif ($next->gt($next->setTime($to, 0))) {
+            $next = $next->addDay()->setTime($from, 0);
+        }
+        if ($next->lt(now($tz))) {
+            $next = now($tz)->toImmutable()->addMinute();
+        }
+        $this->lastSlot = $next;
+
+        return ['status' => Item::STATUS_SCHEDULED, 'published_at' => $next->utc()];
+    }
+
     /** True when a path is, contains, or sits inside a path that is already on the site. */
     private function overlapsImported(array $paths): bool
     {
@@ -305,7 +346,7 @@ class LibraryImport extends Command
             'description' => $html,
             'file_size' => $size,
             'file_type' => Str::limit(implode(', ', $formatNames), 50, ''),
-            'status' => Item::STATUS_DRAFT,
+            ...$this->publishState(),
             'seo_title' => $this->seoTitle($row, $formatNames),
             'seo_description' => $this->seoDescription($row, $formatNames),
         ]);
