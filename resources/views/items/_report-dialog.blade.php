@@ -28,7 +28,7 @@
         <div>
             <label for="report-message" class="mb-1 block text-sm font-medium">Details</label>
             <textarea id="report-message" name="message" rows="4" class="field" maxlength="3000">{{ old('message') }}</textarea>
-            <p class="mt-1 text-xs text-muted">For copyright complaints, name the work and show where it's yours.</p>
+            <p class="mt-1 text-xs text-muted">Copyright owner? A formal notice is handled fastest: <a href="{{ route('copyright.create', ['item' => $item->slug]) }}" class="text-ink underline">submit a copyright notice</a>.</p>
         </div>
         <div class="grid gap-3 sm:grid-cols-2">
             <div>

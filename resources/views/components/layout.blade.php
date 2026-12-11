@@ -54,7 +54,8 @@
     @if (setting('custom_css'))<style>{!! strip_tags(setting('custom_css')) !!}</style>@endif
     {{ $head ?? '' }}
 </head>
-<body class="min-h-screen pb-16 md:pb-0"@if (setting('content_protection', true) && ! auth()->user()?->isStaff()) data-protect @endif>
+@php($protect = setting('content_protection', true) && (! auth()->user()?->isStaff() || request()->boolean('preview_protection')))
+<body class="min-h-screen pb-16 md:pb-0"@if ($protect) data-protect="{{ setting('content_protection_message') ?: 'This function has been disabled on this website.' }}" @endif>
 <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-brand focus:px-3 focus:py-2 focus:text-brand-ink">Skip to content</a>
 
 <header class="site-header border-b border-rule bg-surface">

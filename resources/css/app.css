@@ -404,3 +404,10 @@
     inherits: false;
     initial-value: 0deg;
 }
+
+/* Content protection: no image callout or selection on long-press (phones) */
+.protect img {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}

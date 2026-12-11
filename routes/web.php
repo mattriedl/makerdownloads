@@ -7,6 +7,7 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BrowseController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\CopyrightNoticeController;
 use App\Http\Controllers\DownloadController;
 use App\Http\Controllers\FallbackController;
 use App\Http\Controllers\FeedbackController;
@@ -68,6 +69,8 @@ Route::get('/blog/category/{blogCategory:slug}', [BlogController::class, 'catego
 Route::get('/blog/{post:slug}', [BlogController::class, 'show'])->name('blog.show');
 Route::get('/page/{page:slug}', [PageController::class, 'show'])->name('pages.show');
 Route::get('/membership', [MembershipController::class, 'index'])->name('membership');
+Route::get('/copyright-notice', [CopyrightNoticeController::class, 'create'])->name('copyright.create');
+Route::post('/copyright-notice', [CopyrightNoticeController::class, 'store'])->middleware('throttle:5,60')->name('copyright.store');
 Route::get('/contact', [ContactController::class, 'create'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:5,10')->name('contact.store');
 

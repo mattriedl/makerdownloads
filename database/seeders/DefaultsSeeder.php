@@ -145,6 +145,7 @@ class DefaultsSeeder extends Seeder
                 'countdown_enabled' => true,
                 'countdown_seconds' => 10,
                 'content_protection' => true,
+                'content_protection_message' => 'This function has been disabled on this website.',
                 'adsense_publisher_id' => null,
                 'ads_txt' => null,
                 'consent_banner_enabled' => true,

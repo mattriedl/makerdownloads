@@ -56,7 +56,7 @@ class SiteSettings extends Page
         'general' => ['site_name', 'site_tagline', 'site_url', 'site_email', 'timezone', 'items_per_page', 'registration_enabled', 'maintenance_message'],
         'branding' => ['logo', 'logo_dark', 'favicon', 'site_theme', 'theme', 'primary_color', 'accent_color', 'footer_text', 'social_links'],
         'seo' => ['seo_home_title', 'seo_home_description', 'seo_title_suffix', 'og_image', 'google_analytics_id', 'google_site_verification', 'bing_site_verification', 'robots_txt_extra', 'search_engines_blocked'],
-        'ads' => ['ads_enabled', 'bannerpromote_script_url', 'countdown_enabled', 'countdown_seconds', 'content_protection', 'adsense_publisher_id', 'ads_txt', 'consent_banner_enabled', 'consent_cmp_code'],
+        'ads' => ['ads_enabled', 'bannerpromote_script_url', 'countdown_enabled', 'countdown_seconds', 'content_protection', 'content_protection_message', 'adsense_publisher_id', 'ads_txt', 'consent_banner_enabled', 'consent_cmp_code'],
         'community' => ['reviews_enabled', 'reviews_require_approval', 'comments_enabled', 'comments_require_approval'],
         'integrations' => ['google_login_enabled', 'google_client_id', 'google_client_secret', 'captcha_provider', 'captcha_site_key', 'captcha_secret_key', 'live_chat_code', 'head_code', 'body_end_code', 'custom_css'],
         'notifications' => ['mail_from_name', 'mail_from_address', 'admin_notify_email', 'sms_provider', 'sms_api_key', 'sms_from', 'admin_notify_phone'],
@@ -151,8 +151,10 @@ class SiteSettings extends Page
                         TextInput::make('countdown_seconds')->numeric()->minValue(0)->maxValue(60)->suffix('seconds')
                             ->visible(fn (Get $get) => $get('countdown_enabled')),
                         Toggle::make('content_protection')->label('Block right-click, image dragging and view-source shortcuts')
-                            ->helperText('A deterrent for casual visitors; staff are never blocked. Downloads are protected by the server either way.')
-                            ->columnSpanFull(),
+                            ->helperText('A deterrent for casual visitors; staff are never blocked (open the site with ?preview_protection=1 to try it). Downloads are protected by the server either way.')
+                            ->live()->columnSpanFull(),
+                        TextInput::make('content_protection_message')->label('Message shown when a blocked action is tried')
+                            ->maxLength(160)->visible(fn (Get $get) => $get('content_protection'))->columnSpanFull(),
                         TextInput::make('bannerpromote_script_url')->label('BannerPromote script URL')->url()
                             ->helperText('Loaded once on pages that show BannerPromote ads. Change only if BannerPromote gives you a new address.'),
                         TextInput::make('adsense_publisher_id')->label('AdSense publisher ID')->placeholder('pub-0000000000000000'),

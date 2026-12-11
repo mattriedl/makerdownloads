@@ -101,20 +101,60 @@ if (countdown) {
 // dragging images out, and the usual view-source/devtools shortcuts. Only a deterrent: the
 // download rules are enforced on the server. Form fields keep their normal menu for pasting.
 if (document.body.hasAttribute('data-protect')) {
+    const message = document.body.dataset.protect || 'This function has been disabled on this website.';
+    let notice;
+    let hideTimer;
+    // A small notice instead of a browser alert(), which would freeze the page until dismissed.
+    const showNotice = (x, y) => {
+        if (!notice) {
+            notice = document.createElement('div');
+            notice.setAttribute('role', 'status');
+            notice.className = 'pointer-events-none fixed z-[100] flex max-w-xs items-center gap-2 rounded-lg border border-rule bg-surface px-4 py-3 text-sm font-medium text-ink shadow-xl transition-opacity duration-200';
+            notice.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="size-5 shrink-0 text-brand" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/></svg><span></span>';
+            document.body.append(notice);
+        }
+        notice.querySelector('span').textContent = message;
+        // Next to the pointer for right-clicks, centred near the top for keyboard shortcuts.
+        const w = 300;
+        if (x !== undefined) {
+            notice.style.left = `${Math.min(Math.max(8, x + 12), window.innerWidth - w - 8)}px`;
+            notice.style.top = `${Math.min(y + 12, window.innerHeight - 80)}px`;
+            notice.style.transform = '';
+        } else {
+            notice.style.left = '50%';
+            notice.style.top = '16px';
+            notice.style.transform = 'translateX(-50%)';
+        }
+        notice.style.opacity = '1';
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => { notice.style.opacity = '0'; }, 2200);
+    };
+
     document.addEventListener('contextmenu', (event) => {
-        if (!event.target.closest('input, textarea, [contenteditable]')) event.preventDefault();
+        if (event.target.closest('input, textarea, [contenteditable]')) return;
+        event.preventDefault();
+        showNotice(event.clientX, event.clientY);
     });
     document.addEventListener('dragstart', (event) => {
-        if (event.target.closest('img, a')) event.preventDefault();
+        if (event.target.closest('img, a')) {
+            event.preventDefault();
+            showNotice(event.clientX, event.clientY);
+        }
     });
     document.addEventListener('keydown', (event) => {
         const key = event.key.toLowerCase();
         const mod = event.ctrlKey || event.metaKey;
         const blocked = key === 'f12'
-            || (mod && (key === 'u' || key === 's'))
+            || (mod && (key === 'u' || key === 's' || key === 'p'))
             || (mod && (event.shiftKey || event.altKey) && ['i', 'j', 'c'].includes(key));
-        if (blocked) event.preventDefault();
+        if (blocked) {
+            event.preventDefault();
+            showNotice();
+        }
     });
+    // Long-press "save image" on phones: images can't be selected or called up.
+    document.querySelectorAll('img').forEach((img) => img.setAttribute('draggable', 'false'));
+    document.documentElement.classList.add('protect');
 }
 
 // Screenshot gallery: thumbnails switch the large image, arrows and keys step through, click opens full screen.
