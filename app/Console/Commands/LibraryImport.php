@@ -51,6 +51,7 @@ class LibraryImport extends Command
 
     private const CATEGORY_ICONS = [
         'Tabletop Miniatures' => 'gamepad', 'T-Shirt Designs' => 'layout', 'Graphics & Icons' => 'photo',
+        'CNC Models' => 'cube',
     ];
 
     /** @var list<string> */
@@ -455,6 +456,11 @@ class LibraryImport extends Command
                 "<strong>{$title}</strong> is a print-ready design pack from our {$sub} collection. It contains {$files} {$fileWord} in {$fmt} format for t-shirts, mugs, stickers, signs and other print projects.",
                 'Vector files (SVG, EPS, AI) scale to any size without losing quality and work with cutting machines such as Cricut and Silhouette. PNG files are ready for printing and print-on-demand.',
             ],
+            'CNC Models' => [
+                "{$row['title']}: free 3D relief model ({$fmt}) for CNC routers, ready for Aspire, Carveco, ArtCAM and other CAM software.",
+                "<strong>{$title}</strong> is a 3D relief model from our {$sub} collection, made for carving on a CNC router or milling machine. It comes as {$fmt} with a JPG preview render.",
+                'Import the STL into your CAM software (Vectric Aspire, Carveco, ArtCAM, Fusion 360 and others), set the size and depth for your stock, then run a roughing pass and a finishing pass. A small ball-nose bit brings out the fine detail. The model also works for 3D printing.',
+            ],
             default => [
                 "{$row['title']}: {$fmt} graphics for design, craft and print projects.",
                 "<strong>{$title}</strong> is a graphics pack from our {$sub} collection. It contains {$files} {$fileWord} in {$fmt} format.",
@@ -482,6 +488,7 @@ class LibraryImport extends Command
         $suffix = match ($row['category']) {
             'Tabletop Miniatures' => ' – Free STL Miniature',
             'T-Shirt Designs' => ' – T-Shirt Design Files',
+            'CNC Models' => ' – Free CNC STL Model',
             default => ' – Free Graphics',
         };
         $title = Str::limit($row['title'], 70 - mb_strlen($suffix), '');
@@ -497,6 +504,7 @@ class LibraryImport extends Command
         $text = match ($row['category']) {
             'Tabletop Miniatures' => "Download {$title}, a 3D-printable tabletop miniature in {$fmt} format. Free files for resin and FDM printers, ready for your slicer.",
             'T-Shirt Designs' => "Download {$title}: print-ready {$fmt} design files for t-shirts, mugs, stickers and cutting machines like Cricut and Silhouette.",
+            'CNC Models' => "Download {$title}, a free 3D relief model in {$fmt} format for CNC routers, ready for Aspire, Carveco and ArtCAM woodcarving.",
             default => "Download {$title}: {$fmt} graphics for design, craft, laser cutting and print projects. Free download, ready to use in your favourite software.",
         };
         $site = (string) setting('site_name', 'our site');
