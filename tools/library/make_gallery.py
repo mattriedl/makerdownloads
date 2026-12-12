@@ -102,9 +102,14 @@ def build(item):
         return cache[p]
 
     try:
+        seen = []  # small greyscale fingerprints: a pack often holds the same picture at two sizes
         for p in previews:
             im = mt.render(p, tmp)
             if im:
+                fp = list(im.convert("L").resize((16, 16)).getdata())
+                if any(sum(abs(a - b) for a, b in zip(fp, s)) < 6 * 256 for s in seen):
+                    continue
+                seen.append(fp)
                 shots.append((im, ""))
         room = MAX - len(shots)
         sample = spread(pieces, room)
