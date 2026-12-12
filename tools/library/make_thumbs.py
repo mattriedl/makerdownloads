@@ -129,12 +129,35 @@ def stand_upright(v):
     if bottom == (2, -1) or flat[bottom] < 3 * max(flat[(bottom[0], -bottom[1])], flat[(2, -1)], 1e-9):
         return v
     ax, sgn = bottom
+    if ax == 2:                                  # never flip over: a bench or table top looks like a base
+        return v
     x, y, z = v[..., 0], v[..., 1], v[..., 2]
-    if ax == 2:                                  # upside down: turn over about X
-        return np.stack([x, -y, -z], -1)
     if ax == 1:                                  # bottom at -Y: +Y becomes up (and the reverse)
         return np.stack([x, sgn * z, -sgn * y], -1)
     return np.stack([sgn * z, y, -sgn * x], -1)  # bottom on an X side
+
+
+_FOLDER_TURNS = {}
+
+
+def folder_turns(folder):
+    """A pack exports all its models the same way, but one model alone can fool stand_upright()
+    (a table top or wagon bed also looks like a base). So turn a folder's models only when at
+    least two thirds of up to 6 of its STLs (smallest first, for speed) agree they need turning."""
+    if folder not in _FOLDER_TURNS:
+        import numpy as np
+        from stl import mesh
+        files = sorted((f for f in folder.iterdir() if f.suffix.lower() == ".stl" and f.stat().st_size < 120_000_000),
+                       key=lambda f: f.stat().st_size)[:6]
+        votes = 0
+        for f in files:
+            try:
+                v = mesh.Mesh.from_file(str(f)).vectors.astype(np.float32)
+                votes += stand_upright(v) is not v
+            except Exception:
+                pass
+        _FOLDER_TURNS[folder] = bool(files) and votes * 3 >= len(files) * 2
+    return _FOLDER_TURNS[folder]
 
 
 def render_stl(p, tmp, res=1600):
@@ -147,7 +170,8 @@ def render_stl(p, tmp, res=1600):
     v = mesh.Mesh.from_file(str(p)).vectors.astype(np.float32)          # (N, 3, 3)
     if len(v) == 0:
         return None
-    v = stand_upright(v)
+    if folder_turns(p.parent):
+        v = stand_upright(v)
     az, el = np.radians(-50), np.radians(20)
     rz = np.array([[np.cos(az), -np.sin(az), 0], [np.sin(az), np.cos(az), 0], [0, 0, 1]], np.float32)
     v = v @ rz.T
