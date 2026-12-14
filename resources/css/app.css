@@ -206,6 +206,46 @@
         @apply border border-rule px-3 py-2 text-left;
     }
 
+    .prose-site :where(h2, h3) {
+        @apply scroll-mt-24;
+    }
+
+    .prose-site :where(aside.quick-answer) {
+        @apply my-6 rounded-lg border border-brand bg-brand-soft px-4 py-3;
+    }
+
+    .prose-site :where(aside.quick-answer > :first-child) {
+        @apply mt-0;
+    }
+
+    .prose-site :where(aside.quick-answer > :last-child) {
+        @apply mb-0;
+    }
+
+    .prose-site :where(figure) {
+        @apply my-6;
+    }
+
+    .prose-site :where(figure img) {
+        @apply h-auto w-full border border-rule;
+    }
+
+    .prose-site :where(figcaption) {
+        @apply mt-1 text-xs text-muted;
+    }
+
+    .prose-site :where(.table-wrap) {
+        @apply my-4 overflow-x-auto;
+    }
+
+    .prose-site :where(.table-wrap table) {
+        @apply my-0 min-w-[32rem];
+    }
+
+    .prose-site :where(th) {
+        @apply bg-raised font-semibold;
+    }
+
     .prose-site :where(code) {
         @apply rounded bg-raised px-1 py-0.5 text-[0.9em];
     }

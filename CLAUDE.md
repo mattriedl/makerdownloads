@@ -6,6 +6,13 @@ to makerdownloads.com only. Site-specific work (library import, content tooling)
 generic script fixes can be ported back to DigitalDownloads, which stays the starting point
 for new sites.
 
+- Blog: articles live in the repo (`content/blog/posts.json`, `content/blog/posts/<slug>.html`,
+  photos in `public/images/blog/` with credits in `content/blog/images.json`). Deploys and the
+  scheduler run `php artisan blog:sync`, which upserts only those slugs (admin-written posts are
+  never touched). `php artisan blog:check <slug> --live` must end "Problems: 0" before pushing.
+  Rules: `docs/blog/WRITING-GUIDE.md`; backlog: `docs/blog/topics.md`. A scheduled task writes
+  two articles a week.
+
 # DigitalDownloads — notes for Claude
 
 Download portal script. One codebase deployed as **separate installs per domain** (own DB,

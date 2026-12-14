@@ -1,0 +1,55 @@
+# MakerDownloads blog — topics and keywords
+
+Keyword data: OpenSEO (DataForSEO, US, Google), researched 2026-12-13. Volume = monthly US
+searches; KD = keyword difficulty (0-100). Re-check metrics before writing; add new ideas at the
+bottom of the backlog with volume and KD.
+
+## Published
+
+| Date | Slug | Primary keyword (vol / KD) | Secondary keywords |
+|------|------|----------------------------|--------------------|
+
+## Backlog (highest opportunity first)
+
+Library fit: the library must have at least 6 matching items or 2 matching categories to link.
+Check https://makerdownloads.com/categories and /search?q=<term> before choosing.
+
+| # | Working title | Primary (vol / KD) | Secondary ideas (vol / KD) | Category | Notes |
+|---|---------------|--------------------|----------------------------|----------|-------|
+| 1 | Free laser cut files: where to find them and how to use them | free laser cut files (880 / 7) | free laser cut svg files (210/2), free svg files for laser engraving (320/4), best free laser cut files (40/11), multi layer laser cut files free (40/0), free laser cut files download (10/10) | CNC & Laser | Links: /category/laser-cut-craft, /category/mandala-patterns. Safety: never laser PVC/vinyl. |
+| 2 | Free CNC files for wood: router projects, reliefs and DXF | free cnc files (320 / 21) | free cnc files for wood (170/13), free cnc project files (140/11), free cnc router files (90/20), free dxf files for cnc (70/21), free stl files for cnc (50/10), free stl files for cnc wood carving (40/0) | CNC & Laser | Links: /category/cnc-models, /category/headboards-bed-decor, /category/capitals-corbels. Explain STL vs DXF vs SVG for CNC. |
+| 3 | Free STL files for 3D printing: where to find safe, legal downloads | free stl files for 3d printing (4400 / 34) | free 3d stl files (1600/35), free commercial use 3d print files (480/23), where to get free stl files (20/39), best sites for free stl files (30/40) | 3D Printing | Hardest of the top rows (head term "free stl files" is KD 72). Strong info gain: license explainer + safety. |
+| 4 | Free STL files for miniatures (D&D, wargaming, terrain) | free stl files for 3d printing miniatures (140 / 23) | free dnd stl files (90/12), free dnd mini stl files (90/14), free miniature stl files (70/30), dnd terrain stl files free (30/10), free resin stl files (20/34) | Tabletop Miniatures | Links: /category/tabletop-miniatures, /fantasy-heroes-npcs, /terrain-scenery, /bases, /monsters-creatures. No brand names (Warhammer etc.). |
+| 5 | Free T-shirt designs: where to get them and how to print them | free t shirt designs (1300 / 26) | free svg t-shirt designs (50/0), free downloadable t shirt designs (30/0), free cricut t shirt designs (30/0), free svg files for t-shirts (90/8), free t-shirt designs for commercial use (10/9) | Crafts & Print Designs | Links: /category/t-shirt-designs + subcategories. Cover DTF, sublimation, HTV, screen print; licenses. |
+| 6 | How to paint miniatures (beginner guide) | how to paint miniatures (590 / 0) | how to paint miniatures for beginners (40/0), how to paint 3d printed miniatures (20/2), how to thin paint for miniatures (40/0), how to dry brush paint miniatures (20/0), how to paint eyes on miniatures (140/0) | Tabletop Miniatures | Big parent "miniature painting" 6600/10. Link mini categories. |
+| 7 | What is an STL file? (and how to open, edit and print one) | what is an stl file (2900 / 20) | what is stl file format (1000/14), stl file meaning (320/30), file extension stl (320/28), open stl file (480/34), stl file viewer free (480/14) | Guides & How-Tos | Cite Library of Congress format description. |
+| 8 | Free SVG files for Cricut: where to find them and how to upload | free svg files for cricut (1900 / 27) | free svg files (3600/26), svg cut files free download (480/33), free svg files for vinyl (320/29), free layered svg files (40/0), free svg files for cricut maker (50/13) | Crafts & Print Designs | Needs library fit: check the graphics categories really offer SVG files first. No Disney/character keywords. |
+| 9 | 3D printer filament types explained | 3d printer filament types (6600 / 20) | 3d filament (12100/53 – too hard as primary), asa 3d printing (1000/0), pla 3d printed miniatures (10) | 3D Printing | Big volume, informational; link to printable files. |
+| 10 | How to convert STEP to STL (and STL to STEP) | step file to stl (2400 / 0) | stp file to stl (2400/0), convert stl file to step (1000/0), step file vs stl (170/0), how to convert stl file to step (170/0) | Guides & How-Tos | Cite FreeCAD / Fusion docs. |
+| 11 | Free CAD software for 3D printing | free cad software for 3d printing (2400 / 19) | best free 3d modeling software (1600/27), 3d modeling software for 3d printing (2400/17), free 3d cad software (1600/36), is tinkercad free (1300/26) | Guides & How-Tos | Verify each program's current free terms on its own site. |
+| 12 | 3MF vs STL: which file format should you use? | what is a 3mf file vs stl (110 / 0) | 3mf file to stl (320/0), convert 3mf file to stl (90/0) | 3D Printing | Cite 3MF Consortium. |
+| 13 | How to strip paint from miniatures | how to strip paint from miniatures (110 / 0) | how to remove paint from miniatures (110/0), how to strip paint from plastic miniatures (10), how to strip paint off resin miniatures (10) | Tabletop Miniatures | Chemical safety: cite product SDS / EPA. |
+| 14 | What is a DXF file? (for CNC, laser and plasma) | dxf file (8100 / 25) | dxf viewer (4400/23), stl file to dxf (320/0), convert stl file to dxf (110/0) | CNC & Laser | |
+| 15 | How to convert an image (PNG/JPG) to STL | png to stl converter (880 / 14) | convert png to stl file (720/20), convert image to stl file (720/25), jpg to stl file converter (480/21), photo to stl file (90/25) | Guides & How-Tos | Lithophanes, relief signs. |
+| 16 | 3D printing supports: when you need them and how to remove them | 3d printing supports (2900 / 16) | what is a brim in 3d printing (880/0), 3d print brim (1300/9), how to smooth 3d prints (1000/0) | 3D Printing | |
+| 17 | How to smooth 3D prints | how to smooth 3d prints (1000 / 0) | filler primer for 3d prints (1000/0), how to smooth 3d printed miniatures (10/22), sanding 3d printed miniatures (10/44) | 3D Printing | Could merge with #16 if intents overlap; check SERPs. |
+| 18 | Useful things to 3D print | useful things to 3d print (5400 / 1) | useful 3d prints (8100/2), things to 3d print (22200/12), cool 3d prints (14800/0), 3d print ideas (33100/15) | 3D Printing | Needs library fit: only when the library has enough functional/printable items to link. Huge volume. |
+| 19 | Free 3D layered SVG and multi-layer laser files | free 3d layered svg files (40 / 2) | layered laser cut files (50/0), multi layer laser cut files (30/0), free layered svg files (40/0) | CNC & Laser | |
+| 20 | Can you sell things made from free files? (licenses explained) | free commercial use 3d print files (480 / 23) | free commercial use stl files (30/0), can i sell 3d printed miniatures (10), copyright free t-shirt designs (10/11) | Guides & How-Tos | General info only, not legal advice; cite Creative Commons + U.S. Copyright Office. Never say our files allow selling. |
+
+Do not target (seen in research): anything with weapon terms (glock, ghost gun, auto sear, frt),
+brand/character terms (warhammer, pokemon, disney, star wars, hello kitty, grinch, bluey),
+"free porn" style noise, software-download navigational terms (autocad download, blender download).
+
+## Seasonal plan (publish 2-6 weeks before the peak)
+
+| Occasion | Peak | Publish window | Ideas (verify volume first) |
+|----------|------|----------------|-----------------------------|
+| Valentine's Day | Feb 14 | Jan 3 - Feb 1 | valentines laser cut files, valentines svg files, valentines t-shirt designs |
+| St. Patrick's Day | Mar 17 | Feb 3 - Mar 3 | st patricks day svg / shirt designs |
+| Easter | early-mid April | 4-6 weeks before | easter laser cut files (30/0), easter svg files |
+| Mother's Day | 2nd Sunday of May | late Mar - late Apr | mothers day laser cut files free (20/0), mothers day svg |
+| Father's Day | 3rd Sunday of June | late Apr - late May | fathers day laser cut / cnc gifts, shirt designs |
+| Back to school | August | July | teacher svg / shirt designs |
+| Halloween | Oct 31 | Sept | free halloween stl files (20), halloween laser cut files (40/0), free halloween svg files (40/0) |
+| Christmas | Dec 25 | Oct 15 - Nov 20 | free christmas stl files (20/0), christmas laser cut files (30/0), free christmas svg files (140/0), christmas ornaments laser cut files (40/0) |

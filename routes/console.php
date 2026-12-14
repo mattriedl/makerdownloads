@@ -10,6 +10,10 @@ Schedule::command('links:check')->dailyAt('02:15')->withoutOverlapping(120)->run
 // Scheduled items/posts go live on their own; this makes each one ping IndexNow and refresh cached lists.
 Schedule::command('content:release-scheduled')->everyFifteenMinutes()->withoutOverlapping(10);
 
+// Blog articles kept in content/blog/ (the scheduled blog task pushes them). Deploys run this too;
+// this catches a deploy that ran with an older copy of the deploy script. No-op when nothing changed.
+Schedule::command('blog:sync')->everyFifteenMinutes()->withoutOverlapping(10);
+
 // Housekeeping
 Schedule::command('queue:prune-failed --hours=168')->daily();
 Schedule::command('auth:clear-resets')->daily();

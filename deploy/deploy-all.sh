@@ -50,6 +50,7 @@ deploy_site() {
         && build_site "$app" \
         && as_user "$PHP_BIN" artisan migrate --force \
         && as_user "$PHP_BIN" artisan db:seed --class=DefaultsSeeder --force \
+        && { [ ! -f content/blog/posts.json ] || as_user "$PHP_BIN" artisan blog:sync --no-interaction; } \
         && as_user "$PHP_BIN" artisan optimize; then
         as_user "$PHP_BIN" artisan queue:restart >/dev/null 2>&1 || true
         as_user "$PHP_BIN" artisan up >/dev/null

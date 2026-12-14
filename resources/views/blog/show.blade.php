@@ -1,4 +1,8 @@
 @php
+    $body = safe_html($post->body);
+    // Table of contents from the article's H2s that have an id (articles from content/blog/ always do).
+    preg_match_all('/<h2[^>]*\bid="([^"]+)"[^>]*>(.*?)<\/h2>/is', $body, $tocMatches, PREG_SET_ORDER);
+    $toc = collect($tocMatches)->map(fn ($m) => ['id' => $m[1], 'text' => trim(html_entity_decode(strip_tags($m[2])))]);
     $faq = collect($post->faq ?? [])->filter(fn ($q) => filled($q['question'] ?? null) && filled($q['answer'] ?? null));
     $schema = array_filter([
         '@context' => 'https://schema.org',
@@ -45,7 +49,19 @@
             </figure>
         @endif
 
-        <div class="prose-site mt-6">{!! safe_html($post->body) !!}</div>
+        @if ($toc->count() >= 3)
+            <nav class="mt-6 max-w-[72ch] rounded-lg border border-rule bg-surface px-4 py-3" aria-labelledby="toc-title">
+                <h2 id="toc-title" class="text-sm font-semibold uppercase tracking-wide text-muted">In this article</h2>
+                <ol class="mt-2 list-decimal space-y-1 pl-5 text-sm">
+                    @foreach ($toc as $entry)
+                        <li><a href="#{{ $entry['id'] }}" class="text-brand underline-offset-2 hover:underline">{{ $entry['text'] }}</a></li>
+                    @endforeach
+                    @if ($faq->isNotEmpty())<li><a href="#faq" class="text-brand underline-offset-2 hover:underline">Frequently asked questions</a></li>@endif
+                </ol>
+            </nav>
+        @endif
+
+        <div class="prose-site mt-6">{!! $body !!}</div>
 
         <x-ad-slot zone="blog_in_article" class="my-8"/>
 
