@@ -1,1 +1,226 @@
-[]
+[
+  {
+    "slug": "free-laser-cut-files",
+    "title": "Free Laser Cut Files: Where to Find Them and How to Use Them",
+    "seo_title": "Free Laser Cut Files: Where to Find and How to Use",
+    "description": "Find free laser cut files in SVG and DXF, check which formats LightBurn and Glowforge import, prep files for clean cuts and learn which materials are unsafe.",
+    "excerpt": "Where to find free laser cut files, which formats your laser software opens, how to check a file before cutting, and which materials you should never put in a laser.",
+    "category": "CNC & Laser",
+    "date": "2026-12-13",
+    "keywords": [
+      "free laser cut files",
+      "free laser engraving files",
+      "free svg files for laser engraving",
+      "free laser cut svg files",
+      "best free laser cut files",
+      "multi layer laser cut files free",
+      "free laser cut files download"
+    ],
+    "hero": {
+      "file": "free-laser-cut-files-hero.jpg",
+      "alt": "Illustration of a laser head cutting a layered flower design from a plywood sheet, with SVG, DXF, AI and PDF file tags",
+      "credit": "Illustration: MakerDownloads"
+    },
+    "faq": [
+      {
+        "question": "What file format is best for laser cutting?",
+        "answer": "SVG is the most widely supported vector format for hobby lasers, and DXF is a close second. Check your laser software's own documentation to confirm which formats it imports."
+      },
+      {
+        "question": "Can I use a PNG or JPG file on a laser cutter?",
+        "answer": "Yes, but only for engraving. PNG and JPG are pixel images, so they cannot be used as cut paths. For cutting you need vector paths such as SVG, DXF, AI or PDF."
+      },
+      {
+        "question": "Why won't the text in my laser file import correctly?",
+        "answer": "LightBurn's documentation notes that embedded fonts do not import. Install the font on your computer or convert the text to paths before you import the file."
+      },
+      {
+        "question": "Is it safe to laser cut PVC or vinyl?",
+        "answer": "No. University laser safety guidance lists PVC and other chlorine-containing materials as never to be cut or engraved, because they can release chlorine gas and hydrogen chloride."
+      },
+      {
+        "question": "Can I sell items made from free laser cut files?",
+        "answer": "Only if the file's license allows commercial use. Many free files are for personal use only, so check the terms on the download page or in the included license before you sell anything."
+      }
+    ]
+  },
+  {
+    "slug": "free-t-shirt-designs",
+    "title": "Free T-Shirt Designs: Where to Get Them and How to Print Them",
+    "seo_title": "Free T-Shirt Designs: Where to Get Them and How to Print",
+    "description": "Get free t-shirt designs in SVG and PNG, pick the right file for HTV, DTF, DTG or sublimation, check resolution and learn what the license lets you do.",
+    "excerpt": "Where to find free t-shirt designs, which file type each print method needs, how much resolution a shirt print needs, and what you can do with the shirts you make.",
+    "category": "Crafts & Print Designs",
+    "date": "2026-12-13",
+    "keywords": [
+      "free t-shirt designs",
+      "free t shirt designs",
+      "free svg files for t-shirts",
+      "free dtf designs",
+      "free sublimation designs",
+      "free svg t-shirt designs",
+      "free downloadable t shirt designs"
+    ],
+    "hero": {
+      "file": "free-t-shirt-designs-hero.jpg",
+      "alt": "Illustration of a white and a green T-shirt with flower designs and SVG, PNG and EPS file tags",
+      "credit": "Illustration: MakerDownloads"
+    },
+    "faq": [
+      {
+        "question": "What file type do I need for heat transfer vinyl?",
+        "answer": "Use a vector cut file such as SVG or DXF. Cricut's iron-on guide says to mirror the design before cutting and to place the shiny liner side down on the mat."
+      },
+      {
+        "question": "What file do I need for DTF or DTG printing?",
+        "answer": "A PNG with a transparent background at enough resolution for the print size. Printful's DTG file guide asks for at least 150 DPI on most products and the sRGB color profile."
+      },
+      {
+        "question": "Can I sublimate a design onto a cotton shirt?",
+        "answer": "Not well. Cricut's sublimation guide says 100% cotton is not compatible and designs may look faded, and that blanks under 65% polyester give a dull result."
+      },
+      {
+        "question": "How many pixels does a 12-inch shirt design need?",
+        "answer": "Multiply inches by DPI. At 150 DPI a 12-inch wide print needs 1,800 pixels across, and at 300 DPI it needs 3,600 pixels."
+      },
+      {
+        "question": "Can I sell shirts made with free designs?",
+        "answer": "Only if the design's license allows commercial use. Many free designs are for personal use, and names, logos and slogans can also be protected as trademarks, so check the terms first."
+      }
+    ]
+  },
+  {
+    "slug": "free-stl-files-for-3d-printing-miniatures",
+    "title": "Free STL Files for 3D Printing Miniatures: Heroes, Monsters and Terrain",
+    "seo_title": "Free STL Files for 3D Printing Miniatures and Terrain",
+    "description": "Find free STL files for 3D printing miniatures, heroes to terrain. Learn what is in a pack, how to check scale and supports, and how to handle resin safely.",
+    "excerpt": "Where to find free miniature STL files, what comes in a download, how to check scale, supports and base sizes, and the resin safety basics every tabletop printer needs.",
+    "category": "Tabletop Miniatures",
+    "date": "2026-12-16",
+    "keywords": [
+      "free stl files for 3d printing miniatures",
+      "free dnd stl files",
+      "free miniature stl files",
+      "dnd terrain stl files free",
+      "free resin stl files",
+      "free dnd mini stl files"
+    ],
+    "hero": {
+      "file": "free-stl-files-for-3d-printing-miniatures-hero.jpg",
+      "alt": "Illustration of two printed miniature figures and a tower on a tabletop grid with STL, resin and FDM tags",
+      "credit": "Illustration: MakerDownloads"
+    },
+    "faq": [
+      {
+        "question": "What does pre-supported mean for a miniature STL?",
+        "answer": "A pre-supported STL already has supports modeled into the file, so you can print it without adding your own. Unsupported files contain only the model, and you add supports in your slicer."
+      },
+      {
+        "question": "What base size do tabletop miniatures use?",
+        "answer": "LITKO's base size chart lists 25 mm for Small and Medium creatures, 50 mm for Large, 3 inches for Huge and 4 inches for Gargantuan, on a 1-inch grid."
+      },
+      {
+        "question": "Is resin printing safe at home?",
+        "answer": "It needs care. Formlabs says liquid resins are sensitizers and recommends gloves when handling liquid resin or unwashed parts. Check your resin's safety data sheet and work in a ventilated space."
+      },
+      {
+        "question": "Should I print miniatures in resin or FDM?",
+        "answer": "Resin printers are the usual choice for small, detailed characters, while FDM printers handle larger terrain pieces well. Many tabletop players use both."
+      },
+      {
+        "question": "Can I sell miniatures printed from free STL files?",
+        "answer": "Only if the file's license allows it. Many free miniatures are for personal use, and some creators sell a separate commercial or merchant license."
+      }
+    ]
+  },
+  {
+    "slug": "how-to-paint-miniatures",
+    "title": "How to Paint Miniatures: A Beginner's Step-by-Step Guide",
+    "seo_title": "How to Paint Miniatures: Beginner's Step-by-Step Guide",
+    "description": "Learn how to paint miniatures step by step: prep 3D prints, prime in the right conditions, basecoat, wash, drybrush, paint eyes and varnish. Beginner friendly.",
+    "excerpt": "A beginner's guide to painting miniatures: what you need, how to prepare resin and FDM prints, priming conditions, basecoats, washes, drybrushing, eyes and varnish.",
+    "category": "Tabletop Miniatures",
+    "date": "2026-12-20",
+    "keywords": [
+      "how to paint miniatures",
+      "how to paint miniatures for beginners",
+      "how to prime miniatures",
+      "how to paint eyes on miniatures",
+      "how to thin paint for miniatures",
+      "how to dry brush paint miniatures",
+      "how to paint 3d printed miniatures"
+    ],
+    "hero": {
+      "file": "how-to-paint-miniatures-hero.jpg",
+      "alt": "Illustration of a miniature figure on a base with a paintbrush and four paint pots",
+      "credit": "Illustration: MakerDownloads"
+    },
+    "faq": [
+      {
+        "question": "What order do you paint miniatures in?",
+        "answer": "Clean the model, prime it, basecoat each area in flat colors, apply a wash for shading, add highlights such as drybrushing, paint details like eyes, then varnish."
+      },
+      {
+        "question": "What are the best conditions for spray priming miniatures?",
+        "answer": "The Army Painter recommends 15 to 27 degrees C (60 to 80 degrees F), 40 to 60% relative humidity and holding the can about 15 to 20 cm (6 to 8 inches) from the model."
+      },
+      {
+        "question": "How do you drybrush a miniature?",
+        "answer": "Load the bristles with paint, wipe most of it off on a paper towel, then flick the brush lightly over raised surfaces so only the edges pick up color."
+      },
+      {
+        "question": "Do 3D-printed miniatures need special preparation?",
+        "answer": "Yes. Resin prints must be washed and cured as the resin maker directs, wearing gloves, and FDM prints may need support marks trimmed and layer lines sanded before primer."
+      },
+      {
+        "question": "How do you paint eyes on a miniature?",
+        "answer": "One simple method is to paint the sockets black, add two white dots leaving a thin black line as the pupil, tidy with black, then paint the lids in a skin tone."
+      }
+    ]
+  },
+  {
+    "slug": "free-cnc-files",
+    "title": "Free CNC Files: Router Projects, 3D Reliefs and DXF for Wood",
+    "seo_title": "Free CNC Files for Wood: Reliefs, DXF and Router Projects",
+    "description": "Find free CNC files for wood: STL reliefs, DXF and SVG designs. Learn which format suits each job, how to carve a relief and how to control wood dust safely.",
+    "excerpt": "Free CNC router files for wood explained: when to use STL, DXF or SVG, where to find free relief models, how to carve them and how to keep wood dust under control.",
+    "category": "CNC & Laser",
+    "date": "2026-12-23",
+    "keywords": [
+      "free cnc files",
+      "free cnc files for wood",
+      "free cnc project files",
+      "free cnc router files",
+      "free dxf files for cnc",
+      "free stl files for cnc",
+      "free stl files for cnc wood carving"
+    ],
+    "hero": {
+      "file": "free-cnc-files-hero.jpg",
+      "alt": "Illustration of a CNC router gantry carving scrolls and a flower relief into a wooden board, with STL, DXF and SVG tags",
+      "credit": "Illustration: MakerDownloads"
+    },
+    "faq": [
+      {
+        "question": "What file format does a CNC router use?",
+        "answer": "Your CAM software reads design files such as SVG, DXF or STL and turns them into toolpaths and G-code for your machine. 2D files suit cutouts and V-carving; STL files suit 3D reliefs."
+      },
+      {
+        "question": "Can I use an STL file on a CNC router?",
+        "answer": "Yes, if your CAM software supports 3D import. It turns the STL surface into roughing and finishing toolpaths. Some programs only offer STL import on paid tiers."
+      },
+      {
+        "question": "Can I use laser cut DXF files on a CNC router?",
+        "answer": "Often yes, for profile cutting, but laser files are drawn for a very thin beam. Tight slots and fine details may need to be scaled up or simplified for a router bit."
+      },
+      {
+        "question": "Is CNC wood dust harmful?",
+        "answer": "OSHA says wood dust can irritate the eyes, nose and throat, is linked to reduced lung function and is considered a human carcinogen. Use dust collection close to the bit and keep the shop clean."
+      },
+      {
+        "question": "Can I sell projects made from free CNC files?",
+        "answer": "Only if the file's license allows commercial use. Many free models are for personal use, so check the terms on the download page or in the included license."
+      }
+    ]
+  }
+]

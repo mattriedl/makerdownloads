@@ -1,0 +1,119 @@
+<p>Finding <strong>free STL files for 3D printing miniatures</strong> is easy. Finding ones that print well, fit your table and come with clear terms takes a little more care. This guide shows where to look, how to check a miniature file before you print it, which printer suits which model, and how to handle resin safely.</p>
+
+<aside class="quick-answer"><p><strong>Quick answer:</strong> Browse a library that shows the formats and file size on every page, such as the <a href="https://makerdownloads.com/category/tabletop-miniatures">Tabletop Miniatures collection</a> on MakerDownloads. Check whether a model is pre-supported, scale it to match your other figures, and plan supports or hollowing in your slicer. Wear gloves when handling liquid resin and unwashed prints, and check each file's license before you sell anything.</p></aside>
+
+<h2 id="where-to-find-free-stl-files-for-miniatures">Where can you find free STL files for 3D printing miniatures?</h2>
+<p>Free miniature files are shared on community model sites, creator pages, forums and download libraries. The quality varies a lot. Some are carefully sculpted and pre-supported by professional designers, others are quick experiments that need repair before they print.</p>
+<p>The <a href="https://makerdownloads.com/category/tabletop-miniatures">Tabletop Miniatures category</a> on MakerDownloads groups files by what you want to put on the table, and every item page lists the format and download size:</p>
+<ul>
+<li><a href="https://makerdownloads.com/category/fantasy-heroes-npcs">Fantasy Heroes &amp; NPCs</a>: player characters, villagers and villains. The <a href="https://makerdownloads.com/download/adventurers">Adventurers</a> set includes STL files and Lychee slicer files.</li>
+<li><a href="https://makerdownloads.com/category/monsters-creatures">Monsters &amp; Creatures</a>: from small creatures to big centerpieces such as the <a href="https://makerdownloads.com/download/dragon-knight">Dragon Knight</a> and the <a href="https://makerdownloads.com/download/cursed-dragon">Cursed Dragon</a>.</li>
+<li><a href="https://makerdownloads.com/category/terrain-scenery">Terrain &amp; Scenery</a>: buildings, walls and props, including the <a href="https://makerdownloads.com/download/big-castle">Big Castle</a> and a printable <a href="https://makerdownloads.com/download/dice-tower">Dice Tower</a>.</li>
+</ul>
+<p>Check the <a href="https://makerdownloads.com/popular">popular downloads</a> page to see what other tabletop players are printing, or the <a href="https://makerdownloads.com/latest">latest additions</a> for new sets.</p>
+
+<h2 id="what-is-in-a-miniature-stl-file">What is an STL file, and what comes in a miniature pack?</h2>
+<figure><img src="/images/blog/free-stl-files-for-3d-printing-miniatures-mesh.jpg" alt="Diagram of one STL triangle with three vertices and a normal arrow" loading="lazy"><figcaption>Illustration: MakerDownloads, based on the Library of Congress STL format description</figcaption></figure>
+<p>STL is the most common file format for 3D printing. According to the <a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000504.shtml">Library of Congress format description</a>, it was created by Charles Hull of 3D Systems and first documented in 1988. An STL describes only the surface of an object, as a mesh of triangles. Each triangle stores its three corner points and a normal that shows which way is outside. There is no standard support for color or texture, and files come in a text (ASCII) version and a more compact binary version.</p>
+<p>For miniatures, that means an STL is just the shape. Everything else, such as supports, orientation and print settings, is added in your slicer. A typical download can contain several kinds of files:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>File you may see</th><th>What it is</th><th>What to do with it</th></tr></thead>
+<tbody>
+<tr><td>Unsupported STL</td><td>The model alone</td><td>Orient it and add your own supports in the slicer</td></tr>
+<tr><td>Pre-supported STL</td><td>The model with supports already modeled in</td><td>Usually the easiest choice for resin printing</td></tr>
+<tr><td>Slicer project (for example Lychee or Chitubox)</td><td>A saved scene from a specific resin slicer</td><td>Open it in that slicer to reuse the creator's setup</td></tr>
+<tr><td>OBJ or FBX</td><td>Other 3D mesh formats</td><td>Useful for editing in 3D software; most slicers prefer STL</td></tr>
+<tr><td>ZIP, RAR or 7Z archive</td><td>A compressed folder</td><td>Extract it first, then look for the STL folders and any readme</td></tr>
+</tbody>
+</table></div>
+<p>Large sets can be big downloads. Terrain packs in particular often run to hundreds of megabytes or more, so check the size on the item page before you start.</p>
+
+<h2 id="resin-or-fdm-for-miniatures">Should you print miniatures on a resin or an FDM printer?</h2>
+<p>Both work, and many tabletop players use both. Resin (MSLA, SLA) printers cure liquid resin layer by layer, and FDM printers melt plastic filament. A practical way to choose:</p>
+<ul>
+<li><strong>Characters and small creatures:</strong> resin printers are the usual choice for faces, hands and fine detail at tabletop scale.</li>
+<li><strong>Terrain, buildings and large props:</strong> FDM printers handle bigger, chunkier pieces well, and the files are often designed with that in mind.</li>
+<li><strong>Large monsters:</strong> either works. On resin, hollowing saves material; on FDM, plan for more supports under wings and limbs.</li>
+</ul>
+<p>Whatever you use, follow your printer and material maker's guidance for settings. Exposure times, temperatures and speeds depend on the exact printer and material, so copy them from the manufacturer's profile rather than a random forum post.</p>
+
+<h2 id="how-to-check-a-free-miniature-stl">How do you check a free miniature STL before printing?</h2>
+<p>A failed print costs resin or filament and hours of machine time. Before you slice, open the file and run through these checks:</p>
+<ol>
+<li><strong>Read the readme.</strong> Many packs include notes on scale, recommended orientation and which files are pre-supported.</li>
+<li><strong>Check the scale.</strong> Place the model next to a figure you have already printed, or measure it in the slicer. Different creators sculpt at slightly different sizes.</li>
+<li><strong>Look for errors.</strong> Many slicers warn about holes or broken geometry when you import a model. Use the slicer's repair option, or a dedicated mesh repair tool, when they do.</li>
+<li><strong>Plan supports.</strong> If the file is not pre-supported, add supports to overhangs, outstretched arms, weapons and the underside of the base.</li>
+<li><strong>Hollow big resin models.</strong> The PrusaSlicer guide to <a href="https://help.prusa3d.com/article/hollowing_117285">hollowing</a> explains that SLA prints are solid by default, which uses much more resin, and that hollowing has a minimum wall thickness of 1 mm. A hollow model also needs drain holes so uncured resin can escape.</li>
+<li><strong>Check the base.</strong> Some figures come with a base, others are made to glue onto one. Confirm the base size fits your game grid (see the next section).</li>
+</ol>
+
+<h2 id="what-scale-and-base-size">What scale and base size should miniatures be?</h2>
+<figure><img src="/images/blog/free-stl-files-for-3d-printing-miniatures-bases.jpg" alt="Circles drawn to scale showing 25, 50, 76.2 and 101.6 millimeter miniature bases" loading="lazy"><figcaption>Illustration: MakerDownloads, sizes from LITKO's base size guide</figcaption></figure>
+<p>Tabletop role-playing games played on a 1-inch grid use base sizes tied to creature size. LITKO's <a href="https://litko.net/pages/dnd-base-sizes-guide">base size chart</a> lists:</p>
+<ul>
+<li><strong>Tiny:</strong> 15 to 20 mm</li>
+<li><strong>Small and Medium:</strong> 25 mm</li>
+<li><strong>Large:</strong> 50 mm</li>
+<li><strong>Huge:</strong> 3 inches (76.2 mm)</li>
+<li><strong>Gargantuan:</strong> 4 inches (101.6 mm)</li>
+</ul>
+<p>The same guide notes that one inch is 25.4 mm, so a 25 mm base sits just inside a 1-inch square. When you scale a free model, scale it so that it sits comfortably on the base for its creature size and matches your other figures. If you change the size, keep the proportions locked so the model does not stretch.</p>
+
+<h2 id="free-dnd-stl-files-and-terrain">What should you look for in free D&amp;D-style STL files and terrain?</h2>
+<p>Many people searching for free D&amp;D STL files want generic fantasy figures for tabletop role-playing: adventurers, monsters, dungeon pieces and props. Look for original fantasy designs rather than files named after official characters. MakerDownloads is not affiliated with any game publisher, and files based on trademarked characters belong to their owners.</p>
+<p>For a typical campaign, these are useful to print first:</p>
+<ul>
+<li><strong>A party of heroes.</strong> A set like <a href="https://makerdownloads.com/download/adventurers">Adventurers</a> gives you several characters in one download.</li>
+<li><strong>A few memorable monsters.</strong> One big centerpiece, such as a dragon, makes a session feel special.</li>
+<li><strong>Terrain that sets the scene.</strong> Walls, towers and props from the <a href="https://makerdownloads.com/category/terrain-scenery">Terrain &amp; Scenery</a> collection. The <a href="https://makerdownloads.com/download/alien-field-generator">Alien Field Generator</a> suits a sci-fi table.</li>
+<li><strong>Table accessories.</strong> A <a href="https://makerdownloads.com/download/dice-tower">dice tower</a> is a fun, practical print.</li>
+</ul>
+<p>Terrain is often designed for FDM printers and can be printed at lower detail settings, which saves time on large pieces. Characters benefit most from fine detail.</p>
+
+<h2 id="is-resin-printing-safe">How do you handle resin prints safely?</h2>
+<p>Liquid resin needs care. Formlabs' <a href="https://formlabs.com/blog/resin-safety-resin-terms-faq/">resin safety FAQ</a> explains that 3D printing resins are sensitizers in liquid form, which means repeated exposure may cause an allergy over time. Its guidance includes:</p>
+<ul>
+<li>Wear gloves whenever you handle liquid resin or unwashed parts.</li>
+<li>If uncured resin gets on your skin, wash the area well with soap and water.</li>
+<li>Check the safety data sheet (SDS) for your specific resin to find the right protective equipment.</li>
+<li>Wash and post-cure prints as the resin maker directs, because an incompletely cured part can still cause a reaction.</li>
+</ul>
+<p>Many people wash resin prints in isopropyl alcohol (IPA). The NIOSH <a href="https://www.cdc.gov/niosh/npg/npgd0359.html">pocket guide entry for isopropyl alcohol</a> lists a flash point of 53&deg;F and symptoms that include irritation of the eyes, nose and throat, drowsiness and dry, cracked skin. Keep it away from heat and flames, keep the room ventilated, and store it closed. Formlabs also notes that IPA is flammable and has a strong odor.</p>
+<p>Keep resin, IPA and uncured prints away from children, pets and food areas.</p>
+
+<h2 id="cleaning-up-printed-miniatures">How do you clean up a printed miniature before painting?</h2>
+<p>A print fresh off the build plate is rarely ready for paint. The clean-up depends on the printer type.</p>
+<h3>Resin prints</h3>
+<ol>
+<li><strong>Wash</strong> the print to remove uncured resin, using the method and solvent your resin maker recommends. Wear gloves for this step.</li>
+<li><strong>Remove supports</strong> carefully, following your resin maker's advice on whether to do it before or after curing. Work slowly around thin parts such as weapons, fingers and wings, which bend or snap easily.</li>
+<li><strong>Post-cure</strong> the print with light (and heat, if your resin calls for it) as directed. Formlabs notes that some resins require post-curing with light and heat, and that an incompletely cured part can still cause a skin reaction.</li>
+<li><strong>Tidy support marks</strong> with flush cutters, a hobby knife or fine sandpaper.</li>
+</ol>
+<h3>FDM prints</h3>
+<ol>
+<li><strong>Remove supports</strong> with pliers or flush cutters, working slowly around thin parts.</li>
+<li><strong>Sand visible layer lines</strong> on larger pieces such as terrain. Prusa's <a href="https://blog.prusa3d.com/postprocessing-of-3d-prints-step-by-step_29270/">post-processing guide</a> describes starting with coarse P100 sandpaper for rough work and finishing with fine P400 before paint.</li>
+<li><strong>Use a filler primer</strong> if you want a smoother surface. The same Prusa guide uses a filler spray between sanding rounds to show where layer lines remain.</li>
+</ol>
+<p>Once the surface is clean and dry, the model is ready for primer. A thin, even coat of primer helps paint stick and shows any flaws you missed, so it is worth looking the model over again after priming and fixing anything you spot before you start on color.</p>
+
+<h2 id="can-you-sell-printed-miniatures">Can you sell miniatures printed from free STL files?</h2>
+<p>Only when the file's license allows it. Many free miniatures are shared for personal use, and some creators sell a separate "merchant" or commercial license for people who want to sell prints.</p>
+<ul>
+<li><strong>Personal use:</strong> print for your own games and gifts, but do not sell prints or share the files.</li>
+<li><strong>Creative Commons:</strong> <a href="https://creativecommons.org/cc-licenses/">Creative Commons licenses</a> come in six types. The NC (NonCommercial) element allows only noncommercial use, and BY requires credit to the creator.</li>
+<li><strong>Commercial or merchant licenses:</strong> the creator's terms say exactly what you may sell.</li>
+</ul>
+<p>On MakerDownloads, treat each file as personal use unless its own page or the license included in the download says otherwise, and check the creator's terms before you sell anything. This is general information, not legal advice.</p>
+
+<h2 id="tips-for-better-miniature-prints">What are quick tips for better miniature prints?</h2>
+<ul>
+<li><strong>Start small.</strong> Print one character before committing a whole set, so you can confirm your settings and scale.</li>
+<li><strong>Use pre-supported files when they exist.</strong> The creator has already solved the hardest part.</li>
+<li><strong>Angle models in resin slicers.</strong> Many resin slicers let you tilt a model and add supports automatically; check every overhang by eye before printing.</li>
+<li><strong>Keep sets together.</strong> Save each download in its own folder with its readme and license, so you know where it came from later.</li>
+<li><strong>Plan your painting.</strong> Wash and cure resin prints fully before priming, and remove support marks with fine sandpaper or a hobby knife.</li>
+</ul>
+<p>Ready to fill your table? Start with the <a href="https://makerdownloads.com/category/tabletop-miniatures">Tabletop Miniatures collection</a> and work through heroes, monsters and terrain one print at a time.</p>

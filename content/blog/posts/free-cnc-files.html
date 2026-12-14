@@ -1,0 +1,104 @@
+<p>The right <strong>free CNC files</strong> depend on what you want to carve. Flat signs, cutouts and inlays need 2D vector files such as SVG or DXF, while carved reliefs like corbels, capitals and headboard panels need 3D STL models. This guide explains the difference, where to find free CNC router files for wood, and how to check a file before you put a bit in the spindle.</p>
+
+<aside class="quick-answer"><p><strong>Quick answer:</strong> Use SVG or DXF files for 2D jobs (profile cuts, pockets, V-carving) and STL relief models for 3D carving. You will find free 3D relief models in the <a href="https://makerdownloads.com/category/cnc-models">CNC Models collection</a> on MakerDownloads. Check that your CAM software imports the format, size the model to your board, plan a roughing and a finishing toolpath, and run dust collection while you cut.</p></aside>
+
+<h2 id="what-are-free-cnc-files">What are free CNC files?</h2>
+<p>A CNC router does not read a picture. It follows toolpaths, the exact moves your bit makes, which CAM (computer-aided manufacturing) software generates from a design file. Free CNC files are those design files: drawings and 3D models that creators share so you can generate your own toolpaths for your machine, bits and material.</p>
+<p>That is an important point for beginners. A design file is not tied to one machine, but a toolpath or G-code file is. G-code made for someone else's router, bits and material may not suit yours, which is why most shared CNC files are design files you prepare yourself.</p>
+<p>There are two main families:</p>
+<ul>
+<li><strong>2D vector files</strong> (SVG, DXF, sometimes AI, EPS or PDF) hold lines and shapes. Your CAM software turns them into profile cuts, pockets, V-carves and inlays.</li>
+<li><strong>3D model files</strong> (usually STL) hold a surface with height. Your CAM software turns them into 3D carving toolpaths for reliefs and sculpted parts.</li>
+</ul>
+
+<h2 id="where-to-find-free-cnc-files">Where can you find free CNC files for wood?</h2>
+<p>Free CNC files are shared by software makers, machine makers, forums and download libraries. The <a href="https://makerdownloads.com/category/cnc-models">CNC Models category</a> on MakerDownloads focuses on 3D relief models in STL format, organized into three collections:</p>
+<ul>
+<li><a href="https://makerdownloads.com/category/capitals-corbels">Capitals &amp; Corbels</a>: architectural pieces such as the <a href="https://makerdownloads.com/download/scroll-corbel-with-drape">Scroll Corbel with Drape</a>, the <a href="https://makerdownloads.com/download/lion-head-corbel-with-paw-foot">Lion Head Corbel with Paw Foot</a>, the <a href="https://makerdownloads.com/download/corinthian-column-capital">Corinthian Column Capital</a> and the <a href="https://makerdownloads.com/download/acanthus-ball-finial">Acanthus Ball Finial</a>.</li>
+<li><a href="https://makerdownloads.com/category/headboards-bed-decor">Headboards &amp; Bed Decor</a>: large decorative panels such as the <a href="https://makerdownloads.com/download/rococo-shell-headboard-panel">Rococo Shell Headboard Panel</a> and the <a href="https://makerdownloads.com/download/classic-headboard-with-leaf-medallion">Classic Headboard with Leaf Medallion</a>.</li>
+<li><a href="https://makerdownloads.com/category/jewelry">Jewelry</a>: small reliefs such as the <a href="https://makerdownloads.com/download/rose-relief-tag-pendant">Rose Relief Tag Pendant</a> and the <a href="https://makerdownloads.com/download/celtic-triskelion-moon-pendant">Celtic Triskelion Moon Pendant</a>.</li>
+</ul>
+<p>For 2D work, many laser designs come with DXF files that also work for CNC profile cutting, as long as the parts suit a router bit's size. The <a href="https://makerdownloads.com/category/laser-cut-craft">Laser Cut &amp; Craft collection</a> includes DXF items such as the <a href="https://makerdownloads.com/download/boat">Boat</a> and the <a href="https://makerdownloads.com/download/notebook-cover-01">Notebook Cover 01</a>.</p>
+
+<h2 id="stl-vs-dxf-vs-svg-for-cnc">What is the difference between STL, DXF and SVG for CNC?</h2>
+<figure><img src="/images/blog/free-cnc-files-2d-vs-3d.jpg" alt="Side-by-side diagram of a 2D vector outline and a 3D relief surface on a wood board" loading="lazy"><figcaption>Illustration: MakerDownloads</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Format</th><th>What it holds</th><th>Typical CNC jobs</th><th>Good to know</th></tr></thead>
+<tbody>
+<tr><td>SVG</td><td>2D vector paths</td><td>Signs, cutouts, pockets, V-carving, inlays</td><td>Can contain embedded pictures that are not vectors</td></tr>
+<tr><td>DXF</td><td>2D (and CAD) drawing data</td><td>Profile cutting, parts, templates</td><td>Created by Autodesk; very widely supported in CAD and CAM</td></tr>
+<tr><td>STL</td><td>A 3D surface made of triangles</td><td>Reliefs, carved panels, corbels, 3D signs</td><td>Shape only: no toolpaths, units or bit information</td></tr>
+</tbody>
+</table></div>
+<p>A bit of background helps when a file will not import. The <a href="https://loc.gov/preservation/digital/formats/fdd/fdd000446.shtml">Library of Congress description of DXF</a> explains that Autodesk introduced it with AutoCAD 1.0 in 1982 as a format for exchanging drawings between programs, and that it exists in text and binary versions. The <a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000504.shtml">Library of Congress description of STL</a> explains that STL describes only the surface of an object as a mesh of triangles, without color or texture.</p>
+<p>So a 2D file tells your software where the lines are, and you decide the depth. A 3D file already contains the height of every point, and your software decides how to carve it.</p>
+
+<h2 id="which-software-opens-cnc-files">Which software opens free CNC files?</h2>
+<p>Support varies by program, and some programs limit 3D import to paid tiers. Always check your own software's documentation. As one example, Inventables' <a href="https://support.easel.com/hc/en-us/articles/35388639766163-File-Import-Guide">Easel file import guide</a> lists:</p>
+<ul>
+<li><strong>SVG</strong> import, with a warning that an SVG can contain embedded images that must be removed first.</li>
+<li><strong>DXF</strong> import for files under 5 MB.</li>
+<li><strong>STL</strong> import in Easel Pro, where files over 100 MB are automatically reduced, which the guide says works best for relief-style carvings.</li>
+<li><strong>PNG and JPG</strong> only through its Image Trace tool, which turns pictures into vector shapes.</li>
+</ul>
+<p>Detailed relief models are often large. The STL files in the MakerDownloads CNC collection range from roughly 110 MB to about 560 MB per download, so if your software has a size limit like Easel's, expect it to simplify the model or plan to reduce it yourself in a mesh editing program. Each item page describes the files as relief models for CAM software such as Aspire, Carveco and ArtCAM.</p>
+
+<h2 id="how-to-use-dxf-and-svg-files-for-cnc">How do you use a free DXF or SVG file on a CNC router?</h2>
+<p>2D files are where most people start, because the toolpaths are simpler and the jobs are quicker. The steps are similar in most CAM programs:</p>
+<ol>
+<li><strong>Import the file and check the size.</strong> Measure a known dimension. If the design came in at the wrong scale, resize it with the proportions locked.</li>
+<li><strong>Clean up the vectors.</strong> Join open lines, delete duplicates and remove anything you do not want to cut, such as text labels or registration marks. If the file is an SVG, check that it does not contain an embedded picture instead of paths.</li>
+<li><strong>Decide what each shape does.</strong> Outlines usually become profile cuts (outside the line for a part, inside the line for a hole). Areas you want recessed become pockets. Lettering and line art often look best as V-carves.</li>
+<li><strong>Choose bits and depths.</strong> Pick a bit small enough for the tightest detail, then set the cut depth and passes using your bit and machine maker's recommendations.</li>
+<li><strong>Add tabs to profile cuts.</strong> Small tabs hold the part in place until the end, so it does not move into the bit when the last pass breaks through.</li>
+<li><strong>Simulate, then cut.</strong> Check the preview for missed areas and overlapping toolpaths before you run the job.</li>
+</ol>
+<p>Laser files are a good source of 2D designs, but they are drawn for a beam that is far thinner than a router bit. Tight slots, tiny holes and very fine filigree often need to be scaled up or simplified before a router can cut them cleanly.</p>
+
+<h2 id="how-to-carve-an-stl-relief">How do you carve an STL relief on a CNC router?</h2>
+<figure><img src="/images/blog/free-cnc-files-passes.jpg" alt="Diagram of a roughing pass with a flat end mill and a finishing pass with a ball nose bit on a relief" loading="lazy"><figcaption>Illustration: MakerDownloads</figcaption></figure>
+<p>The exact buttons differ by program, but the workflow is the same in most CAM software:</p>
+<ol>
+<li><strong>Set up the job.</strong> Enter the real size and thickness of your board, and set the origin (zero point) where you will zero the machine.</li>
+<li><strong>Import the STL and orient it.</strong> Reliefs are usually carved face-up. Rotate the model so the detailed side faces the spindle.</li>
+<li><strong>Size the model.</strong> Scale it to fit the board, and set the depth (height) of the relief so it fits inside the material thickness with some wood left underneath.</li>
+<li><strong>Create a roughing toolpath.</strong> A larger flat end mill removes most of the waste in steps. It is fast but leaves a stepped surface.</li>
+<li><strong>Create a finishing toolpath.</strong> A ball nose bit follows the surface in small sideways steps to bring out the detail. Smaller steps give a smoother finish but take longer.</li>
+<li><strong>Add a cutout if needed.</strong> A profile toolpath around the outline frees the piece from the board.</li>
+<li><strong>Preview, then cut.</strong> Run the software's simulation and look for areas the bit cannot reach before you send anything to the machine.</li>
+</ol>
+<p>Feeds, speeds, stepover and depth per pass depend on your machine, the bit and the wood. Use the bit maker's and machine maker's recommendations as your starting point, and test on scrap.</p>
+
+<h2 id="how-to-check-a-free-cnc-file">How do you check a free CNC file before cutting?</h2>
+<p>Checking takes a few minutes and can save a board that took hours to prepare:</p>
+<ul>
+<li><strong>Units and size.</strong> Measure the imported design. A model drawn in millimeters can come in at the wrong scale if the software assumes inches, or the other way round.</li>
+<li><strong>Closed shapes in 2D files.</strong> Pockets and profiles need closed outlines. Look for gaps at corners and joins.</li>
+<li><strong>Details smaller than your bit.</strong> A round bit leaves a rounded inside corner the size of its radius, and it cannot cut a slot narrower than its own diameter. Very fine lettering and filigree may need a smaller bit, a V-bit or a larger scale.</li>
+<li><strong>Relief depth vs. material.</strong> Confirm the relief and any cutout fit inside the board thickness with clamps or tabs out of the way.</li>
+<li><strong>Mesh errors in STL files.</strong> If your software reports problems on import, repair the mesh first.</li>
+<li><strong>The preview.</strong> Simulate every toolpath and look closely at the result.</li>
+</ul>
+
+<h2 id="is-wood-dust-from-cnc-dangerous">Is wood dust from a CNC router dangerous?</h2>
+<p>It can be, and a CNC router makes a lot of fine dust. OSHA's page on <a href="https://www.osha.gov/wood-dust/hazards">wood dust hazards</a> says that excessive exposure can irritate the eyes, nose and throat and is linked to reduced lung function, that western red cedar dust has been shown to cause asthma, and that wood dust is considered a human carcinogen. It also warns that significant build-up of fine wood dust can be a fire and explosion hazard.</p>
+<p>OSHA's <a href="https://www.osha.gov/etools/woodworking/health-hazards/wood-dust">woodworking eTool</a> names local exhaust ventilation, with a hood close to the source, as the primary way to control wood dust, and stresses keeping those systems maintained. For a hobby router, that means a dust shoe connected to a dust collector or shop vacuum, regular cleanup so dust does not pile up, and a dust mask or respirator rated for fine particles when you work near the machine. Wear eye and hearing protection too.</p>
+
+<h2 id="can-you-sell-cnc-projects">Can you sell projects made from free CNC files?</h2>
+<p>Only when the file's license allows it. Free to download does not mean free to sell, and many free CNC models are offered for personal use only.</p>
+<ul>
+<li><strong>Personal use</strong> means you can carve the design for yourself or as a gift.</li>
+<li><strong>Creative Commons licenses</strong> come in <a href="https://creativecommons.org/cc-licenses/">six standard types</a>. The NC (NonCommercial) element allows only noncommercial use, and ND (NoDerivatives) does not allow adaptations.</li>
+<li><strong>Commercial licenses</strong> spell out what you can sell.</li>
+</ul>
+<p>On MakerDownloads, treat each file as personal use unless its own page or the license included in the download says otherwise, and check the creator's terms before you sell anything. This is general information, not legal advice.</p>
+
+<h2 id="free-cnc-projects-for-beginners">What are good free CNC projects for beginners?</h2>
+<p>Start with projects that teach one skill at a time:</p>
+<ul>
+<li><strong>A simple 2D cutout</strong> from a DXF file teaches setup, zeroing and profile cutting.</li>
+<li><strong>A small relief</strong> such as the <a href="https://makerdownloads.com/download/rose-relief-tag-pendant">Rose Relief Tag Pendant</a> teaches roughing and finishing toolpaths without using much wood.</li>
+<li><strong>An architectural piece</strong> such as a corbel or the <a href="https://makerdownloads.com/download/acanthus-ball-finial">Acanthus Ball Finial</a> adds deeper carving and orientation choices.</li>
+<li><strong>A headboard panel</strong> is a big, satisfying project once you are confident with long jobs and large boards.</li>
+</ul>
+<p>Browse the full <a href="https://makerdownloads.com/category/cnc-models">CNC Models collection</a> and the <a href="https://makerdownloads.com/latest">latest downloads</a> to find your next carving. If you also have a laser, our guide to <a href="https://makerdownloads.com/blog/free-laser-cut-files">free laser cut files</a> explains the file formats laser software imports.</p>
