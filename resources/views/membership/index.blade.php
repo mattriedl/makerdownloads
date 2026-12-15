@@ -28,7 +28,7 @@
                         @endif
                     </ul>
                     @if ($checkoutOpen)
-                        <a href="{{ auth()->check() ? route('account') : route('register') }}" class="btn-download mt-6 w-full text-base">Choose {{ $plan->name }}</a>
+                        <a href="{{ auth()->check() ? route('account') : (setting('registration_enabled', true) ? route('register') : route('login')) }}" class="btn-download mt-6 w-full text-base">Choose {{ $plan->name }}</a>
                     @else
                         <span class="mt-6 block rounded-md border border-dashed border-rule px-4 py-3 text-center text-sm text-muted">Online sign-up opens soon</span>
                     @endif
@@ -38,7 +38,7 @@
 
         @unless ($checkoutOpen)
             <p class="mt-6 text-center text-sm text-muted">
-                @guest<a href="{{ route('register') }}" class="font-semibold text-brand hover:underline">Create a free account</a> now to save favorites and be ready when it opens. @endguest
+                @if (auth()->guest() && setting('registration_enabled', true))<a href="{{ route('register') }}" class="font-semibold text-brand hover:underline">Create a free account</a> now to save favorites and be ready when it opens. @endif
                 Questions? <a href="{{ route('contact') }}" class="text-ink underline">Contact us</a>.
             </p>
         @endunless

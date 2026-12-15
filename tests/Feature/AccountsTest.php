@@ -70,6 +70,27 @@ class AccountsTest extends TestCase
         $this->post('/register', $base + ['terms' => '1'])->assertForbidden();
     }
 
+    public function test_membership_page_only_links_sign_up_while_sign_ups_are_open(): void
+    {
+        $page = $this->get(route('membership'));
+        if ($page->status() === 404) {
+            $this->markTestSkipped('Memberships are off in the seeded settings.');
+        }
+        $page->assertSee(route('register'), false);
+
+        app(Settings::class)->set('registration_enabled', false);
+        $this->get(route('membership'))->assertOk()->assertDontSee(route('register'), false);
+    }
+
+    public function test_copyright_notice_link_on_item_pages_is_nofollow(): void
+    {
+        $item = Item::published()->firstOrFail();
+        $link = route('copyright.create', ['item' => $item->slug]);
+
+        $this->get(route('items.show', $item))->assertOk()
+            ->assertSee('href="'.e($link).'" rel="nofollow"', false);
+    }
+
     public function test_banned_members_cannot_sign_in_and_sign_in_is_recorded(): void
     {
         $user = $this->member();
