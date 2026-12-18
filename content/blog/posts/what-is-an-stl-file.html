@@ -1,0 +1,139 @@
+<p>If you are asking <strong>what is an STL file</strong>, the short answer is a 3D shape saved as a mesh of triangles. It is the file you download or export before 3D printing something. Your printer cannot run it directly: a slicer program turns it into layers first. This guide covers how to open, print, resize, edit and repair one.</p>
+
+<aside class="quick-answer"><p><strong>Quick answer:</strong> An STL file (.stl) describes only the surface of a 3D object. It has no color, no material and no print settings, and it does not say whether its numbers are millimeters or inches. Open it in a free slicer such as PrusaSlicer or UltiMaker Cura, check the size, slice it, and send the result to your printer. On a Mac, Preview opens STL files too.</p></aside>
+
+<h2 id="what-is-an-stl-file">What is an STL file, and what does STL stand for?</h2>
+<p>STL is short for stereolithography, the 3D printing process the format was made for. You will also see it explained as "Standard Triangle Language" or "Standard Tessellation Language." The <a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000504.shtml">Library of Congress format description</a> lists all three names and credits the format to Charles Hull of 3D Systems, with the first specification documented in 1988.</p>
+<p>The idea is simple. Take any shape, cover its surface with flat triangles, and write down the corners of every triangle. A cube needs only 12 triangles, two per side. A dragon with scales may need hundreds of thousands, because curves have to be built from many small flat pieces.</p>
+<figure><img src="/images/blog/what-is-an-stl-file-mesh.jpg" alt="Gray 3D model of a dolphin with the triangles that make up its surface outlined in black" loading="lazy"><figcaption>A dolphin drawn as a triangle mesh, the same idea an STL file uses. Image: en:User:Chrschn / Wikimedia Commons, Public domain</figcaption></figure>
+<p>STL files are used for more than filament and resin printing. CNC carving software can read them as relief models, which is why our <a href="https://makerdownloads.com/category/cnc-models">CNC Models collection</a> uses the same format as our <a href="https://makerdownloads.com/category/tabletop-miniatures">Tabletop Miniatures</a>.</p>
+
+<h2 id="what-is-the-stl-file-format">What does the STL file format store, and what does it leave out?</h2>
+<p>Knowing what is missing from an STL explains most of the problems beginners run into.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Information</th><th>In an STL?</th><th>What that means for you</th></tr></thead>
+<tbody>
+<tr><td>Surface shape</td><td>Yes, as triangles</td><td>Any slicer can work with it</td></tr>
+<tr><td>Units (mm or inches)</td><td>No</td><td>Always check the size after importing</td></tr>
+<tr><td>Color and texture</td><td>No standard way</td><td>Pick colors in the slicer or paint the print</td></tr>
+<tr><td>Material and print settings</td><td>No</td><td>You choose layer height, infill and supports</td></tr>
+<tr><td>Design history (sketches, dimensions)</td><td>No</td><td>Editing is harder than with the original CAD file</td></tr>
+</tbody>
+</table></div>
+<p>There are two kinds of STL: text (ASCII) and binary. They share the .stl extension, and the Library of Congress notes that most software supports both. Binary is more common because it is far more compact. If your software asks which one to export, choose binary. <a href="https://www.3dsystems.com/quickparts/learning-center/what-is-stl-file">3D Systems gives the same advice</a> for every export.</p>
+
+<h2 id="why-are-stl-files-so-big">Why are some STL files so big?</h2>
+<p>File size tells you how many triangles are inside. A binary STL has an 80-byte header, a 4-byte triangle count and then 50 bytes for each triangle, according to the <a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000505.shtml">Library of Congress page on binary STL</a>. That gives you a handy rule: <strong>divide the size in bytes by 50</strong>.</p>
+<ul>
+<li>A 5 MB binary STL holds about 100,000 triangles.</li>
+<li>A 50 MB file holds about 1 million.</li>
+<li>A 250 MB file holds about 5 million.</li>
+</ul>
+<p>For mechanical parts, big files are often wasted. 3D Systems says complex models of about 1 to 5 MB produce good parts. Sculpted models are different, since every fold and scale adds triangles. Our <a href="https://makerdownloads.com/download/scroll-corbel-with-drape">Scroll Corbel with Drape</a> relief is a 247 MB download, while the <a href="https://makerdownloads.com/download/dragon-knight">Dragon Knight</a> miniature is about 17 MB. If your computer struggles with a heavy file, try a lighter model first to rule out a software problem.</p>
+
+<h2 id="how-to-open-an-stl-file">How do you open an STL file on Windows or Mac?</h2>
+<p>The best program to open an STL file is usually the slicer you will print with. It is free, it shows the model on a bed of the right size, and you need it anyway.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>What you want to do</th><th>What to use</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Print the model</td><td>PrusaSlicer, UltiMaker Cura, Bambu Studio or your printer maker's slicer</td><td>Shows size and print problems</td></tr>
+<tr><td>Take a quick look on a Mac</td><td>Preview</td><td>Already installed</td></tr>
+<tr><td>Make simple changes</td><td>Tinkercad</td><td>Runs in a browser; has a file size limit</td></tr>
+<tr><td>Reshape or sculpt</td><td>Blender</td><td>Free; takes longer to learn</td></tr>
+<tr><td>Rebuild as an engineering part</td><td>FreeCAD or Autodesk Fusion</td><td>Best for simple, flat-sided parts</td></tr>
+</tbody>
+</table></div>
+<h3>Opening STL files on Windows</h3>
+<p>Older guides tell you to use Microsoft's 3D Viewer or 3D Builder. That advice is out of date. Microsoft's <a href="https://learn.microsoft.com/windows/whats-new/deprecated-features">list of deprecated Windows features</a> says 3D Builder has been unsupported and gone from the Microsoft Store since July 2024, and 3D Viewer was removed from the Store on July 1, 2026.</p>
+<p>A copy of 3D Viewer you already have will <a href="https://learn.microsoft.com/windows/whats-new/deprecated-features-resources">keep working</a>, but you can no longer download it from the Store, and Windows 11 did not come with it. Install a slicer instead. If double-clicking the file does nothing, open the slicer first and drag the file into its window.</p>
+<h3>Opening STL files on a Mac</h3>
+<p>Apple lists STL among the <a href="https://support.apple.com/guide/preview/prvwenxw4tm2/mac">3D formats Preview supports</a>. Open Preview, choose File &gt; Open and pick the file.</p>
+<h3>What if the download is a ZIP or RAR?</h3>
+<p>Many models come packed in an archive, and a slicer may not recognize the archive itself. Extract it first, then look for the files ending in .stl. Downloads from MakerDownloads arrive as a ZIP, and some packs, such as the <a href="https://makerdownloads.com/download/bell-tower">Bell Tower</a>, have a RAR archive inside it. The free <a href="https://www.7-zip.org/">7-Zip</a> unpacks RAR files on Windows, and up-to-date Windows 11 PCs have <a href="https://www.bleepingcomputer.com/news/microsoft/windows-11-adding-native-support-for-7-zip-rar-and-gz-archives/">built-in RAR support</a>.</p>
+
+<h2 id="how-to-3d-print-an-stl-file">How do you 3D print an STL file?</h2>
+<p>A printer follows movement instructions, usually called G-code. The slicer creates them from the STL plus your printer, material and settings. These steps follow Prusa's <a href="https://help.prusa3d.com/article/first-print-with-prusaslicer_1753">first print guide for PrusaSlicer</a>; other slicers work in a similar order.</p>
+<ol>
+<li><strong>Pick your printer and material.</strong> Use the built-in profiles instead of typing in numbers.</li>
+<li><strong>Import the STL.</strong> Drag it into the window or use File &gt; Import.</li>
+<li><strong>Check the size and turn the model.</strong> A large flat side on the bed is a good start.</li>
+<li><strong>Choose a layer height.</strong> Prusa suggests starting with 0.15 or 0.2 mm.</li>
+<li><strong>Set the infill.</strong> Around 15% generally works well, according to the same guide.</li>
+<li><strong>Add supports if parts hang in the air.</strong> You can allow them everywhere or only from the build plate.</li>
+<li><strong>Slice and study the preview.</strong> Drag the layer slider from bottom to top and look for anything that starts in mid-air.</li>
+<li><strong>Export the G-code</strong> and send it to the printer.</li>
+</ol>
+<figure><img src="/images/blog/what-is-an-stl-file-printed.jpg" alt="White 3D printed model of city buildings on the glass bed of a 3D printer" loading="lazy"><figcaption>An architectural model on the print bed. Photo: Svitlana Lozova / Wikimedia Commons, CC BY-SA 4.0</figcaption></figure>
+<p>Keep the STL after printing. G-code is made for one printer, material and group of settings, so when you change any of those, go back to the STL and slice it again.</p>
+<p>Printing on a resin machine uses resin-specific slicing and needs gloves and good ventilation. Read our guide to <a href="https://makerdownloads.com/blog/free-stl-files-for-3d-printing-miniatures">free STL files for 3D printing miniatures</a> before you start.</p>
+
+<h2 id="why-is-my-stl-the-wrong-size">Why is my STL file tiny or huge in the slicer?</h2>
+<p>This is the missing-units problem. The file might say an edge is "2" long without saying 2 of what. Prusa describes STL objects as <a href="https://blog.prusa3d.com/3mffileformatandwhyitsgreat_30986/">"proportionless"</a> for this reason. If the designer worked in inches and your slicer reads millimeters, a 2-inch part shows up 2 mm long.</p>
+<p>The fix is to scale the model evenly by the right amount:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Designed in</th><th>Read as</th><th>What you see</th><th>Scale to</th></tr></thead>
+<tbody>
+<tr><td>Inches</td><td>Millimeters</td><td>25.4 times too small</td><td>2540%</td></tr>
+<tr><td>Centimeters</td><td>Millimeters</td><td>10 times too small</td><td>1000%</td></tr>
+<tr><td>Meters</td><td>Millimeters</td><td>1,000 times too small</td><td>100,000%</td></tr>
+<tr><td>Millimeters</td><td>Inches</td><td>25.4 times too big</td><td>3.937%</td></tr>
+</tbody>
+</table></div>
+<p>Some slicers spot this for you. PrusaSlicer, for example, gained <a href="https://forum.prusa3d.com/forum/prusaslicer/prusaslicer-2-4-0-alpha1/">automatic conversion from meters</a> for extremely small objects in version 2.4. Automatic guesses can be wrong, though, so compare one known measurement with the designer's description before you print. For miniatures, check the height against a figure you already own.</p>
+
+<h2 id="how-to-edit-stl-files">How do you edit STL files?</h2>
+<p>You can edit an STL, but it does not behave like the original design. There is no "hole diameter" to change, only triangles. Match the tool to the job:</p>
+<ul>
+<li><strong>Resize, rotate or duplicate:</strong> do it in the slicer. No editing program needed.</li>
+<li><strong>Add a hole, a name or a base:</strong> try Tinkercad. Drag the STL into the window, add shapes, then export a new STL. Imported files must be under 25 MB, according to <a href="https://libguides.uthscsa.edu/3Dmodeling/saving-files">UT Health San Antonio's library guide</a>.</li>
+<li><strong>Stretch, bend or sculpt:</strong> use Blender, which is free and open source. Prusa has a <a href="https://blog.prusa3d.com/blender-for-3d-printing-the-5-minute-guide-to-direct-mesh-editing_138255/">five-minute guide to editing a mesh</a> that starts with File &gt; Import &gt; STL.</li>
+<li><strong>Turn it back into a solid part:</strong> in Autodesk Fusion, use Modify &gt; Convert Mesh. <a href="https://help.autodesk.com/cloudhelp/ENU/Fusion-Mesh/files/MESH-CONVERT-TO-SOLID.htm">Autodesk's help page</a> explains that a watertight mesh becomes a solid, while a mesh with gaps becomes only a surface.</li>
+</ul>
+<p>FreeCAD can convert meshes as well, but it slows down on detailed models. A workflow <a href="https://hackaday.com/2026/01/22/stl-editing-with-freecad">covered by Hackaday</a> suggests simplifying a mesh once it passes about 100,000 faces. By the divide-by-50 rule, that is a binary file of roughly 5 MB. Detailed sculpts can easily be larger, so Blender is usually the better fit for them.</p>
+<p>If the designer also offers a STEP file, start from that for mechanical changes. You will save a lot of time.</p>
+
+<h2 id="how-to-repair-stl-files">How do you repair a broken STL file?</h2>
+<p>A printable model must be closed, like a container that would not leak if you filled it with water. That is how Formlabs describes a <a href="https://formlabs.com/support/Preparing-valid-model-PreForm/">valid model</a>. Three common faults break that rule:</p>
+<ul>
+<li><strong>Holes:</strong> a triangle is missing or its edges do not meet.</li>
+<li><strong>Non-manifold edges:</strong> more than two faces share one edge, so the software cannot tell inside from outside.</li>
+<li><strong>Flipped faces:</strong> a triangle points inward and can look like a hole.</li>
+</ul>
+<p>Work through the fixes from easiest to hardest:</p>
+<ol>
+<li><strong>Let the slicer try.</strong> Many repair small faults without asking. Bambu Studio has a <a href="https://wiki.bambulab.com/en/software/bambu-studio/fix-model">Fix Model</a> command when you right-click an object, although Bambu Lab says it is only available on Windows.</li>
+<li><strong>Check the layer preview.</strong> If nothing is missing, a warning may not matter.</li>
+<li><strong>Use a repair tool.</strong> Prusa's <a href="https://help.prusa3d.com/article/corrupted-3d-models-for-printing_2205">page on corrupted models</a> lists free options, including the online Formware repair service and Meshmixer. It warns that Meshmixer's "Make solid" option almost always works but can lose detail.</li>
+<li><strong>Download it again.</strong> An interrupted download or a bad unzip can damage a good file.</li>
+</ol>
+
+<h2 id="how-to-make-stl-files">How do you make an STL file?</h2>
+<p>Design something in a 3D program, then export it as STL. In Tinkercad, click Export and choose .STL under "For 3D Print." In Blender, use File &gt; Export &gt; STL. CAD programs often ask for a quality setting too:</p>
+<ul>
+<li><strong>Chord height (or tolerance)</strong> is how far the triangles may stray from the true curve. <a href="https://www.hubs.com/knowledge-base/3d-printing-stl-files-step-step-guide/">Hubs recommends</a> 1/20 of your layer height, and never below 0.001 mm. With 0.2 mm layers, that is 0.01 mm.</li>
+<li><strong>Angular tolerance</strong> controls how smooth curves look. Hubs suggests keeping the common default of 15 degrees unless you need a smoother surface.</li>
+</ul>
+<p>Export in millimeters when you have the choice, and put the units in the file name or description if you share the model. Save the original project as well, because the STL will not keep your dimensions.</p>
+
+<h2 id="stl-vs-3mf-vs-obj-vs-step">Should you use STL, 3MF, OBJ or STEP?</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Format</th><th>Holds</th><th>Pick it when</th></tr></thead>
+<tbody>
+<tr><td>STL</td><td>Shape only</td><td>You want a file nearly every slicer and CAM program reads</td></tr>
+<tr><td>3MF</td><td>Shape plus units, color and, in many slicers, project settings</td><td>The designer offers it and your slicer supports it</td></tr>
+<tr><td>OBJ</td><td>Shape, with optional color and texture information</td><td>You are moving a model between art programs</td></tr>
+<tr><td>STEP</td><td>Exact CAD geometry instead of triangles</td><td>You plan to change a mechanical part</td></tr>
+</tbody>
+</table></div>
+<p>The <a href="https://3mf.io/resources/faq/">3MF Consortium</a> points out that STL carries no color or material information and repeats data, which makes files larger. Those are fair criticisms. For a single-color print, though, a clean STL works fine, and you do not need to convert it. PrusaSlicer <a href="https://help.prusa3d.com/article/supported-file-formats_1772">turns STEP files into triangles</a> on import anyway.</p>
+
+<h2 id="where-to-get-stl-files">Where can you get STL files to practice with?</h2>
+<p>Start with a small model that has a flat bottom. These collections are free to browse:</p>
+<ul>
+<li><a href="https://makerdownloads.com/category/terrain-scenery">Terrain &amp; Scenery</a> for walls, towers and buildings, such as the <a href="https://makerdownloads.com/download/cemetary-gate">Cemetery Gate</a> (a 2.6 MB download).</li>
+<li><a href="https://makerdownloads.com/category/monsters-creatures">Monsters &amp; Creatures</a> for detailed figures once you are comfortable with supports.</li>
+<li><a href="https://makerdownloads.com/latest">Latest downloads</a> to see what is new.</li>
+</ul>
+<figure><img src="/images/blog/what-is-an-stl-file-dragon-knight.jpg" alt="Bronze-colored render of a dragon knight miniature with wings and a round shield on a square base" loading="lazy"><figcaption>Preview: <a href="https://makerdownloads.com/download/dragon-knight">Dragon Knight</a> (free download on MakerDownloads)</figcaption></figure>
+<p>Free to download does not mean free to sell. An STL has no standard place for license terms, so they live on the download page or in a text file beside the model. Creative Commons licenses are common, and <a href="https://creativecommons.org/share-your-work/cclicenses/">their rules differ</a>: NC means noncommercial use only, and ND means you may not share changed versions. Treat a file as personal use only unless its own terms say otherwise.</p>
+<p>If you have a laser cutter instead of a printer, you need flat vector files rather than STL. Our guide to <a href="https://makerdownloads.com/blog/free-laser-cut-files">free laser cut files</a> explains those.</p>

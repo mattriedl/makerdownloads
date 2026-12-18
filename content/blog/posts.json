@@ -222,5 +222,56 @@
         "answer": "Only if the file's license allows commercial use. Many free models are for personal use, so check the terms on the download page or in the included license."
       }
     ]
+  },
+  {
+    "slug": "what-is-an-stl-file",
+    "title": "What Is an STL File? How to Open, Edit and 3D Print One",
+    "seo_title": "What Is an STL File? How to Open, Edit and Print One",
+    "description": "An STL file stores a 3D shape as triangles. Learn how to open one on Windows or Mac, print it, fix a wrong size, edit or repair it, and when 3MF is better.",
+    "excerpt": "What an STL file stores, what it leaves out, and how to open, print, resize, edit and repair one, with current options for Windows and Mac.",
+    "category": "Guides & How-Tos",
+    "date": "2026-12-17",
+    "keywords": [
+      "what is an stl file",
+      "what is stl file format",
+      "what does stl stand for",
+      "how to open an stl file",
+      "how to edit stl files",
+      "how to make stl files",
+      "how to 3d print an stl file",
+      "how to repair stl files",
+      "what program opens stl files"
+    ],
+    "hero": {
+      "file": "what-is-an-stl-file-hero.jpg",
+      "alt": "3D printer making a red propeller-shaped part next to a laptop that shows the same model on screen",
+      "credit": "Photo: Svitlana Lozova / Wikimedia Commons, CC BY-SA 4.0"
+    },
+    "faq": [
+      {
+        "question": "What program opens STL files?",
+        "answer": "Any 3D printing slicer, including PrusaSlicer, UltiMaker Cura and Bambu Studio, opens STL files for free. On a Mac, Preview opens them too. Use Tinkercad or Blender if you want to change the model."
+      },
+      {
+        "question": "Can a 3D printer print an STL file directly?",
+        "answer": "Usually not. Slicing software first turns the STL into layers and movement instructions, often called G-code, for your printer and material. Some printer apps do this step for you."
+      },
+      {
+        "question": "Are STL files in millimeters or inches?",
+        "answer": "Neither. An STL file stores numbers without units, and slicers generally read them as millimeters. If a model designed in inches looks tiny, scale it to 2540%."
+      },
+      {
+        "question": "Can an STL file have color?",
+        "answer": "Not in a standard way. The Library of Congress notes two incompatible color extensions for binary STL files. Use 3MF or assign colors in your slicer for multicolor prints."
+      },
+      {
+        "question": "Is 3MF better than STL?",
+        "answer": "3MF can store units, color and materials, so it avoids some common STL problems. STL is still more widely supported, and it works well for single-color prints."
+      },
+      {
+        "question": "Can I convert an STL file back to a CAD file?",
+        "answer": "Partly. Programs such as Autodesk Fusion and FreeCAD can convert a clean mesh into a solid, but the original sketches and dimensions are gone. If a STEP file is available, use that instead."
+      }
+    ]
   }
 ]
