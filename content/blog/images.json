@@ -1,4 +1,25 @@
 {
+  "3d-printing-supports-brain.jpg": {
+    "source": "https://commons.wikimedia.org/wiki/File:3D_printing_brain_with_support.jpg",
+    "author": "Nevit",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "Photo: Nevit / Wikimedia Commons, CC BY-SA 3.0"
+  },
+  "3d-printing-supports-gate.jpg": {
+    "source": "https://makerdownloads.com/download/cemetary-gate",
+    "author": "MakerDownloads library",
+    "license": "Library preview image",
+    "license_url": "",
+    "credit": "Preview: Cemetary Gate – Free STL Miniature (free download on MakerDownloads)"
+  },
+  "3d-printing-supports-hero.jpg": {
+    "source": "https://commons.wikimedia.org/wiki/File:Ultimaker_3_printing_with_Breakaway_support_material.jpg",
+    "author": "Svitlana Lozova",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Photo: Svitlana Lozova / Wikimedia Commons, CC BY-SA 4.0"
+  },
   "free-cnc-files-2d-vs-3d.jpg": {
     "source": "https://makerdownloads.com/blog/free-cnc-files",
     "author": "MakerDownloads",

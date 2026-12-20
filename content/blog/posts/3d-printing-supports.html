@@ -1,0 +1,142 @@
+<p><strong>3D printing supports</strong> are temporary structures that hold up parts of a model that would otherwise start in mid-air. You need them for steep overhangs, wide gaps and anything that hangs down without touching the bed. Below you will find when to turn them on, which slicer settings matter, and how to take supports off filament and resin prints without wrecking the surface.</p>
+
+<aside class="quick-answer"><p><strong>Quick answer:</strong> On a filament printer, add supports where a surface leans more than about 45 degrees from vertical, or where a flat span is too wide to bridge. Turning or splitting the model often removes the need. Use tree supports for figures and other organic shapes, and normal supports for wide, flat undersides. Resin prints almost always need supports. Always check the layer preview before you print.</p></aside>
+
+<h2 id="what-are-3d-printing-supports">What are 3D printing supports, and what do they do?</h2>
+<p>A 3D printer builds from the bottom up, so every layer needs something under it. Prusa's <a href="https://help.prusa3d.com/article/support-material_1698">guide to support material</a> puts it plainly: "Each new layer must be supported by the one beneath it." When nothing is there, your slicer can add a scaffold that you break off later.</p>
+<p>Three shapes cause most of the trouble:</p>
+<ul>
+<li><strong>Overhangs</strong> lean outward, like the underside of a chin or a raised arm.</li>
+<li><strong>Bridges</strong> cross a gap with something solid at both ends, like the top of a doorway.</li>
+<li><strong>Islands</strong> start in empty space, like the tip of a cape or a sword pointing down. They join the model only on a later layer.</li>
+</ul>
+<p>An island needs support every time. Overhangs and bridges depend on the angle, the distance and your printer.</p>
+
+<h2 id="when-to-use-supports">When should you use supports in 3D printing?</h2>
+<p>The letters Y, H and T are a handy test. <a href="https://www.hubs.com/knowledge-base/supports-3d-printing-technology-overview/">Hubs explains it</a> this way for filament printing: the arms of a Y lean gently, so they print without help. The bar of an H is a bridge and is fine if it is short. The arms of a T stick straight out into the air and always need support.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Feature on a filament print</th><th>Supports?</th><th>What to try first</th></tr></thead>
+<tbody>
+<tr><td>Leans up to about 45 degrees from vertical</td><td>Usually no</td><td>Print it as it is</td></tr>
+<tr><td>Leans 45 to 60 degrees from vertical</td><td>Depends on printer and material</td><td>More cooling, thinner layers, slower overhangs</td></tr>
+<tr><td>Flat underside with one free end</td><td>Yes</td><td>Turn or split the model</td></tr>
+<tr><td>Short bridge held at both ends</td><td>Usually no</td><td>Check the preview</td></tr>
+<tr><td>Wide bridge</td><td>Often</td><td>Print a bridge test to find your limit</td></tr>
+<tr><td>Part that starts in mid-air</td><td>Yes</td><td>Turn the model so it connects sooner</td></tr>
+</tbody>
+</table></div>
+<p>Treat published limits as starting points, because they disagree. Hubs says to support bridges longer than 5 mm. <a href="https://all3dp.com/1/3d-printing-support-structures/?critical=1">All3DP</a> uses about 10 mm and calls it a guideline rather than a rule. Newer machines can do better on overhangs too: Prusa says its MK4S and CORE One printers can handle <a href="https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135">overhangs of up to 75 degrees</a>, against a more typical 45 to 60. One small overhang and bridge test print will tell you more about your own printer than any chart.</p>
+
+<h2 id="3d-printing-overhangs-45-degree-rule">Why do 3D printing overhangs fail past 45 degrees?</h2>
+<p>It comes down to how much of each line of plastic rests on the line below. At 45 degrees, each layer moves sideways by exactly one layer height. With 0.2 mm layers and a 0.4 mm wide line, half of the line is still supported. Lean further and that share shrinks fast:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Lean from vertical</th><th>Sideways step, 0.2 mm layers</th><th>Line supported</th><th>Line supported, 0.12 mm layers</th></tr></thead>
+<tbody>
+<tr><td>30 degrees</td><td>0.12 mm</td><td>About 71%</td><td>About 83%</td></tr>
+<tr><td>45 degrees</td><td>0.20 mm</td><td>50%</td><td>70%</td></tr>
+<tr><td>60 degrees</td><td>0.35 mm</td><td>About 13%</td><td>About 48%</td></tr>
+<tr><td>70 degrees</td><td>0.55 mm</td><td>None</td><td>About 18%</td></tr>
+</tbody>
+</table></div>
+<p>These figures are plain geometry for a 0.4 mm line, not test results. They do show why thinner layers help: at 60 degrees, 0.12 mm layers rest on the layer below about as well as 0.2 mm layers do at 45.</p>
+<p>The other half of the problem is heat. Bambu Lab's <a href="https://wiki.bambulab.com/en/filament-acc/filament/print-quality/overhang">overhang guide</a> blames drooping on filament that does not cool quickly enough. It suggests slowing down on overhangs, lowering the nozzle temperature and raising the cooling fan speed.</p>
+
+<h2 id="support-angle-settings">What overhang angle should you set in your slicer?</h2>
+<p>Be careful with this setting, because <strong>the same number means different things in different slicers</strong>. Some measure the slope from the flat bed, while Cura's scale runs the other way. Copying "45" or "30" from one guide into another program can give you far more or far less support than you expected.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Slicer</th><th>Setting</th><th>How the scale works</th><th>To get more support</th></tr></thead>
+<tbody>
+<tr><td>PrusaSlicer</td><td>Overhang threshold</td><td>Measured from horizontal; 90 is a vertical wall</td><td>Raise the number</td></tr>
+<tr><td>Bambu Studio</td><td>Threshold angle</td><td>Measured from horizontal; default is 30</td><td>Raise the number</td></tr>
+<tr><td>UltiMaker Cura</td><td>Support overhang angle</td><td>0 supports every overhang; 90 supports none</td><td>Lower the number</td></tr>
+</tbody>
+</table></div>
+<p>The definitions come from <a href="https://help.prusa3d.com/article/support-material_1698">Prusa</a>, <a href="https://wiki.bambulab.com/en/software/bambu-studio/support">Bambu Lab</a> and <a href="https://support.ultimaker.com/articles/Knowledge/1667417606331">UltiMaker</a>. To convert between the two scales, subtract from 90. Bambu Studio's default of 30 is therefore about the same as 60 in Cura. A setting of 45 is the one value that means the same slope on both.</p>
+<p>After changing the angle, slice again and look at the preview. The result matters more than the number.</p>
+
+<h2 id="tree-supports-vs-normal-supports">Are tree supports better than normal supports?</h2>
+<p>Tree supports are better for some shapes, not all of them. They grow branches that reach around the model and touch it at small points. Normal supports are straight columns under the overhang.</p>
+<figure><img src="/images/blog/3d-printing-supports-brain.jpg" alt="Pink 3D printed brain model on a print bed, surrounded by thin branching supports" loading="lazy"><figcaption>Branching supports hold up the rounded underside of a brain model. Photo: Nevit / Wikimedia Commons, CC BY-SA 3.0</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Support type</th><th>Good for</th><th>Watch out for</th></tr></thead>
+<tbody>
+<tr><td>Tree or organic</td><td>Figures, creatures, curved shapes with small overhangs</td><td>Wide flat undersides can look rougher</td></tr>
+<tr><td>Normal or grid</td><td>Large, flat undersides</td><td>Uses more material and can spread along walls</td></tr>
+<tr><td>Snug (PrusaSlicer)</td><td>Overhangs close to walls you want to keep clean</td><td>Tall, thin pillars are less stable</td></tr>
+<tr><td>Hybrid (Bambu Studio)</td><td>Models with both kinds of overhang</td><td>Check which type it picked in the preview</td></tr>
+</tbody>
+</table></div>
+<p>Bambu Lab's <a href="https://wiki.bambulab.com/en/software/bambu-studio/support">support page</a> says normal supports usually give a better surface under large flat overhangs. For complex models with small overhangs, it says tree supports are stronger, use less material and take less time. UltiMaker also says tree supports leave less scarring.</p>
+<p>If branches snap during the print, Prusa's page on <a href="https://help.prusa3d.com/article/failing-supports_1807">failing supports</a> suggests raising the branch density, printing supports more slowly and adding a brim around them.</p>
+
+<h2 id="settings-for-easy-removal">Which settings make supports easier to remove?</h2>
+<p>The most important one is the <strong>top Z distance</strong>, the small gap between the support and your model. Too small, and the two fuse together. Too large, and the underside sags. The makers of the big slicers give quite different starting points:</p>
+<ul>
+<li><strong>PrusaSlicer:</strong> 50 to 75% of the layer height, which is 0.10 to 0.15 mm for 0.2 mm layers.</li>
+<li><strong>Bambu Studio:</strong> about 0.2 mm when the support is the same filament as the model.</li>
+<li><strong>Cura:</strong> usually two layer heights, which is 0.4 mm for 0.2 mm layers.</li>
+</ul>
+<p>Start with the profile for your printer. If supports will not come off, widen the gap in small steps. If the underside looks stringy, narrow it. Three more settings are worth knowing:</p>
+<ul>
+<li><strong>Build plate only</strong> stops supports from standing on the model itself, where they leave marks. Check that nothing important lost its support.</li>
+<li><strong>Interface layers</strong> add a dense roof to the support. You get a smoother underside, but UltiMaker warns it is harder to remove.</li>
+<li><strong>Paint-on supports</strong> let you brush support onto the exact spots you choose, or block it. This is useful for keeping a face clean. Prusa explains the tool in its <a href="https://help.prusa3d.com/article/paint-on-supports_168584">paint-on supports guide</a>.</li>
+</ul>
+<h3>Can you use a different material for supports?</h3>
+<p>Yes, if your printer can switch filaments. Bambu Lab sets the top Z distance to 0 when the contact layers use a dedicated support filament, so the underside can rest right on the support. Prusa reports <a href="https://help.prusa3d.com/article/combining-materials-xl_498103">successful tests</a> of PLA supports under PETG, and the reverse. You only need the second material for the few layers that touch the model, which limits waste.</p>
+<p>PVA is a support filament that dissolves in water. Prusa's <a href="https://help.prusa3d.com/article/mmu2s-and-soluble-materials-pva-bvoh_162860">instructions for soluble supports</a> call for warm water of no more than 45&deg;C (113&deg;F), from a few hours to overnight. Store PVA dry, since moisture can ruin it within a few months.</p>
+
+<h2 id="how-to-avoid-supports">How can you print without supports?</h2>
+<p>Every support costs filament, time and cleanup, so try these first:</p>
+<ol>
+<li><strong>Turn the model.</strong> Put the largest flat face on the bed. Laying a wall or sign on its back can remove most of its overhangs.</li>
+<li><strong>Split it.</strong> Cut the model where the seam will not show, print both halves flat side down, then glue them. PrusaSlicer has a cut tool for this.</li>
+<li><strong>Use thinner layers</strong> on sections that lean past 45 degrees.</li>
+<li><strong>Improve cooling</strong> and slow down on overhangs.</li>
+<li><strong>Change the design</strong> if it is yours. Prusa recommends a <a href="https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135">chamfer instead of a rounded fillet</a> on edges facing the bed, because a fillet begins as a very steep overhang.</li>
+</ol>
+<p>Think about strength as you turn the part. A filament print is <a href="https://wiki.polymaker.com/the-basics/fun-3d-printing-facts/print-orientation-affects-strength">weakest between its layers</a>, so a thin sword or staff printed upright can snap more easily than one printed lying down.</p>
+
+<h2 id="how-to-remove-supports-from-3d-prints">How do you remove supports from 3D prints?</h2>
+<p>For filament prints, go slowly and start with the largest pieces. <strong>Wear safety glasses.</strong> Prusa warns that bits of support can be surprisingly sharp and sometimes fly off in a random direction.</p>
+<ol>
+<li><strong>Let the print cool,</strong> then take it off the bed.</li>
+<li><strong>Loosen supports by hand.</strong> Work from the contact points outward, as <a href="https://www.tomshardware.com/how-to/remove-3d-print-supports">Tom's Hardware suggests</a>. Hold the model near the spot you are working on so you do not bend a thin part.</li>
+<li><strong>Grip the rest with pliers.</strong> Needle-nose pliers reach into tight spaces. Twist gently rather than pulling straight out.</li>
+<li><strong>Trim what is stuck.</strong> Use flush cutters or a sharp hobby knife, and cut away from your fingers.</li>
+<li><strong>Sand the marks</strong> from coarse to fine grit. Wear a dust mask, or sand wet to keep dust down.</li>
+</ol>
+<p>Do not leave it for next week. Bambu Lab advises <a href="https://wiki.bambulab.com/en/software/bambu-studio/support">removing supports within two hours</a> of printing, especially with nylon and PVA, because they absorb moisture from the air. If you waited too long, dry the print and let it cool first.</p>
+<p>If you plan to paint the model, primer will show any marks you missed. Our guide on <a href="https://makerdownloads.com/blog/how-to-paint-miniatures">how to paint miniatures</a> covers cleaning and priming.</p>
+
+<h2 id="how-to-remove-supports-from-resin-prints">How are resin supports different, and how do you remove them?</h2>
+<p>Resin printers usually build the model hanging upside down, and each layer has to peel away from the film at the bottom of the tank. Supports hold the part against that pull as well as holding up overhangs. That is why Hubs says this type of printing almost always needs them, and why the 45-degree rule for filament does not carry over.</p>
+<ul>
+<li><strong>Tilt the model.</strong> Sources vary on how far. A guide in <a href="https://makezine.com/projects/fine-tune-your-resin-3d-print-supports">Make: magazine</a> recommends 10 to 30 degrees for most cases, while <a href="https://phrozen3d.com/blogs/tutorials/why-you-need-to-set-supports-in-3d-printing">Phrozen</a> suggests about 45. Both want to avoid large flat areas facing the film.</li>
+<li><strong>Put contact points where they will not show,</strong> such as the back of a cloak or under the base. Keep faces and fine detail clear where you can.</li>
+<li><strong>Match the tip to the job.</strong> Make: gives a normal range of 0.2 to 1 mm. Larger tips hold more but leave bigger marks.</li>
+<li><strong>Check for islands</strong> by moving through the layers one at a time.</li>
+</ul>
+<h3>Should you remove resin supports before or after curing?</h3>
+<p>Manufacturers disagree, so start with the instructions for your resin:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Source</th><th>When to remove supports</th><th>Reason or method</th></tr></thead>
+<tbody>
+<tr><td><a href="https://elegoo.com/blogs/3d-printer-user-guide/getstarted-in-resin-printing">ELEGOO</a></td><td>Before washing and curing</td><td>Cut them off with pliers once the print leaves the plate</td></tr>
+<tr><td><a href="https://siraya.tech/blogs/news/does-hot-water-soften-3d-print-resin">Siraya Tech</a></td><td>Before curing</td><td>Soften in water at 40 to 50&deg;C (104 to 122&deg;F) for 2 to 4 minutes</td></tr>
+<tr><td><a href="https://formlabs.com/support/SLA-basic-finishing/">Formlabs</a></td><td>After curing</td><td>Parts may warp under light and heat without support</td></tr>
+</tbody>
+</table></div>
+<p>For small miniatures, removing supports before curing is gentler on thin details, because uncured resin is softer. For long, flat or precise parts that could bend, the Formlabs order makes sense. If you use warm water, skip boiling water, which Siraya Tech says can warp thin walls, and dry the print fully before curing.</p>
+<p><strong>Stay safe:</strong> Toronto Metropolitan University's <a href="https://www.torontomu.ca/content/dam/facilities-management-development/environmental-health-safety/docs/sla-printing-safety.pdf">resin printing safety sheet</a> says uncured resins are toxic and must be kept off skin and out of eyes. Wear nitrile gloves and safety glasses, work with good ventilation, and only touch a print with bare hands once it is cleaned and cured. Water used to soften uncured prints picks up resin, so <a href="https://doc.mango3d.io/doc/j3d-tech-s-guide-to-resin-printing/post-processing/support-removal/">do not pour it down the drain</a>. Follow your local rules for hazardous waste.</p>
+
+<h2 id="models-to-practice-supports">Which models are good for practicing supports?</h2>
+<p>Begin with something flat on the bottom, then move on to figures. These are free to download from our library:</p>
+<ul>
+<li><strong>Easiest:</strong> walls and ruins, such as the <a href="https://makerdownloads.com/download/bsg-miniatures-ruined-walls">BSG Miniatures Ruined Walls</a> and <a href="https://makerdownloads.com/download/cemetary-walls">Cemetery Walls</a>. Slice them without supports first and study the preview.</li>
+<li><strong>Bridges and arches:</strong> the <a href="https://makerdownloads.com/download/cemetary-gate">Cemetery Gate</a>. Compare it standing up and lying on its back to see how much the supports change.</li>
+<li><strong>Wings and claws:</strong> the <a href="https://makerdownloads.com/download/dragon-knight">Dragon Knight</a>, or more from <a href="https://makerdownloads.com/category/monsters-creatures">Monsters &amp; Creatures</a>. This is where tree supports help.</li>
+</ul>
+<figure><img src="/images/blog/3d-printing-supports-gate.jpg" alt="Gray render of a cemetery gate with a stone arch next to a painted version of the same model" loading="lazy"><figcaption>Preview: <a href="https://makerdownloads.com/download/cemetary-gate">Cemetery Gate</a> (free download on MakerDownloads)</figcaption></figure>
+<p>Browse <a href="https://makerdownloads.com/category/terrain-scenery">Terrain &amp; Scenery</a> for more simple shapes. Some miniature files come with supports already added. Do not add a second set to those. Check each file's own terms as well, because a free download is not permission to sell prints.</p>
+<p>New to slicing? Read <a href="https://makerdownloads.com/blog/what-is-an-stl-file">what an STL file is and how to print one</a>, then pick a figure from our guide to <a href="https://makerdownloads.com/blog/free-stl-files-for-3d-printing-miniatures">free STL files for 3D printing miniatures</a>.</p>

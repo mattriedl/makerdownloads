@@ -273,5 +273,59 @@
         "answer": "Partly. Programs such as Autodesk Fusion and FreeCAD can convert a clean mesh into a solid, but the original sketches and dimensions are gone. If a STEP file is available, use that instead."
       }
     ]
+  },
+  {
+    "slug": "3d-printing-supports",
+    "title": "3D Printing Supports: When to Use Them and How to Remove Them",
+    "seo_title": "3D Printing Supports: When to Use and How to Remove Them",
+    "description": "Learn when 3D printing supports are needed, how to set the overhang angle in your slicer, when tree supports win, and how to remove them from any 3D print.",
+    "excerpt": "When a print needs supports, which slicer settings matter, tree vs normal supports, and how to remove them from filament and resin prints.",
+    "category": "3D Printing",
+    "date": "2026-12-20",
+    "keywords": [
+      "3d printing supports",
+      "3d print supports",
+      "tree supports",
+      "how to remove supports from 3d prints",
+      "3d printing overhangs",
+      "overhang 3d printing",
+      "when to use supports 3d printing",
+      "how to remove supports from resin prints"
+    ],
+    "hero": {
+      "file": "3d-printing-supports-hero.jpg",
+      "alt": "3D printer building a green part with white support material underneath it",
+      "credit": "Photo: Svitlana Lozova / Wikimedia Commons, CC BY-SA 4.0"
+    },
+    "faq": [
+      {
+        "question": "Do I need supports for every 3D print?",
+        "answer": "No. Filament prints with flat bottoms and gentle slopes usually print without them. Add supports for steep overhangs, wide bridges and parts that start in mid-air. Resin prints almost always need them."
+      },
+      {
+        "question": "What happens if you don't use supports in 3D printing?",
+        "answer": "Steep areas can droop or look stringy, and parts that start in mid-air have nothing to stick to. A failed section can also ruin the rest of the print."
+      },
+      {
+        "question": "What angle needs support in 3D printing?",
+        "answer": "About 45 degrees from vertical is the usual starting point for filament printers. Some printers with strong cooling go further, so print an overhang test to find your own limit."
+      },
+      {
+        "question": "Why are my supports so hard to remove?",
+        "answer": "The gap between support and model is probably too small, or the support roof is too dense. Increase the top Z distance in small steps, and remove supports soon after printing."
+      },
+      {
+        "question": "Are tree supports better than normal supports?",
+        "answer": "They usually suit figures and curved models because they touch less of the surface and use less material. Normal supports tend to give a better finish under large, flat overhangs."
+      },
+      {
+        "question": "Can I use PETG as support for PLA?",
+        "answer": "Yes, if your printer can switch filaments. Prusa reports successful tests of PETG supports with PLA parts and PLA supports with PETG parts."
+      },
+      {
+        "question": "Should I remove resin supports before or after curing?",
+        "answer": "It depends on the resin. ELEGOO and Siraya Tech describe removing them before curing, while Formlabs recommends after curing to prevent warping. Wear nitrile gloves and eye protection either way."
+      }
+    ]
   }
 ]
