@@ -15,6 +15,7 @@ bottom of the backlog with volume and KD.
 | 2026-12-23 (scheduled) | free-cnc-files | free cnc files (320 / 21) | free cnc files for wood (170/13), free cnc project files (140/11), free cnc router files (90/20), free dxf files for cnc (70/21), free stl files for cnc (50/10), free stl files for cnc wood carving (40/0) |
 | 2026-12-17 | what-is-an-stl-file | what is an stl file (2900 / 20) | what is stl file format (1000/14), what does stl stand for (1300/23), how to open an stl file (720/17), how to edit stl files (1300/0), how to make stl files (720/5), how to 3d print an stl file (70/1), how to repair stl files (40/0), what program opens stl files (70/12) |
 | 2026-12-20 | 3d-printing-supports | 3d printing supports (2900 / 16) | 3d print supports (2900/16), tree supports (1600/0), how to remove supports from 3d prints (720/0), 3d printing overhangs (390/0), overhang 3d printing (140/0), when to use supports 3d printing (30/0), how to remove supports from resin prints (20/0) |
+| 2026-12-21 | pla-vs-petg | pla vs petg (8100 / 8) | petg vs pla (14800/1), is petg stronger than pla (1600/0), what is petg filament (1600/8), petg temperature (1900/4), is petg uv resistant (480/0), does petg need an enclosure (260/0), pla vs petg strength (210/3), petg vs pla heat resistance (90/7), pla vs petg for miniatures (10) |
 
 ## Backlog (highest opportunity first)
 
@@ -39,10 +40,12 @@ Check https://makerdownloads.com/categories and /search?q=<term> before choosing
 | 16 | Free laser engraving files (photos, patterns, textures) | free laser engraving files (880 / 10) | free svg files for laser engraving (320/4) | CNC & Laser | Researched 2026-12-14. Different intent from cutting: engraving images and fills. Check library fit for engrave-ready designs. |
 | 17 | Free sublimation designs: files, blanks and printing | free sublimation designs (390 / 2) | free dtf designs (260/0) | Crafts & Print Designs | Researched 2026-12-14. Only if the T-shirt post doesn't already rank for it; could be a refresh instead. |
 | 18 | STL vs OBJ: which 3D file should you use? | stl vs obj (210 / 0) | binary vs ascii stl (70/5) | Guides & How-Tos | Researched 2026-12-17. Small; consider merging into the 3MF vs STL article (#7). |
-| 19 | PLA vs PETG: which filament should you use? | pla vs petg (8100 / 8) | what is petg filament (1600/8), petg vs abs (3600/9), pla vs abs (3600/3) | 3D Printing | Researched 2026-12-20. Easier than the filament types row (#4), whose page one is UltiMaker, All3DP, Bambu Lab and Creality. |
 | 20 | Is PLA food safe? | is pla food safe (4400 / 0) | food safe filament (1900/3) | 3D Printing | Researched 2026-12-20. Cite FDA and filament makers. Needs library fit. |
 | 21 | Best filament for miniatures | best filament for miniatures (210 / 0) | what filament should i use (210/13), strongest 3d printer filament (2400/5) | Tabletop Miniatures | Researched 2026-12-20. Strong library fit. |
 | 22 | What is a brim in 3D printing? | what is a brim in 3d printing (880 / 0) | 3d print brim (1300/9) | 3D Printing | Moved from the published supports article, which doesn't cover brims, skirts and rafts. |
+| 23 | PETG vs ABS / PLA vs ABS | petg vs abs (3600 / 9) | pla vs abs (3600/3), petg vs pla vs abs (1300/9) | 3D Printing | Researched 2026-12-21. Follow-up to pla-vs-petg; link it. |
+| 24 | Is PETG food safe? | is petg food safe (2400 / 0) | is pla food safe (4400/0), food safe filament (1900/3) | 3D Printing | Researched 2026-12-21. Could merge with #20 into one food-safe filament article. Cite FDA + makers. |
+| 25 | PETG print settings | petg print settings (480 / 0) | pla vs petg vs tpu (140/0) | 3D Printing | Researched 2026-12-21. Check overlap with pla-vs-petg first; maybe a refresh section instead. |
 
 Do not target (seen in research): anything with weapon terms (glock, ghost gun, auto sear, frt),
 brand/character terms (warhammer, pokemon, disney, star wars, hello kitty, grinch, bluey),

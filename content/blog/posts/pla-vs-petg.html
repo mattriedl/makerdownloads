@@ -1,0 +1,131 @@
+<p>When you compare <strong>PLA vs PETG</strong>, the short version is this: PLA is the easy, stiff, detail-friendly plastic, and PETG is the tougher, more heat-resistant one that is a little fussier to print. Below you will find what the makers' own data sheets say about strength and heat, the settings each one needs, and which to load for miniatures, terrain, bases and anything that lives outdoors.</p>
+
+<aside class="quick-answer"><p><strong>Quick answer:</strong> Pick PLA for miniatures, display terrain, prototypes and anything that stays indoors and out of the heat. Pick PETG for parts that bend, take knocks, get warm (a car, a sunny window) or live outside. PETG prints hotter, strings more and can stick too well to smooth PEI. PLA starts to soften at about 60 °C.</p></aside>
+
+<h2 id="pla-vs-petg-differences">PLA vs PETG: what is the difference?</h2>
+<p>Both are thermoplastics sold on spools for filament (FDM) printers, usually 1.75 mm thick, and both print on almost any modern machine. They differ in what they are made of and how they behave once printed.</p>
+<ul>
+<li><strong>PLA</strong> (polylactic acid) is made from plant starch. Prusa's <a href="https://help.prusa3d.com/article/pla_2062">PLA material guide</a> lists corn, sugar cane or sugar beet as sources. It melts at about 175 °C, warps very little and holds fine detail well. The guide also calls it brittle: it "breaks along layers or into shards upon impact."</li>
+<li><strong>PETG</strong> is PET, the plastic in drink bottles, modified with glycol. Prusa's <a href="https://help.prusa3d.com/article/petg_2059">PETG material guide</a> says the glycol makes it less brittle, easier to print and more transparent than plain PET. It is tough, slightly flexible, glossy and handles water and humidity well.</li>
+</ul>
+<p>In practice the choice comes down to four things: how much heat the part will see, whether it needs to bend or stay rigid, how much detail you need, and how much tuning you are willing to do.</p>
+
+<h2 id="is-petg-stronger-than-pla">Is PETG stronger than PLA?</h2>
+<p>It depends on what you mean by "stronger," and this is where most comparisons get vague. The fairest way to check is to compare two filaments from the same maker, tested the same way. Polymaker publishes ISO test results for its basic <a href="https://wiki.polymaker.com/polymaker-products/more-about-our-products/documents/technical-data-sheets/pla/polylite-tm-pla">PolyLite PLA</a> and <a href="https://wiki.polymaker.com/polymaker-products/more-about-our-products/documents/technical-data-sheets/petg-pet/polylite-tm-petg">PolyLite PETG</a> (version 5.4 of both data sheets, published on the Polymaker wiki). Here is how they line up:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Property (test)</th><th>PolyLite PLA</th><th>PolyLite PETG</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td>Heat deflection at 0.45 MPa (ISO 75)</td><td>60 °C</td><td>78 °C</td><td>PETG keeps its shape about 18 °C hotter</td></tr>
+<tr><td>Glass transition (DSC)</td><td>61 °C</td><td>81 °C</td><td>The point where the plastic turns rubbery</td></tr>
+<tr><td>Tensile strength along layers, X-Y (ISO 527)</td><td>52.3 MPa</td><td>50.8 MPa</td><td>About the same; PLA slightly higher</td></tr>
+<tr><td>Tensile strength across layers, Z (ISO 527)</td><td>40.5 MPa</td><td>42.8 MPa</td><td>PETG layers bond a little better</td></tr>
+<tr><td>Elongation at break, Z</td><td>1.8%</td><td>3.3%</td><td>PETG stretches before it snaps</td></tr>
+<tr><td>Bending (flexural) modulus, X-Y (ISO 178)</td><td>3,231 MPa</td><td>1,899 MPa</td><td>PLA is much stiffer; PETG flexes</td></tr>
+<tr><td>Notched Charpy impact, X-Y (ISO 179)</td><td>3.3 kJ/m²</td><td>2.6 kJ/m²</td><td>Close in this test; neither is impact-proof</td></tr>
+<tr><td>Density (ISO 1183)</td><td>1.17 g/cm³</td><td>1.25 g/cm³</td><td>A 1 kg spool of PETG is about 6% shorter</td></tr>
+</tbody>
+</table></div>
+
+<p>So PETG is not simply "stronger." Its real advantages are heat resistance, better bonding between layers and the ability to bend instead of shattering. PLA is stiffer and just as strong in a straight pull along its layers. Polymaker notes that these figures are for reference and comparison, not for engineering design, and other brands will differ. Prusa sums up the practical result: PETG is "tough and flexible" and "often resists breaking," while PLA is "brittle and inflexible."</p>
+<p>If you want a part to be as strong as possible in either plastic, Prusa's PETG guide gives a tip that works for both: add more perimeters (walls) rather than more infill.</p>
+
+<h2 id="petg-vs-pla-heat-resistance">Which handles heat better, PLA or PETG?</h2>
+<p>PETG, clearly. This is the single biggest reason to switch.</p>
+<ul>
+<li>Prusa says PLA "softens and deforms above 60 °C," and Bambu Lab's <a href="https://wiki.bambulab.com/en/general/filament-guide-material-table">filament material table</a> advises against using PLA in environments around 50 °C or higher.</li>
+<li>Prusa rates PETG parts for exterior use at temperatures below 80 °C. The <a href="https://cdn.shopify.com/s/files/1/1745/6181/files/prusament-petg-v0-technical-data-sheet.pdf">Prusament PETG technical data sheet</a> lists a heat deflection temperature of 74 °C at 0.45 MPa.</li>
+</ul>
+<p>That gap matters more than it sounds. A windowsill in direct sun, a shelf above a radiator or a parked car in summer can push a PLA part past its softening point, and thin pieces will sag or warp. For warm spots like these, PETG is the better choice.</p>
+<p>There is a limit, though. The National Weather Service <a href="https://www.weather.gov/safety/heat-children-pets">notes that a dark dashboard or seat</a> can reach 180 to over 200 °F (about 82 to 93 °C) in the sun. That is hotter than PETG's heat deflection temperature too, so a part that sits on a dashboard needs a higher-temperature material than either of these.</p>
+
+<h2 id="pla-and-petg-print-temperature">What temperature do PLA and PETG print at?</h2>
+<p>PETG needs a hotter nozzle and a hotter bed than PLA. The exact numbers vary by brand, so the label on your spool always wins. These are the ranges the makers themselves publish:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Source</th><th>PLA nozzle</th><th>PLA bed</th><th>PETG nozzle</th><th>PETG bed</th></tr></thead>
+<tbody>
+<tr><td>Prusa material guides</td><td>215 °C first layer, 210 °C after</td><td>60 °C</td><td>230 °C first layer, 240 °C after</td><td>85 °C first layer, 90 °C after</td></tr>
+<tr><td>Prusament PETG data sheet</td><td>–</td><td>–</td><td>230 ± 10 °C</td><td>80 ± 10 °C</td></tr>
+<tr><td>Bambu Lab material table</td><td>190-240 °C</td><td>35-65 °C (depends on plate)</td><td>240-270 °C</td><td>60-80 °C</td></tr>
+<tr><td>Polymaker PolyLite data sheets</td><td>190-230 °C</td><td>25-60 °C</td><td>230-260 °C</td><td>70-80 °C</td></tr>
+</tbody>
+</table></div>
+
+<p>Prusa adds that the ideal PLA temperature for other brands ranges from 185 to 235 °C, which is why one number never fits every spool. Start from your slicer's built-in profile for the brand, print a small test, and adjust in 5 °C steps.</p>
+
+<h3 id="cooling-fan">Cooling fan</h3>
+<p>PLA likes plenty of part cooling; Polymaker's PLA sheet simply says the fan should be on. PETG wants less. Polymaker suggests fan off to 20%, the Prusament sheet lists 50%, and Prusa notes that turning the fan off gives the toughest PETG parts, while some cooling keeps details sharper and cuts stringing. Overhangs are the trade-off: with less fan, PETG droops more, so plan your <a href="https://makerdownloads.com/blog/3d-printing-supports">3D printing supports</a> accordingly.</p>
+
+<h2 id="which-is-easier-to-print">Which is easier to print, PLA or PETG?</h2>
+<p>PLA. It is the default material on nearly every printer for a reason: low warping, good detail, clean overhangs and no heated bed required (Prusa still recommends 60 °C). PETG is not hard, but it has habits you need to know about.</p>
+<h3 id="petg-stringing">Stringing and blobs</h3>
+<p>PETG is stringy. Prusa lists stringing, poor bridging and overhangs, and supports that are hard to remove among its downsides. Their fix: more retraction and a slightly lower nozzle temperature, or simply the tuned PrusaSlicer profile.</p>
+<h3 id="petg-bed-adhesion">PETG can stick too well</h3>
+<p>This one catches people out. PETG can bond so strongly to a smooth PEI sheet that it tears pieces out of the surface when you remove the print. Prusa recommends a textured (powder-coated) or satin sheet for PETG and says to put a layer of glue stick down first if you must use smooth PEI. Here the glue works as a release layer, not an adhesive. Bambu Lab's table likewise lists glue stick or liquid glue for PETG on its plates and does not recommend its Cool Plate for PETG.</p>
+<h3 id="does-petg-need-an-enclosure">Does PETG need an enclosure?</h3>
+<p>No, but it can help. Bambu Lab says PETG works on open-frame printers and recommends an enclosed one so a cold room does not weaken the bond between layers. PLA is the opposite: it prints happily on open machines. On enclosed printers, Bambu recommends removing the top glass when printing PLA with the bed above 45 °C.</p>
+
+<figure><img src="/images/blog/pla-vs-petg-petg-parts.jpg" alt="A tall lamp built from slate-grey and transparent 3D printed parts, lit blue from inside, on a desk in a hackerspace" loading="lazy"><figcaption>A lamp printed from slate-grey and transparent PETG. Photo: Larsan / Wikimedia Commons, CC BY-SA 4.0</figcaption></figure>
+
+<h2 id="is-petg-uv-resistant">Is PETG UV resistant, and which is better outdoors?</h2>
+<p>For outdoor prints, PETG beats PLA, but neither is the best choice for years in direct sun.</p>
+<ul>
+<li>Prusa says PLA "degrades under UV light" and calls it unsuitable for outdoor use.</li>
+<li>PETG resists water and humidity and handles higher temperatures. MatterHackers' <a href="https://www.matterhackers.com/articles/the-best-3d-printing-filament-for-outdoor-use">outdoor filament guide</a> describes it as UV resistant "to some degree," adding that long exposure can still degrade it and that it is not as UV resistant as ASA or polycarbonate.</li>
+</ul>
+<p>For a garden marker, a mailbox part or a shed hook, PETG is a sensible step up from PLA. For something that must survive several summers in full sun, look at ASA instead.</p>
+
+<h2 id="pla-or-petg-for-miniatures-and-terrain">Should you use PLA or PETG for miniatures, terrain and bases?</h2>
+<p>For most tabletop work, PLA is the better filament. Prusa lists "good detail" among PLA's strengths and "not great for detailed parts" among PETG's weaknesses. PETG's stringing and droopy overhangs work against small faces, fingers and weapons. And since gaming pieces live indoors, PETG's heat advantage rarely comes into play.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Project</th><th>Better choice</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Filament-printed miniatures and busts</td><td>PLA</td><td>Sharper detail, cleaner overhangs, easy support removal</td></tr>
+<tr><td>Buildings, walls and display terrain</td><td>PLA</td><td>Stiff, low warping, good for large flat pieces</td></tr>
+<tr><td>Bases and movement trays</td><td>PLA (PETG if they get dropped a lot)</td><td>PLA is rigid; PETG bends instead of chipping</td></tr>
+<tr><td>Dice towers, card holders, game inserts with clips</td><td>PETG</td><td>Snap fits and thin walls flex instead of cracking</td></tr>
+<tr><td>Terrain stored in a hot garage or car trunk</td><td>PETG</td><td>PLA starts to soften at about 60 °C</td></tr>
+<tr><td>Outdoor signs, planters and garden pieces</td><td>PETG (ASA for long sun exposure)</td><td>Better water and heat resistance</td></tr>
+</tbody>
+</table></div>
+
+<p>If you need finer detail than filament can give, resin printing is the other route. See our guide to <a href="https://makerdownloads.com/blog/free-stl-files-for-3d-printing-miniatures">free STL files for 3D printing miniatures</a> for files that suit both. If you are new to the file side of things, <a href="https://makerdownloads.com/blog/what-is-an-stl-file">what is an STL file</a> explains how they work in any slicer.</p>
+
+<figure><img src="/images/blog/pla-vs-petg-castle.jpg" alt="Gray 3D render of a large castle model with round towers, crenellated walls and a tall central keep" loading="lazy"><figcaption>Preview: <a href="https://makerdownloads.com/download/big-castle">Big castle</a> (free download on MakerDownloads)</figcaption></figure>
+
+<h3 id="files-to-try">Free files to try with either filament</h3>
+<ul>
+<li><a href="https://makerdownloads.com/download/big-castle">Big castle</a>: a large terrain build with flat walls and towers that print well in PLA.</li>
+<li><a href="https://makerdownloads.com/download/bell-tower">Bell Tower</a>: a tall scenery piece; a good test of PLA's low warping.</li>
+<li><a href="https://makerdownloads.com/download/dice-tower">Dice Tower</a>: a gaming accessory that gets handled and knocked around, so PETG is a reasonable pick.</li>
+<li><a href="https://makerdownloads.com/download/vae-victis-goblins-scarab-riders-bases">Vae Victis Goblins, Scarab Riders &amp; Bases</a>: miniatures plus bases, best in PLA or resin for detail.</li>
+<li>Browse the <a href="https://makerdownloads.com/category/terrain-scenery">terrain and scenery</a>, <a href="https://makerdownloads.com/category/bases">bases</a> and <a href="https://makerdownloads.com/category/tabletop-miniatures">tabletop miniatures</a> categories for more.</li>
+</ul>
+<p>Each file has its own license terms, shown on its download page. Check them before you share or sell anything you print.</p>
+
+<h2 id="do-pla-and-petg-need-drying">Do PLA and PETG need drying?</h2>
+<p>Both absorb moisture from the air, and wet filament prints badly. Prusa's <a href="https://help.prusa3d.com/article/drying-filament_332086">filament drying guide</a> lists the signs: a poor surface finish, weak layer adhesion, blobs, and bubbling or smoke during extrusion. Prusa notes that wet filament can also cause stringing.</p>
+<p>Drying temperatures differ between makers, so follow your brand's instructions:</p>
+<ul>
+<li><strong>Prusa:</strong> PLA 45 °C for 6 hours; PETG 55 °C for 6 hours.</li>
+<li><strong>Polymaker:</strong> PLA 55 °C for 6 hours; PETG 65 °C for 6 hours.</li>
+<li><strong>Bambu Lab:</strong> PLA 55 °C for 8 hours; PETG 70 °C for 8 hours.</li>
+</ul>
+<p>Prusa warns that going hotter makes the filament soften and stick together on the spool, and that home ovens are often too imprecise for low temperatures. If you use one, check it with a separate thermometer. Between prints, keep spools in a sealed bag or dry box with desiccant.</p>
+
+<h2 id="are-pla-and-petg-food-safe">Are PLA and PETG food safe or biodegradable?</h2>
+<p>Two common claims need a closer look.</p>
+<p><strong>Food safety:</strong> Prusa says both raw materials are considered food-safe, but recommends against using either for dishes or food containers. The tiny grooves between printed layers can harbor bacteria. If you print a food-contact item anyway, Prusa suggests sealing it with a food-safe coating and printing with a clean stainless steel nozzle. Colorants and additives also vary by brand, so check what the filament maker says about its specific product.</p>
+<p><strong>Biodegradability:</strong> PLA is plant-based, but that does not mean it breaks down in your backyard. Prusa says it decomposes only in specialized industrial composting facilities above 80 °C, and that garden compost won't break it down. Treat failed prints and supports as plastic waste, and check what your local recycling or composting service accepts.</p>
+
+<h2 id="which-filament-should-you-buy-first">So which filament should you buy first?</h2>
+<p>If you are new to printing, start with PLA. It is forgiving, warps little and prints detail well. Add a spool of PETG once you have a project that needs it: something that bends, clips, gets hot or goes outside.</p>
+<p>A simple rule of thumb:</p>
+<ol>
+<li><strong>Will it get hotter than a warm room</strong> (sunny window, near a heater, inside a parked car)? Use PETG, and something tougher still for a dashboard.</li>
+<li><strong>Does it need to flex, clip or take drops?</strong> Use PETG.</li>
+<li><strong>Is detail or stiffness the priority</strong> (minis, display terrain, prototypes)? Use PLA.</li>
+<li><strong>Not sure?</strong> Print it in PLA first; it is quicker to dial in.</li>
+</ol>
+<p>Ready to print? Grab something from the <a href="https://makerdownloads.com/latest">latest uploads</a> or the <a href="https://makerdownloads.com/popular">most popular files</a>, and when your terrain or minis come off the bed, our guide on <a href="https://makerdownloads.com/blog/how-to-paint-miniatures">how to paint miniatures</a> picks up where this one ends.</p>
