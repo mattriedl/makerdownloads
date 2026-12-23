@@ -174,6 +174,27 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "credit": "Photo: Larsan / Wikimedia Commons, CC BY-SA 4.0"
   },
+  "step-file-to-stl-cathedral.jpg": {
+    "source": "https://makerdownloads.com/download/cathedral",
+    "author": "MakerDownloads library",
+    "license": "Library preview image",
+    "license_url": "",
+    "credit": "Preview: Cathedral – Free STL Miniature (free download on MakerDownloads)"
+  },
+  "step-file-to-stl-corbel.jpg": {
+    "source": "https://makerdownloads.com/download/slim-curved-corbel",
+    "author": "MakerDownloads library",
+    "license": "Library preview image",
+    "license_url": "",
+    "credit": "Preview: Slim Curved Corbel – Free CNC STL Model (free download on MakerDownloads)"
+  },
+  "step-file-to-stl-hero.jpg": {
+    "source": "https://makerdownloads.com/download/cherub-shell-headboard-relief",
+    "author": "MakerDownloads library",
+    "license": "Library preview image",
+    "license_url": "",
+    "credit": "Preview: Cherub Shell Headboard Relief – Free CNC STL Model (free download on MakerDownloads)"
+  },
   "what-is-an-stl-file-dragon-knight.jpg": {
     "source": "https://makerdownloads.com/download/dragon-knight",
     "author": "MakerDownloads library",

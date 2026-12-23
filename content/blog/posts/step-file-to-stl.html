@@ -1,0 +1,127 @@
+<p>To turn a <strong>STEP file to STL</strong>, open it in a CAD program or a slicer and export it as a mesh: FreeCAD, Fusion and Onshape all do it, and PrusaSlicer and Bambu Studio can skip the step by opening STEP files directly. The one setting that matters is how finely curves are cut into triangles. Going the other way, from STL to STEP, is possible too, but you get a solid made of flat triangles, not an editable CAD model.</p>
+
+<aside class="quick-answer"><p><strong>Quick answer:</strong> For printing, try opening the .step or .stp file straight in PrusaSlicer (2.5 or newer) or Bambu Studio. If you need an actual STL, open the STEP in FreeCAD, use Meshes &gt; Create mesh from shape, set a small surface deviation such as 0.05 mm, and export the mesh as STL. For STL to STEP, use Part &gt; Create shape from mesh, Refine shape and Convert to solid in FreeCAD, or Convert Mesh in Fusion. Expect a faceted solid, not the designer's original features.</p></aside>
+
+<h2 id="step-vs-stl">What is the difference between STEP and STL?</h2>
+<p>They describe the same object in two very different ways.</p>
+<p><strong>STEP</strong> is the everyday name for ISO 10303, the "Standard for the Exchange of Product model data". The Library of Congress <a href="https://loc.gov/preservation/digital/formats/fdd/fdd000448.shtml">format description for STEP-file</a> covers the plain-text encoding defined in ISO 10303-21 and lists three file extensions: <code>.stp</code>, <code>.step</code> and <code>.p21</code>. So a .stp file and a .step file are the same format with a different ending. The same page notes that the modern application protocol, AP242, combines and extends the older AP203 (aerospace and defense) and AP214 (automotive) versions. In practice, a STEP file from Fusion, SolidWorks, Onshape or FreeCAD holds solid bodies whose faces are true planes, cylinders and curves. Bambu Lab's documentation calls them "vector models".</p>
+<p><strong>STL</strong> stores only a surface made of flat triangles. The Library of Congress <a href="https://loc.gov/preservation/digital/formats/fdd/fdd000505.shtml">description of binary STL</a> spells out how simple it is: an 80-character header, a triangle count, then 50 bytes per triangle (a normal vector, three corner points and a 2-byte field that is normally zero). There are no units, no curves, no part names and no history. If you want the full story on the format, our guide <a href="https://makerdownloads.com/blog/what-is-an-stl-file">What is an STL file?</a> covers it.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>STEP (.step, .stp)</th><th>STL (.stl)</th></tr></thead>
+<tbody>
+<tr><td>What it stores</td><td>Solid bodies with exact faces (planes, cylinders, curved surfaces)</td><td>A surface of flat triangles only</td></tr>
+<tr><td>Curves</td><td>True arcs and circles</td><td>Approximated by straight segments</td></tr>
+<tr><td>Units</td><td>Stored in the file</td><td>None; most programs assume millimeters</td></tr>
+<tr><td>Several parts</td><td>Yes, often a full assembly</td><td>Usually one mesh per file</td></tr>
+<tr><td>Easy to edit in CAD</td><td>Yes: select a face, measure a hole, add a fillet</td><td>Hard: you edit triangles, not features</td></tr>
+<tr><td>Opens in slicers</td><td>PrusaSlicer 2.5+, Bambu Studio; Cura only with a plugin</td><td>Every slicer</td></tr>
+<tr><td>Typical use</td><td>Sharing designs between CAD programs, CNC machining</td><td>3D printing, sculpts, scans, CNC relief carving</td></tr>
+</tbody>
+</table></div>
+
+<p>The short version: STEP is the design, STL is a printout of the design's surface. Turning STEP into STL is easy and loses only precision you choose to give up. Turning STL into STEP cannot bring back what the triangles never stored.</p>
+
+<h2 id="do-you-need-to-convert">Do you even need to convert a STEP file to print it?</h2>
+<p>Often not. Two popular slicers read STEP files directly:</p>
+<ul>
+<li><strong>PrusaSlicer</strong> has imported STEP since version 2.5. The <a href="https://blog.prusa3d.com/prusaslicer-2-5-is-here-new-perimeter-generator-step-file-support-lightning-infill-and-more_70562/">PrusaSlicer 2.5 release post</a> explains that the model is tessellated (converted to a triangle mesh) on import using the Open CASCADE kernel, the same CAD engine FreeCAD uses, and that the level of detail was not adjustable at the time. Prusa's own <a href="https://help.prusa3d.com/article/supported-file-formats_1772">supported file formats page</a> says the same thing in one line: "The STEP file is triangulated during import."</li>
+<li><strong>Bambu Studio</strong> also opens STEP. Bambu's <a href="https://wiki.bambulab.com/en/software/bambu-studio/step">STEP import page</a> says it meshes the model with a tolerance smaller than half of its default arc-fitting tolerance, which keeps more outline detail than a typical STL export and lets the slicer produce more smooth arc moves (G2/G3). It also builds an Assembly View that keeps each part in its original position.</li>
+<li><strong>UltiMaker Cura</strong> added native CAD import in version 4.10, but as <a href="https://all3dp.com/4/cura-updates-to-4-10-can-now-open-cad-files-if-you-pay-and-more/">All3DP reported</a>, it came as a Marketplace plugin for paid UltiMaker Professional and Excellence subscribers. Check the current terms; most free Cura users convert to STL first.</li>
+</ul>
+<p>So if you print with PrusaSlicer or Bambu Studio, drag the STEP file in and see how it looks. You still want a real STL when your slicer can't read STEP, when you want to edit the mesh in Blender or Meshmixer, when you are sharing the file with someone who asked for STL, or when you want control over how fine the triangles are.</p>
+
+<figure><img src="/images/blog/step-file-to-stl-corbel.jpg" alt="Rendered wooden corbel carving with a tall S-shaped scroll and acanthus leaf details" loading="lazy"><figcaption>Preview: <a href="https://makerdownloads.com/download/slim-curved-corbel">Slim Curved Corbel – Free CNC STL Model</a> (free download on MakerDownloads). Organic carvings like this are usually sculpted as meshes, so there is rarely a STEP version to convert.</figcaption></figure>
+
+<h2 id="convert-step-file-to-stl-freecad">How do you convert a STEP file to STL in FreeCAD?</h2>
+<p>FreeCAD is free and open source, runs on Windows, macOS and Linux, and gives you the most control over the result. The menu names below come from the FreeCAD documentation for <a href="https://wiki.freecad.org/Mesh_FromPartShape">Mesh FromPartShape</a>.</p>
+<ol>
+<li>Open FreeCAD and choose <strong>File &gt; Open</strong> (or File &gt; Import) and pick the .step or .stp file. Each body shows up in the tree on the left.</li>
+<li>Switch to the <strong>Mesh</strong> workbench with the workbench selector in the toolbar.</li>
+<li>Select the body or bodies you want, then choose <strong>Meshes &gt; Create mesh from shape...</strong>. A Tessellation panel opens.</li>
+<li>On the <strong>Standard</strong> tab, set the <strong>Surface deviation</strong> (the largest distance the triangles may stray from the true surface) and the <strong>Angular deviation</strong> (the largest angle between one triangle and the next on a curve). Smaller numbers give a finer, larger mesh. The next section shows what the numbers mean in practice.</li>
+<li>Press <strong>OK</strong>. FreeCAD adds a new mesh object to the tree.</li>
+<li>Select only that mesh object, choose <strong>File &gt; Export</strong>, pick STL as the file type and save.</li>
+</ol>
+<p>There is a shortcut: select the solid itself and use File &gt; Export straight to STL. FreeCAD then meshes it using the <strong>Maximum mesh deviation</strong> setting found under Edit &gt; Preferences &gt; Import-Export &gt; Mesh Formats (that page only appears once the Mesh workbench has been loaded). The two-step method above is better when you want to check the mesh before saving it.</p>
+
+<h2 id="convert-step-to-stl-fusion-onshape">How do you export STEP to STL in Fusion or Onshape?</h2>
+<h3>Autodesk Fusion</h3>
+<p>Open or upload the STEP file in Fusion, then follow Autodesk's <a href="https://help.autodesk.com/cloudhelp/ENU/Fusion-Mesh/files/MESH-SAVE-AS-MESH.htm">Save As Mesh instructions</a>: right-click a body or component in the Browser and choose <strong>Save As Mesh</strong>. You can pick 3MF, STL (Binary), STL (ASCII) or OBJ, choose the units, and save all bodies to one file or one body per file. Fusion's mesh refinement presets control how fine the triangles are; according to the <a href="https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_STLExportOptions.htm">Fusion API reference</a> the default is Medium, and each preset sets the surface deviation, normal deviation, maximum edge length and aspect ratio for you. Pick a finer preset or enter custom values when round parts look faceted.</p>
+<h3>Onshape</h3>
+<p>Onshape runs in the browser. Import the STEP file into a document and use Onshape's Export command on the part. Its <a href="https://cad.onshape.com/help/Content/exporting-files.htm">exporting files help page</a> lists the STL options: text or binary, units, and a resolution of coarse, medium, fine or custom. Custom lets you enter a chordal tolerance, an angular deviation and a minimum facet width. Choose binary: the file is much smaller and every slicer reads it.</p>
+<p>Whichever program you use, check the units in the export dialog. STL has no units of its own, so a part saved in inches and opened as millimeters prints 25.4 times too small.</p>
+
+<h2 id="tessellation-settings">What tessellation settings should you use for STEP to STL?</h2>
+<p>Every converter, from FreeCAD to Onshape, asks the same two questions in different words:</p>
+<ul>
+<li><strong>Surface (chordal) deviation:</strong> how far a flat triangle may sit from the real curved surface.</li>
+<li><strong>Angular deviation:</strong> how sharply neighboring triangles may bend on a curve.</li>
+</ul>
+<p>Flat faces don't care; a box exports to 12 triangles at any setting. Curves are where it shows. Because the triangle corners sit on the true surface, each straight segment cuts across the arc, and the deviation is the gap in the middle. Using basic circle geometry, here is how many straight segments a full circle needs so that no segment strays further than the deviation you set:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Circle diameter</th><th>0.1 mm deviation</th><th>0.05 mm deviation</th><th>0.01 mm deviation</th></tr></thead>
+<tbody>
+<tr><td>5 mm (a screw hole)</td><td>12 segments</td><td>16 segments</td><td>36 segments</td></tr>
+<tr><td>20 mm (a knob or boss)</td><td>23 segments</td><td>32 segments</td><td>71 segments</td></tr>
+<tr><td>100 mm (a round tray)</td><td>50 segments</td><td>71 segments</td><td>158 segments</td></tr>
+</tbody>
+</table></div>
+
+<p>Two things follow from that table.</p>
+<p><strong>Coarse settings shrink holes.</strong> Because the corners touch the true circle and the flats cut inside it, a hole made of straight segments is narrower across its flats than the design. A 5 mm hole cut into 12 segments measures about 4.83 mm across the flats; with 36 segments it is about 4.98 mm. That is one reason a bolt that fits in CAD can bind in the print. If parts need to fit together, use a fine setting.</p>
+<p><strong>Fine settings cost file size, not print quality, past a point.</strong> Each triangle in a binary STL takes 50 bytes, so a million triangles is roughly 50 MB. Once the segments are shorter than the detail your printer can reproduce, going finer mainly makes the file slower to load and slice. A sensible starting point for printed parts is 0.05 mm surface deviation; drop to 0.01 mm for small precise holes or resin prints, and keep the angular limit fine enough that small fillets don't turn into a single flat.</p>
+<p>If you're curious how mesh formats compare on size and what they store, see <a href="https://makerdownloads.com/blog/3mf-vs-stl">3MF vs STL</a>. 3MF is a fine alternative to STL as the export target when your slicer supports it.</p>
+
+<h2 id="online-converters">Are online STEP to STL converters safe to use?</h2>
+<p>Many of the top search results for this conversion are free web converters, and for a one-off file they work. Before you use one, think about three things:</p>
+<ul>
+<li><strong>Who sees the file.</strong> Unless the tool says it converts inside your browser, the file is uploaded to someone else's server. That matters for a client's part, a product you haven't released or a paid file whose license forbids sharing it. Read the site's privacy terms first.</li>
+<li><strong>Which settings it uses.</strong> Many converters hide the deviation settings, so curved parts can come out coarser than you want. Check holes and round edges in your slicer before printing.</li>
+<li><strong>Units.</strong> Make sure the result opens at the right size. A free desktop program such as FreeCAD avoids all three issues and takes about the same time once you've done it once.</li>
+</ul>
+<p>Converting a file also doesn't change its license. A model you downloaded under personal-use terms stays personal-use as a STEP, an STL or a 3MF. The files on MakerDownloads are offered for personal use unless an item's own page says otherwise, so check each file's terms before you share or sell anything made from it.</p>
+
+<h2 id="can-you-convert-stl-to-step">Can you convert STL to STEP?</h2>
+<p>Yes, but it helps to know what you will get. An STL has no circles, no planes and no features, only triangles. A converter can wrap each triangle in a flat CAD face and stitch them into a solid, which gives you a STEP file that CAD programs accept. What it can't do is recover the designer's original sketches, dimensions or fillets.</p>
+<p>The useful part is what you can do with that solid: cut a slot, add a mounting tab, merge it with a new part, or bring it into a CAM program that wants a solid. The downsides:</p>
+<ul>
+<li><strong>Every triangle becomes a face.</strong> A mesh with 50,000 triangles becomes a solid with 50,000 faces, which can make CAD slow.</li>
+<li><strong>Curves stay faceted.</strong> A "cylinder" is still a ring of flat strips, so you can't simply click it and change its diameter.</li>
+<li><strong>Bad meshes fail.</strong> Holes, flipped triangles and overlaps in the STL stop the result from becoming a closed solid.</li>
+</ul>
+<p>Some tools try to do better by detecting flat areas and cylinders and rebuilding them as real faces. FreeCAD's Refine shape merges flat triangles that lie in the same plane, and Fusion's Prismatic option groups faces into features. These work well on simple mechanical parts and poorly on sculpted ones.</p>
+
+<figure><img src="/images/blog/step-file-to-stl-cathedral.jpg" alt="Gothic cathedral terrain model shown unpainted in grey and painted in weathered stone colors" loading="lazy"><figcaption>Preview: <a href="https://makerdownloads.com/download/cathedral">Cathedral – Free STL Miniature</a> (free download on MakerDownloads). Detailed terrain like this would turn into a huge, slow STEP file if converted face by face.</figcaption></figure>
+
+<h2 id="convert-stl-to-step-freecad">How do you convert STL to STEP in FreeCAD?</h2>
+<p>These steps follow FreeCAD's tutorial <a href="https://wiki.freecad.org/Import_from_STL_or_OBJ">Import from STL or OBJ</a> and its pages for <a href="https://wiki.freecad.org/Part_ShapeFromMesh">Part ShapeFromMesh</a>, Refine shape and Convert to solid.</p>
+<ol>
+<li><strong>Import the STL:</strong> create a new document and choose File &gt; Import. FreeCAD assumes STL units are millimeters, so scale the part afterwards if the designer worked in inches.</li>
+<li><strong>Check and repair the mesh:</strong> in the Mesh workbench, choose Meshes &gt; Analyze &gt; Evaluate &amp; Repair mesh..., run "All above tests together", and press Repair if it finds errors. The mesh needs to be watertight for the last step to give a solid.</li>
+<li><strong>Turn the mesh into a shape:</strong> switch to the Part workbench, select the mesh and choose Part &gt; Create shape from mesh.... Leave "Sew shape" off unless the mesh has small gaps; FreeCAD's docs warn that sewing can be slow.</li>
+<li><strong>Clean up flat faces:</strong> select the new shape and choose Part &gt; Create a copy &gt; Refine shape. This removes the extra edges between triangles that lie in the same plane, so a flat side becomes one face instead of dozens.</li>
+<li><strong>Make it a solid:</strong> select the refined copy and choose Part &gt; Convert to solid.</li>
+<li><strong>Export:</strong> select the solid and choose File &gt; Export, then pick STEP as the file type.</li>
+</ol>
+<p>Keep the triangle count low before you start. A simple bracket converts in seconds; a dense sculpt can take a long time and still produce a file nobody wants to edit. If you only need to cut or add a simple shape, consider doing it directly on the mesh in a mesh editor instead.</p>
+
+<h2 id="convert-stl-to-step-fusion">How do you convert STL to STEP in Fusion?</h2>
+<ol>
+<li>In the Design workspace, choose <strong>Insert &gt; Insert Mesh</strong> and pick the STL (OBJ works too). Check that the part comes in at the right size before you go on.</li>
+<li>Go to the <strong>Mesh</strong> tab and use the Repair tool if the mesh has holes or errors.</li>
+<li>Choose <strong>Modify &gt; Convert Mesh</strong> and select the mesh body. Autodesk's <a href="https://help.autodesk.com/cloudhelp/ENU/Fusion-Mesh/files/MESH-CONVERT-TO-SOLID.htm">Convert Mesh help page</a> describes three methods: <strong>Faceted</strong> turns each mesh face into a face on the new body, <strong>Prismatic</strong> merges groups of faces into single faces using face groups, and <strong>Organic</strong> builds a smooth body but is part of the paid Fusion Design Extension.</li>
+<li>If the mesh is watertight you get a solid; if not, you get a surface body that you can close with the Stitch and Patch tools.</li>
+<li>Choose <strong>File &gt; Export</strong> and pick STEP (*.stp, *.step) as the file type.</li>
+</ol>
+<p>Autodesk notes in its <a href="https://www.autodesk.com/products/fusion-360/blog/convert-mesh-to-solid-surface-body-fusion-360/">guide to converting meshes</a> that a mesh with more than 10,000 faces can still be converted but will take a significant amount of time. Reducing the mesh first (Mesh tab, Modify, Reduce) helps if you don't need every triangle.</p>
+
+<h2 id="when-to-keep-stl">When should you leave a file as STL?</h2>
+<p>Most of what makers download is better left alone as a mesh:</p>
+<ul>
+<li><strong>Miniatures and terrain.</strong> Sculpted figures and scenery, like the files in our <a href="https://makerdownloads.com/category/terrain-scenery">terrain and scenery collection</a>, are usually made in sculpting programs and exist only as meshes. Your slicer wants STL or 3MF anyway, so there is nothing to gain from STEP.</li>
+<li><strong>CNC relief carvings.</strong> Headboards, corbels and panels in our <a href="https://makerdownloads.com/category/cnc-models">CNC models</a> and <a href="https://makerdownloads.com/category/capitals-corbels">capitals and corbels</a> categories are STL relief models meant for CAM programs such as Aspire and Carveco, which machine meshes directly. The <a href="https://makerdownloads.com/download/cherub-shell-headboard-relief">Cherub Shell Headboard Relief</a> download alone is over 200 MB; as a face-by-face STEP it would be unworkable.</li>
+<li><strong>3D scans.</strong> Scans are measured points and triangles from the start.</li>
+</ul>
+<p>STEP is worth the trouble when you have a mechanical part that you need to modify accurately, or a machine shop or CAM program asks for a solid. For everything else, keep the STL, fix it if needed, and print. If you're looking for more files to practice on, browse our guides to <a href="https://makerdownloads.com/blog/free-cnc-files">free CNC files</a> and <a href="https://makerdownloads.com/blog/free-stl-files-for-3d-printing-miniatures">free STL files for miniatures</a>, or see what's <a href="https://makerdownloads.com/latest">new in the library</a>.</p>

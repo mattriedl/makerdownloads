@@ -430,5 +430,56 @@
         "answer": "Usually. 3MF stores each corner point once and zips the file. In our test, one 81,920-triangle mesh was 4.1 MB as binary STL, 23.8 MB as ASCII STL and 1.4 MB as 3MF."
       }
     ]
+  },
+  {
+    "slug": "step-file-to-stl",
+    "title": "How to Convert a STEP File to STL (and STL to STEP)",
+    "seo_title": "STEP File to STL: How to Convert It (and STL to STEP)",
+    "description": "Convert a STEP file to STL in FreeCAD, Fusion or Onshape, pick tessellation settings that keep holes round, and learn what you really get from STL to STEP.",
+    "excerpt": "Free ways to turn a STEP or STP file into an STL, which slicers open STEP directly, the tessellation settings that keep holes accurate, and what STL to STEP conversion can and can't do.",
+    "category": "Guides & How-Tos",
+    "date": "2026-12-23",
+    "keywords": [
+      "step file to stl",
+      "step to stl",
+      "stp file to stl",
+      "convert step to stl",
+      "stl to step",
+      "convert stl file to step",
+      "step vs stl",
+      "how to convert step to stl",
+      "can you convert stl to step"
+    ],
+    "hero": {
+      "file": "step-file-to-stl-hero.jpg",
+      "alt": "Rendered wooden CNC relief headboard with three cherubs seated in a large carved scallop shell, framed by scrollwork",
+      "credit": "Preview: Cherub Shell Headboard Relief – Free CNC STL Model (free download on MakerDownloads)"
+    },
+    "faq": [
+      {
+        "question": "Can I 3D print a STEP file without converting it?",
+        "answer": "Often yes. PrusaSlicer (version 2.5 and newer) and Bambu Studio open STEP files directly and turn them into a mesh on import. Cura needs a native CAD import plugin, so most Cura users convert to STL first."
+      },
+      {
+        "question": "Are STP and STEP files the same?",
+        "answer": "Yes. .stp and .step are two extensions for the same ISO 10303 format, and .p21 is a third. Any program that opens one opens the others."
+      },
+      {
+        "question": "What is the best free way to convert STEP to STL?",
+        "answer": "FreeCAD is free and open source and lets you set the surface and angular deviation. Open the STEP, use Meshes > Create mesh from shape in the Mesh workbench, then export the mesh as STL. Onshape's browser-based export is another free option."
+      },
+      {
+        "question": "Why do holes come out too small after converting STEP to STL?",
+        "answer": "An STL replaces each circle with straight segments whose corners touch the circle, so the flats sit inside it. With coarse settings a 5 mm hole can measure about 4.83 mm across the flats. Use a smaller surface deviation for parts that must fit."
+      },
+      {
+        "question": "Can you convert an STL back into an editable STEP file?",
+        "answer": "You can make a STEP file from an STL, but it is a solid made of flat faces, one per triangle. The original sketches, dimensions and true curves are gone, though tools like FreeCAD's Refine shape or Fusion's Prismatic conversion can merge flat areas."
+      },
+      {
+        "question": "Does converting a downloaded file change its license?",
+        "answer": "No. A file keeps the same terms whether it is STL, STEP or 3MF. Check the license on each file's own page before sharing or selling anything made from it."
+      }
+    ]
   }
 ]
