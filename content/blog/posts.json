@@ -379,5 +379,56 @@
         "answer": "The raw material is considered food-safe, but Prusa recommends against printed dishes and containers because layer grooves can trap bacteria. Check the filament maker's statement for your specific product."
       }
     ]
+  },
+  {
+    "slug": "3mf-vs-stl",
+    "title": "3MF vs STL: What's the Difference and Which Should You Use?",
+    "seo_title": "3MF vs STL: Differences, File Size and Which to Use",
+    "description": "3MF vs STL explained: what each file stores, real file sizes, why 3MF opens with other settings, and how to convert 3MF to STL (or back) in a free slicer.",
+    "excerpt": "STL holds only the shape; 3MF adds units, colors, parts and slicer settings. See what that means for file size, compatibility and converting between them.",
+    "category": "3D Printing",
+    "date": "2026-12-22",
+    "keywords": [
+      "3mf vs stl",
+      "stl vs 3mf",
+      "what is a 3mf file",
+      "3mf to stl",
+      "stl to 3mf",
+      "what is a 3mf file vs stl",
+      "convert 3mf file to stl",
+      "is 3mf better than stl",
+      "how to open 3mf file"
+    ],
+    "hero": {
+      "file": "3mf-vs-stl-hero.jpg",
+      "alt": "Blue 3D printed frog model on the taped build plate of a desktop filament printer, under the print head",
+      "credit": "Photo (cropped): Maurizio Pesce from Milan, Italia / Wikimedia Commons, CC BY 2.0"
+    },
+    "faq": [
+      {
+        "question": "Is 3MF better than STL for 3D printing?",
+        "answer": "3MF stores more: units, colors, several parts and slicer settings, and it is usually smaller. STL opens in more programs. For a single-color print with your own settings, both give the same result."
+      },
+      {
+        "question": "Can I convert a 3MF file to STL?",
+        "answer": "Yes. Open the 3MF in a free slicer and export the mesh. In PrusaSlicer use File > Export > Export Plate as STL/OBJ; in Bambu Studio select the objects, right-click and choose Export as one STL. Colors, units and settings are lost."
+      },
+      {
+        "question": "Can I convert an STL file to 3MF?",
+        "answer": "Yes. Open the STL in PrusaSlicer, Cura or Bambu Studio and save the project. The slicer writes a 3MF that keeps the part layout, units and your print settings. It does not repair or improve the mesh itself."
+      },
+      {
+        "question": "What is a .gcode.3mf file?",
+        "answer": "It is a sliced file exported from Bambu Studio that contains G-code along with the model. The G-code is made for one printer and setup, so re-slice the model for your own printer instead of printing someone else's sliced file."
+      },
+      {
+        "question": "Why does my 3MF file open without the original settings?",
+        "answer": "Slicer settings saved in a 3MF only load in the slicer that made them. Other slicers import the geometry and ignore the settings, so choose your printer and profile again."
+      },
+      {
+        "question": "Are 3MF files smaller than STL files?",
+        "answer": "Usually. 3MF stores each corner point once and zips the file. In our test, one 81,920-triangle mesh was 4.1 MB as binary STL, 23.8 MB as ASCII STL and 1.4 MB as 3MF."
+      }
+    ]
   }
 ]

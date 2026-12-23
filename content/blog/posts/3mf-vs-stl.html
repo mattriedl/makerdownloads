@@ -1,0 +1,148 @@
+<p>The short answer to <strong>3MF vs STL</strong>: an STL file holds only the shape of a model, as a list of triangles, while a 3MF file holds the shape plus its units and can also carry colors, several objects and, in most slicers, your whole print setup. Both print the same plastic part. The difference shows up in what you have to set up again, how big the download is, and which program can open it.</p>
+
+<aside class="quick-answer"><p><strong>Quick answer:</strong> Use STL when you want a file that any slicer, CAM program or 3D editor can read, and when you plan to choose your own settings. Use 3MF when you want to save a finished print setup (supports, modifiers, colors, plate layout) or the designer gives you one. Converting either way takes a minute in a free slicer. A ".gcode.3mf" is different again: it is already sliced for one printer.</p></aside>
+
+<h2 id="difference-between-3mf-and-stl">3MF vs STL: what is the actual difference?</h2>
+<p>Both formats describe the outside surface of an object as a mesh of triangles. That is where the similarity ends.</p>
+<p><strong>STL</strong> dates back to the late 1980s. The Library of Congress format description notes that it was <a href="https://loc.gov/preservation/digital/formats/fdd/fdd000504.shtml">openly documented by Charles Hull of 3D Systems</a>, and it lists the format's limits plainly: an STL can define only a single object rather than a scene, and "there is no standard support within STL for colors or textures." Every triangle is written out in full, so shared corners are repeated again and again, which the Library calls "a high degree of redundancy."</p>
+<p><strong>3MF</strong> (3D Manufacturing Format) was built to replace it. It is a ZIP package of XML files, and its model section stores each corner point once, with triangles that point to those corners by number. On top of the shape, a 3MF can record:</p>
+<ul>
+<li><strong>Units.</strong> The model says whether its numbers are millimeters, inches or something else.</li>
+<li><strong>Several objects and copies</strong> in one file, each with its own position on the plate.</li>
+<li><strong>Color and material information</strong>, through an official extension.</li>
+<li><strong>A thumbnail</strong> picture and optional metadata such as a title.</li>
+<li><strong>Slicer settings</strong>, which programs like PrusaSlicer, Bambu Studio and Cura add as extra files inside the package.</li>
+</ul>
+<p>If you only need the shape, the two are equal, and you can pull a plain STL back out of any 3MF your slicer opens (the steps are below).</p>
+
+<figure><img src="/images/blog/3mf-vs-stl-fence.jpg" alt="Four painted 3D printed post-apocalyptic fence sections with corrugated metal and wire mesh on a workbench" loading="lazy"><figcaption>Preview: <a href="https://makerdownloads.com/download/corvus-games-post-apocalyptic-fence-barriers">Corvus Games Post Apocalyptic Fence Barriers</a> (free download on MakerDownloads). This set comes as five STL files.</figcaption></figure>
+
+<h2 id="what-is-a-3mf-file">What is a 3MF file, and who makes the standard?</h2>
+<p>3MF is maintained by the 3MF Consortium, which the Library of Congress <a href="https://loc.gov/preservation/digital/formats/fdd/fdd000557.shtml">format description for 3MF</a> says launched in 2015 and grew out of 3D file format work donated by Microsoft. Members listed there include Autodesk, HP, Microsoft, Shapeways and others. The format is built on the Open Packaging Conventions, which use ZIP and XML, so a .3mf file is really a ZIP archive.</p>
+<p>The current <a href="https://github.com/3MFConsortium/spec_core/blob/master/3MF%20Core%20Specification.md">3MF Core Specification</a> is version 1.4.0, dated February 2025. A few rules in it matter to anyone who prints:</p>
+<ul>
+<li>The <code>unit</code> setting can be micron, millimeter, centimeter, inch, foot or meter, and it defaults to millimeter.</li>
+<li>Printable objects must be closed: each triangle edge has to meet exactly one other triangle, and the triangles must all face outward. In plain words, the mesh must have no holes or open edges.</li>
+<li>Thumbnails must be JPEG or PNG.</li>
+<li>The package must be a standard ZIP archive, either compressed with Deflate or stored without compression.</li>
+</ul>
+<p>Extensions add more. The Library of Congress lists Materials and Properties, Production, Beam Lattice, Slice, Secure Content and Volumetric among them. You will rarely think about these, with one exception covered below: Bambu Studio's use of the Production extension.</p>
+<h3 id="look-inside-a-3mf">How to look inside a 3MF file</h3>
+<p>Prusa's guide to the format points out that you can <a href="https://blog.prusa3d.com/3mf-file-format-and-why-its-great_30986/">rename a .3mf to .zip and unpack it</a>. Do this on a copy. When we unpacked a basic 3MF written by the open source trimesh library, it held just three files: <code>3D/3dmodel.model</code> (the shape, as XML), <code>[Content_Types].xml</code> and <code>_rels/.rels</code> (the packaging bookkeeping). A slicer project can hold more, such as settings files and, in Bambu Studio's case, model data split into separate files. Peeking inside is a quick way to see whether a downloaded 3MF carries someone's print settings or only geometry.</p>
+
+<h2 id="is-3mf-better-than-stl">Is 3MF better than STL?</h2>
+<p>Technically, yes. Practically, it depends on what you are doing. The 3MF Consortium's <a href="https://3mf.io/resources/faq/">FAQ</a> lists the problems with STL: no color or material data, no way to extend the format, no stored topology (which makes files larger), and rounding errors that can break a mesh. Those criticisms are fair. But for printing a single-color figure, a clean STL works just as well, and it opens in far more programs.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th>STL</th><th>3MF</th></tr></thead>
+<tbody>
+<tr><td>What it stores</td><td>Triangles only</td><td>Triangles plus units, objects, positions and optional extras</td></tr>
+<tr><td>Units</td><td>None; the slicer has to guess</td><td>Stored in the file (millimeter by default)</td></tr>
+<tr><td>Color and materials</td><td>No standard support</td><td>Yes, through the Materials and Properties extension</td></tr>
+<tr><td>Several parts in one file</td><td>One object per file</td><td>Many objects and copies</td></tr>
+<tr><td>Slicer settings</td><td>Never</td><td>Often, in project files</td></tr>
+<tr><td>Mesh validity</td><td>No rules; holes and flipped faces are common</td><td>Spec requires closed, outward-facing meshes</td></tr>
+<tr><td>File size</td><td>Larger (binary) or much larger (ASCII)</td><td>Usually smaller, because it is zipped</td></tr>
+<tr><td>Program support</td><td>Nearly every slicer, CAM and 3D program</td><td>All major slicers; fewer CAM and art programs</td></tr>
+<tr><td>Best for</td><td>Sharing a shape with anyone</td><td>Saving or sharing a ready-to-print setup</td></tr>
+</tbody>
+</table></div>
+
+<p>So 3MF wins on features and STL wins on reach. That reach is why STL is still the usual download format, and why some designers add a 3MF alongside it for people who want a head start.</p>
+
+<h2 id="are-3mf-files-smaller-than-stl">Are 3MF files smaller than STL files?</h2>
+<p>Usually, yes. A binary STL has a fixed layout: an 84-byte header and count, then 50 bytes for every triangle. That makes its size easy to predict, and it is why detailed models get big fast: the seven STL parts of the <a href="https://makerdownloads.com/download/alien-field-generator">Alien Field Generator</a> come to a 43.9 MB download. 3MF stores each corner once and then zips the result.</p>
+<p>To put real numbers on it, we generated one test mesh (a sphere with 81,920 triangles and 40,962 corner points) and saved it three ways with the trimesh library:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Same mesh saved as</th><th>File size</th><th>Compared with binary STL</th></tr></thead>
+<tbody>
+<tr><td>ASCII (text) STL</td><td>23.8 MB</td><td>About 5.8 times larger</td></tr>
+<tr><td>Binary STL</td><td>4.1 MB</td><td>Baseline (84 + 50 × 81,920 bytes, exactly as the layout predicts)</td></tr>
+<tr><td>3MF</td><td>1.4 MB</td><td>About one third the size</td></tr>
+</tbody>
+</table></div>
+
+<p>Treat that as one example, not a rule. The saving depends on the shape, how many decimal places the program writes and what else goes in the package. A slicer project with settings and other extras will be bigger than a bare 3MF. Copies help a lot, though: Prusa's guide explains that a 3MF can store one mesh and record each extra copy as a position, while an STL has to repeat every triangle for every copy.</p>
+
+<h2 id="three-kinds-of-3mf-files">Why do some 3MF files open with someone else's settings?</h2>
+<p>Because ".3mf" covers three quite different things. Knowing which one you have saves a lot of confusion.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Kind of file</th><th>What is inside</th><th>What to do with it</th></tr></thead>
+<tbody>
+<tr><td>Plain 3MF</td><td>Geometry, units and maybe colors, exported from a CAD or modeling program</td><td>Open it like an STL and pick your own settings</td></tr>
+<tr><td>Project 3MF</td><td>Geometry plus a slicer's full setup: printer profile, supports, modifiers, plate layout</td><td>Open as a project in the same slicer, or import only the geometry</td></tr>
+<tr><td>Sliced file (.gcode.3mf)</td><td>Finished G-code for one printer, packed with the model</td><td>Print it only on the printer and setup it was sliced for</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="project-files">Project files</h3>
+<p>Prusa describes a PrusaSlicer project as "essentially a complete snapshot of PrusaSlicer": File &gt; Save Project as <a href="https://help.prusa3d.com/article/saving-projects-as-3mf_1773">saves all objects, settings, modifiers and their parameters</a> in one 3MF. Cura works the same way. UltiMaker's help page on <a href="https://support.ultimaker.com/articles/Knowledge/1667411030205">saving a Cura project</a> says File &gt; Save Project (Ctrl+S or ⌘+S) creates a .3mf with the printer configuration, model adjustments and print profile.</p>
+<p>This is the main reason to use 3MF yourself. If you spent an evening painting supports on a <a href="https://makerdownloads.com/category/tabletop-miniatures">tabletop miniature</a>, saving a project means you never have to do it again. Our guide to <a href="https://makerdownloads.com/blog/3d-printing-supports">3D printing supports</a> explains why that work is worth keeping.</p>
+<h3 id="sliced-files">Sliced .gcode.3mf files</h3>
+<p>Bambu Studio's "Export plate sliced file" command produces a file ending in .gcode.3mf. Forum members explain that it differs from a standard 3MF because <a href="https://forum.bambulab.com/t/export-plate-sliced-file-3mf/110095">it also contains the G-code</a>. G-code is a list of moves and temperatures for one printer, nozzle and filament. If a downloaded sliced file was made for a different machine, do not send it to yours; open the model, choose your own printer profile and slice it again. One Bambu Lab user reported their printer refusing a downloaded file with the message <a href="https://forum.bambulab.com/t/downloaded-sliced-file-print-attempts-results-in-wrong-printer-warning/222174">"The printer model doesn't match; please re-slice."</a></p>
+
+<figure><img src="/images/blog/3mf-vs-stl-generator.jpg" alt="Render of a tan alien field generator terrain set with a tall curved spine, a square base and lattice floor tiles" loading="lazy"><figcaption>Preview: <a href="https://makerdownloads.com/download/alien-field-generator">Alien Field Generator</a> (free download on MakerDownloads), seven STL parts for sci-fi tables.</figcaption></figure>
+
+<h2 id="do-3mf-files-work-in-every-slicer">Do 3MF files work in every slicer?</h2>
+<p>The geometry does. The settings mostly do not. Prusa's own guide is blunt about it: settings saved by one slicer will not convert properly, or at all, when you open the file in another, so you have to set them again by hand. Here is what to expect in the three most common free slicers:</p>
+<ul>
+<li><strong>UltiMaker Cura</strong> asks what you want. Its help page on <a href="https://support.ultimaker.com/articles/Knowledge/1667411289181">opening a Cura project</a> says you can load the full project or only its 3D models, and loading only the models ignores the print settings. Note that opening a project clears everything already on the build plate.</li>
+<li><strong>Bambu Studio</strong> shows the message "The 3mf is not from Bambu Lab, load geometry data only" when you open a 3MF it did not make, according to a <a href="https://forum.bambulab.com/t/the-3mf-is-not-from-bambu-lab-load-geometry-data-only/2352">Bambu Lab forum thread</a>. Users there report that color changes can be lost on that import.</li>
+<li><strong>PrusaSlicer</strong> reopens its own projects as a complete snapshot of the setup. For files saved by other slicers, plan on choosing the printer and profile yourself, since Prusa says those settings won't carry over.</li>
+</ul>
+<p>There is one more wrinkle going the other way. Bambu Lab's <a href="https://wiki.bambulab.com/en/software/bambu-studio/3mf-compatibility">3MF compatibility page</a> says Bambu Studio saves 3MF files with the Production extension by default, which splits model data into separate files, and that "certain software and slicers don't support" it. If someone hands you a Bambu project that another program refuses to open, ask them for an STL export, or open it in Bambu Studio and export the mesh yourself.</p>
+
+<h2 id="how-to-convert-3mf-to-stl">How do you convert a 3MF file to STL?</h2>
+<p>You do not need an online converter. Any slicer that opens the 3MF can save the mesh as STL, and the file never leaves your computer.</p>
+<h3>In PrusaSlicer</h3>
+<ol>
+<li>Open the 3MF (File &gt; Import, or drag it into the window).</li>
+<li>To save everything on the plate as one file, use File &gt; Export &gt; Export Plate as STL/OBJ. Prusa's <a href="https://help.prusa3d.com/article/export_1771">export help page</a> confirms that this writes all models on the bed as a single STL.</li>
+<li>To save one part, right-click it in the 3D view and choose "Export as STL...".</li>
+</ol>
+<p>Hidden or disabled objects are skipped, so switch on anything you want included first.</p>
+<h3>In Bambu Studio</h3>
+<ol>
+<li>Open the file and pick the plate you want.</li>
+<li>Right-click an empty spot on the plate and choose Select All.</li>
+<li>Right-click a highlighted object and choose "Export as one STL" to keep the parts in place, or "Export as STLs" for separate files, as users describe in this <a href="https://forum.bambulab.com/t/export-stl-file-from-bambu-studio/190381">Bambu Lab forum answer</a>.</li>
+</ol>
+<h3>What you lose when you convert</h3>
+<p>Converting to STL keeps the shape and throws away everything else: units, colors, painted supports and seams, modifiers, part names and plate layout. Check the size in your slicer after you open the STL. If it comes in 25.4 times too small, it was modeled in inches; our guide to <a href="https://makerdownloads.com/blog/what-is-an-stl-file">what an STL file is</a> has a scaling table for that and other unit mix-ups.</p>
+<p>A note on online converters: they work, but most of them upload your file to someone else's server. Read the page first, and remember that converting a file does not change its license. A model that is personal-use only stays personal-use only in any format.</p>
+
+<h2 id="how-to-convert-stl-to-3mf">How do you convert an STL file to 3MF?</h2>
+<p>Open the STL in your slicer and save a project:</p>
+<ul>
+<li><strong>PrusaSlicer:</strong> File &gt; Save Project as. Prusa's help center says this saves <a href="https://help.prusa3d.com/article/3mf-files_1771">all models on the print bed and PrusaSlicer settings</a> as a single 3MF project file.</li>
+<li><strong>Cura:</strong> File &gt; Save Project creates a .3mf, as noted above.</li>
+<li><strong>Bambu Studio:</strong> saving a project writes a 3MF file, which by default uses the Production extension mentioned above.</li>
+</ul>
+<p>The conversion does not improve the mesh. If the STL had holes or flipped faces, the 3MF will either carry them along or the program will try to repair them. What you gain is a single file that remembers units, part placement and your settings.</p>
+<p>A good habit: keep the original STL from the download, and save a 3MF project next to it once you have a setup that prints well. The STL is your clean copy; the 3MF is your recipe.</p>
+
+<h2 id="how-to-open-a-3mf-file">How do you open a 3MF file on Windows or Mac?</h2>
+<p>Install a free slicer. PrusaSlicer, UltiMaker Cura and Bambu Studio all open 3MF files. Bambu Lab's quick start guide lists the formats Bambu Studio accepts as <a href="https://wiki.bambulab.com/en/software/bambu-studio/studio-quick-start">.3mf, .stl, .stp, .step, .amf and .obj</a>, and you can drag files straight into the window.</p>
+<p>Older articles suggest Microsoft's 3D Builder or 3D Viewer for a quick look. Both have since left the Microsoft Store, as our <a href="https://makerdownloads.com/blog/what-is-an-stl-file">STL file guide</a> explains, so a slicer is the dependable choice. If double-clicking a .3mf opens the wrong program, open your slicer first and use File &gt; Open or Import.</p>
+<p>If a 3MF opens but looks empty or broken, try these in order:</p>
+<ol>
+<li>Update the slicer. Prusa's help page simply advises using the latest version for 3MF projects.</li>
+<li>Import it as geometry only, skipping the project settings.</li>
+<li>Ask where it came from, open it in the slicer that created it and export an STL from there.</li>
+</ol>
+
+<h2 id="which-format-to-download">Which format should you download for miniatures, terrain and CNC?</h2>
+<p>If a designer offers both, here is a simple rule of thumb:</p>
+<ul>
+<li><strong>Miniatures and resin prints:</strong> take the STL unless the 3MF includes supports made for your kind of printer. Resin printing has its own slicers, so an FDM project file won't help you there. Some packs, like <a href="https://makerdownloads.com/download/3d-printable-fantasy-props">3D Printable Fantasy Props</a> (194 files), also include pre-supported files for Chitubox.</li>
+<li><strong>Terrain and multi-part kits:</strong> a 3MF is handy because it keeps all the parts and their layout together. Kits in our <a href="https://makerdownloads.com/category/terrain-scenery">terrain and scenery</a> category come as STL, which is perfectly fine; arrange the parts once and save your own project.</li>
+<li><strong>Multicolor prints:</strong> 3MF is the better choice when the designer has already painted or split the colors, because STL cannot carry them.</li>
+<li><strong>CNC carvings:</strong> stick with STL. Carved reliefs for routers are normally shared as STL models, and a 3MF made for a printer offers nothing extra there. Check your CAM program's import list, and browse the <a href="https://makerdownloads.com/category/cnc-models">CNC models</a> collection for relief files.</li>
+</ul>
+
+<figure><img src="/images/blog/3mf-vs-stl-props.jpg" alt="Render of dozens of unpainted fantasy tabletop props including barrels, chests, crates and piles of coins" loading="lazy"><figcaption>Preview: <a href="https://makerdownloads.com/download/3d-printable-fantasy-props">3D Printable Fantasy Props</a> (free download on MakerDownloads), offered in STL and Chitubox formats.</figcaption></figure>
+
+<p>Whatever the format, check each download's own terms before you share or sell anything you print. A 3MF can hold a title and other metadata, but it is not where license terms live; those are on the download page or in a text file inside the archive. Creative Commons explains what its <a href="https://creativecommons.org/share-your-work/cclicenses/">license types</a> allow, and many free models are for personal use only.</p>
+<p>Ready to print? Browse the <a href="https://makerdownloads.com/latest">latest downloads</a> or the <a href="https://makerdownloads.com/category/vehicles-mechs">vehicles and mechs</a> collection, and if you are still choosing a plastic, our <a href="https://makerdownloads.com/blog/pla-vs-petg">PLA vs PETG comparison</a> covers that next step.</p>
