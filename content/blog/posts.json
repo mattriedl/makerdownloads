@@ -533,5 +533,57 @@
         "answer": "Mouse ears, or brim ears, are small round brim pads placed only at a part's corners. They hold down the corners where warping starts without leaving a brim to trim along every edge. Bambu Studio and OrcaSlicer can add them automatically."
       }
     ]
+  },
+  {
+    "slug": "how-to-smooth-3d-prints",
+    "title": "How to Smooth 3D Prints: Sanding, Filler Primer, Vapor and More",
+    "seo_title": "How to Smooth 3D Prints: Sanding, Primer, Vapor and More",
+    "description": "How to smooth 3D prints: sanding grits, filler primer, ironing, epoxy coats and acetone or IPA vapor, with which method suits PLA, PETG, ABS and miniatures.",
+    "excerpt": "Get rid of layer lines: slicer settings that prevent them, a sanding and filler primer routine for PLA and PETG, epoxy coatings, and when acetone or alcohol smoothing actually works, with safety notes.",
+    "category": "3D Printing",
+    "date": "2026-12-24",
+    "keywords": [
+      "how to smooth 3d prints",
+      "filler primer for 3d prints",
+      "sanding 3d prints",
+      "how to make 3d prints smooth",
+      "how to sand 3d prints",
+      "how to smooth pla prints",
+      "3d printing layer lines",
+      "vapor smoothing 3d prints",
+      "acetone smoothing",
+      "how to smooth petg prints"
+    ],
+    "hero": {
+      "file": "how-to-smooth-3d-prints-hero.jpg",
+      "alt": "Render of a stone dice tower model shown unpainted in gray, then painted, next to a top view of the tower",
+      "credit": "Preview: Dice Tower (free download on MakerDownloads)"
+    },
+    "faq": [
+      {
+        "question": "What is the easiest way to smooth PLA prints?",
+        "answer": "Sand the worst ridges with coarse paper around P100-P200, spray two or more light coats of sandable filler primer, then sand with P300-P400. Repeat the primer and sanding round until the layer lines are gone. PLA has no practical solvent for home smoothing."
+      },
+      {
+        "question": "Does acetone smooth PLA?",
+        "answer": "Not usefully. Prusa's chemical smoothing tests found acetone vapor only softened PLA without smoothing it, and an acetone bath destroyed the models. Acetone vapor smoothing is for ABS and ASA."
+      },
+      {
+        "question": "How many coats of filler primer do 3D prints need?",
+        "answer": "Usually several rounds. A common automotive filler primer recommends 2 or more light coats at about 0.04-0.06 mm each, which is thinner than a typical 0.2 mm layer, so deep lines need sanding between rounds."
+      },
+      {
+        "question": "Can you smooth PETG prints?",
+        "answer": "Yes, by sanding and filler primer. The solvent Prusa names for PETG, dichloromethane, is dangerous and restricted, so mechanical finishing is the practical home method."
+      },
+      {
+        "question": "Does ironing work on miniatures?",
+        "answer": "No. Prusa says ironing only helps flat top surfaces parallel to the bed, such as lids, signs and bases, and is not useful for figures and organic shapes. It can still help the top of a plain base."
+      },
+      {
+        "question": "Should I wet sand or dry sand 3D prints?",
+        "answer": "Dry sand with coarse grits, then switch to wet sanding from around 400 grit. Water reduces clogging and dust and gives a more even finish, especially on primer."
+      }
+    ]
   }
 ]

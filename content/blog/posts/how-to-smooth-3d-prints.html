@@ -1,0 +1,144 @@
+<p>Layer lines are part of how an FDM printer works, but you don't have to live with them. To learn <strong>how to smooth 3D prints</strong>, think in two stages: print the part so it has fewer lines to begin with, then remove what's left by sanding, filling or (for a few plastics) melting the surface with a solvent. Which finishing method is right depends mostly on the filament, and for PLA and PETG that means sanding and filler primer, not chemicals.</p>
+
+<aside class="quick-answer"><p><strong>Quick answer:</strong> For PLA and PETG, sand with coarse paper (around P100-P200), spray two or more light coats of a sandable filler primer, then sand again with finer paper (P400 and up), wet if you like. Repeat the primer-and-sand round until the lines are gone. ABS and ASA can also be smoothed with acetone vapor, and PVB filaments with isopropyl alcohol. Before any of that, use thinner layers, ironing on flat tops and smart orientation so there is less to remove. Miniatures with fine detail usually need only a coat of primer, not sanding.</p></aside>
+
+<h2 id="why-do-3d-prints-have-layer-lines">Why do 3D prints have layer lines, and can you avoid them?</h2>
+<p>An FDM printer builds a part from stacked layers of melted plastic. Each layer is a rounded bead, so curved and sloped walls show a staircase of small ridges. The thicker the layer, the bigger the steps, and the more obvious they are on gentle slopes such as domes, roofs and rounded armor plates.</p>
+<p>You can't remove the steps entirely in the slicer, but you can make them smaller where they matter:</p>
+<ul>
+<li><strong>Use a thinner layer height for display pieces.</strong> Halving the layer height roughly doubles the number of layers, so it costs print time, but every later finishing step goes faster.</li>
+<li><strong>Use variable layer height.</strong> PrusaSlicer's <a href="https://help.prusa3d.com/article/variable-layer-height-function_1750">variable layer height tool</a> prints different regions of a model at different layer heights and smooths the transitions, which Prusa says can give "significantly shorter print times with minimal sacrifice to the print quality". Thin layers go on the curved parts; flat, vertical sections print fast.</li>
+<li><strong>Orient the best face down or vertical.</strong> Vertical walls show the least stepping, and the bottom face printed against the build plate is usually the smoothest surface on the whole part.</li>
+<li><strong>Fix the print first.</strong> Blobs, zits and support scars are not layer lines. Cleaning up support marks (see our guide to <a href="https://makerdownloads.com/blog/3d-printing-supports">3D printing supports</a>) and getting a clean first layer (<a href="https://makerdownloads.com/blog/brim-skirt-raft-3d-printing">brim, skirt or raft</a>) saves a lot of sanding later.</li>
+</ul>
+
+<h2 id="how-to-smooth-3d-prints-in-the-slicer">How to smooth 3D prints in the slicer: does ironing help?</h2>
+<p>Ironing is the one slicer setting that actually smooths a surface. Prusa's <a href="https://help.prusa3d.com/article/ironing_177488">ironing guide</a> describes it as a second infill pass on the same layer: the hot nozzle goes back over the top surface with very close line spacing and a tiny amount of plastic, flattening the ridges. It is available in PrusaSlicer from version 2.3.0, and other slicers such as Cura, Bambu Studio and OrcaSlicer have similar settings.</p>
+<p>The important limit is where it works. Prusa says ironing is useful for "flat top surfaces such as nameplates, logos, badges, boxes, lids", and that it is "not useful for round objects, figures, and organic shapes in general", or for flat areas that aren't parallel to the print bed. In practice:</p>
+<ul>
+<li><strong>Good candidates:</strong> the flat top of a <a href="https://makerdownloads.com/download/dice-tower">dice tower</a>, the deck of a terrain tile, the top of a miniature base, signs and box lids.</li>
+<li><strong>Not worth it:</strong> a figure, a dragon, a curved helmet or anything without a flat, upward-facing area. Ironing won't hurt those, but it adds print time for no gain.</li>
+</ul>
+<p>Prusa lists three downsides. Ironing adds print time, because of the very small spacing between passes. On large ironed areas, some printers can suffer heat creep and a clog, mainly with PLA and especially in hot weather. And edges come out a little less sharp, because the nozzle is physically bigger than the tiny ironing extrusion. On materials, Prusa notes that PLA irons very nicely, PETG irons well but can collect plastic on the nozzle, and ASA "irons incredibly well". In PrusaSlicer you can limit ironing to the topmost surface or to one model, which keeps the time cost down.</p>
+
+<h2 id="which-smoothing-method-works-for-which-filament">Which smoothing method works for which filament?</h2>
+<p>This is where most smoothing guides go wrong: solvent tricks are specific to the plastic. Prusa tested chemical smoothing on several filaments in its article <a href="https://blog.prusa3d.com/improve-your-3d-prints-with-chemical-smoothing_36268/">Improve your 3D prints with chemical smoothing</a>, and the results line up with what filament makers say.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Filament</th><th>Sanding + filler primer</th><th>Solvent smoothing</th><th>What the sources say</th></tr></thead>
+<tbody>
+<tr><td>PLA</td><td>Yes, the standard method</td><td>No practical home option</td><td>Prusa's acetone tests on PLA "can be hardly called successful"; an acetone bath destroyed the models. Chloroform is often suggested but Prusa calls it a dangerous chemical most people can't buy.</td></tr>
+<tr><td>PETG</td><td>Yes (sands a little gummier than PLA)</td><td>No practical home option</td><td>Prusa names dichloromethane, but warns it "is a dangerous dissolvent" that can be bought only with special permission.</td></tr>
+<tr><td>ABS / ASA</td><td>Yes</td><td>Acetone vapor</td><td>Prusa calls them "by far, the most suitable materials for smoothing". Polymaker also lists acetone vapor for ABS and ASA.</td></tr>
+<tr><td>PVB (e.g. Polymaker PolySmooth)</td><td>Yes</td><td>Isopropyl alcohol (IPA)</td><td>Polymaker says PolySmooth is PVB-based, not PLA, and smooths with IPA misted on in thin coats or in its Polysher machine.</td></tr>
+<tr><td>HIPS</td><td>Yes</td><td>d-limonene</td><td>Prusa describes a 10-20 second wash, then hours or days of drying.</td></tr>
+<tr><td>Resin (SLA/MSLA)</td><td>Yes, after washing and curing</td><td>Not used</td><td>Layer lines are much finer; Formlabs describes sanding from low to high grit, up to a glossy finish.</td></tr>
+</tbody>
+</table></div>
+
+<p>If you print in PLA or PETG, as most hobbyists do (our <a href="https://makerdownloads.com/blog/pla-vs-petg">PLA vs PETG guide</a> covers the differences), skip the solvent videos and go straight to sanding and primer.</p>
+
+<h2 id="how-to-sand-3d-prints">How do you sand 3D prints without ruining them?</h2>
+<p>Sanding is the base of almost every smooth finish. The idea is simple: knock the ridges down with coarse paper, then remove the coarse scratches with progressively finer paper.</p>
+<h3>Grits to use</h3>
+<p>There is no single official sequence, but published guides agree on the shape of it. In Prusa's <a href="https://blog.prusa3d.com/postprocessing-of-3d-prints-step-by-step_29270/">step-by-step post-processing guide</a> for a painted prop, the author does the rough sanding and body-filler sanding with <strong>P100</strong> paper and the final pass over the base paint with <strong>P400</strong>, dry or wet. Creality's <a href="https://www.creality.com/blog/how-to-sand-3d-prints">guide to sanding 3D prints</a> starts at 80-150 grit, moves through 220, 320 and 500, switches to wet sanding from 400 grit, and finishes with 800 grit or finer after filler primer. For resin parts, Formlabs says parts can be made "smooth and glossy with 3,000 grit sandpaper", and reflective at around 12,000 grit.</p>
+<ul>
+<li><strong>P100-P200:</strong> removing layer ridges, support scars and seams. Use it only on surfaces you plan to fill or prime, because it leaves visible scratches.</li>
+<li><strong>P300-P600:</strong> smoothing primer and filler between rounds. Most painted FDM parts are done here.</li>
+<li><strong>P800 and finer:</strong> only for glossy finishes, clear coats or resin parts.</li>
+</ul>
+<h3>Technique tips</h3>
+<ul>
+<li><strong>Back the paper.</strong> Wrap it around a flat block, a stick or a foam sanding sponge so you flatten ridges instead of following them.</li>
+<li><strong>Keep it cool.</strong> PLA softens at fairly low temperatures, and fast sanding or a power tool can heat it until it smears and gums up the paper. Light pressure and frequent breaks help.</li>
+<li><strong>Wet sand the finer grits.</strong> Wet-or-dry paper used with water clogs less, cuts more evenly and keeps dust down. Formlabs also suggests sanding resin parts under running water for tough spots.</li>
+<li><strong>Don't sand through the walls.</strong> Thin-walled prints can break through to the infill. If that happens, Prusa's guide notes you can hide it with putty instead of reprinting.</li>
+<li><strong>Protect details.</strong> Sand flat panels, domes and big curves. Leave faces, chainmail, fur and lettering alone; primer will soften their lines enough.</li>
+</ul>
+
+<h2 id="filler-primer-for-3d-prints">Does filler primer work on 3D prints?</h2>
+<p>Yes. A sandable filler primer (also called high-build primer) is the single most useful product for smoothing PLA and PETG. It sprays on thicker than normal primer, settles into the grooves between layers and sands easily, so each round of primer and sanding fills a little more of the texture.</p>
+<p>The technical data sheet for <a href="https://www.rustoleum.com/-/media/16048E1E03344C9C9D29F09EDED87B95.ashx">Rust-Oleum 2 in 1 Filler &amp; Sandable Primer</a>, one common automotive example, gives useful numbers that apply to this kind of product in general:</p>
+<ul>
+<li>Apply "2 or more light coats a few minutes apart", holding the can 12-16 inches from the surface.</li>
+<li>Recommended dry film thickness is 1.5-2.5 mils per coat (about 0.04-0.06 mm).</li>
+<li>It dries to the touch in 10 minutes and can then be recoated or wet sanded; for dry sanding, allow 2-4 hours.</li>
+<li>Use it outdoors or somewhere well ventilated, between 50-90°F and below 85% humidity.</li>
+</ul>
+<p>That film thickness explains why primer alone rarely hides lines. A typical 0.2 mm layer is several times thicker than one coat of primer, so deep steps need sanding first, then primer, then sanding again. Thinner layers leave shallower steps, so they need fewer rounds.</p>
+<h3>A primer-and-sand routine that works</h3>
+<ol>
+<li>Sand the worst ridges and support marks with P100-P200 and wipe off the dust.</li>
+<li>Spray two or three light coats of filler primer. Thick, wet coats run and pool in recesses.</li>
+<li>Once it's dry, sand with P300-P400 until the high spots show plastic again and the grooves stay gray.</li>
+<li>Repeat steps 2-3 until a light coat looks even everywhere. Prusa's guide sprays a coat of filler between rounds because it highlights bulges and defects, and marks problem spots with a marker for the next round.</li>
+<li>Finish with a normal primer coat and paint. Our <a href="https://makerdownloads.com/blog/how-to-paint-miniatures">guide to painting miniatures</a> covers priming, base coats and drybrushing.</li>
+</ol>
+
+<h2 id="how-do-you-fill-gaps-and-deep-layer-lines">How do you fill gaps, seams and deep layer lines?</h2>
+<p>For gaps between glued parts, missing chunks or very coarse layers, filler primer is too thin. Two stronger options:</p>
+<h3>Body filler and modeling putty</h3>
+<p>Prusa's prop guide uses automotive body filler: apply a thin layer over the gaps, let it dry, sand with P100, and repeat until the gaps disappear, then spread a thin layer over the rest of the model and sand again. It is slow, but it gives the cleanest result on large pieces. For small parts, a hobby modeling putty does the same job on seams and pits.</p>
+<h3>Brush-on epoxy coatings</h3>
+<p>Two-part coatings such as <a href="https://www.smooth-on.com/products/xtc-3d/">Smooth-On XTC-3D</a> are brushed on and level themselves into a glossy shell. Smooth-On says it "will not melt plastics" and cures to a hard coating that can be sanded, primed and painted. Its listed figures: mix 2A:1B by volume, pot life 10 minutes, thin-film working time 20 minutes and a cure time of 3.5 hours as a thin coat. Mix small batches, apply thin coats (it pools in recesses and softens fine detail), and follow the maker's safety notes: use it only with adequate ventilation, as contact with skin and eyes may cause irritation.</p>
+
+<h2 id="how-to-smooth-abs-and-asa-with-acetone">How do you smooth ABS and ASA prints with acetone vapor?</h2>
+<p>Acetone vapor softens the outer skin of ABS and ASA so the ridges flow together, leaving a glossy surface. It works, but it is the riskiest method here, and it softens edges and small details along with the lines. It is best for smooth, chunky shapes.</p>
+<p>The common setup is a container with a little acetone at the bottom and the part held above it on a rack, so only vapor touches it. Polymaker's <a href="https://wiki.polymaker.com/printing-tips/post-processing/smoothing">smoothing guide</a> suggests heating the container to 65-75°C until vapor forms, keeping exposure to 1-3 minutes in several short passes, and letting parts air-dry for 30 minutes before handling. It also offers unheated "cold vapor" setups as the lower-fire-risk option, and notes that vapor sinks, so lower areas smooth faster. Prusa's own test used a heatbed at about 80°C, about 5 mm of acetone and 20 minutes of exposure, and warns that over-exposed models can "deform irreversibly" and stay soft for hours afterward.</p>
+<h3>Acetone safety, from NIOSH</h3>
+<p>The <a href="https://www.cdc.gov/niosh/npg/npgd0004.html">NIOSH Pocket Guide entry for acetone</a> lists a flash point of 0°F and classes it as a Class IB flammable liquid. Its vapors irritate the eyes, nose and throat and can cause headache and dizziness, and NIOSH's recommended exposure limit is 250 ppm over a workday. NIOSH's guide <a href="https://www.cdc.gov/niosh/docs/2024-103/default.html">Approaches to Safe 3D Printing</a> adds that many post-processing solvents are flammable and their vapors "can create an explosion hazard in areas with inadequate ventilation". So:</p>
+<ul>
+<li>Work outdoors or in a strongly ventilated space, away from flames, heaters and sparks.</li>
+<li>Never seal the container tightly, and never put the heater inside it; Prusa says the heater belongs outside the box and the box should not be left unattended.</li>
+<li>Wear gloves and eye protection, and keep the acetone quantity small.</li>
+<li>If any of that isn't possible where you live, stick with sanding and primer.</li>
+</ul>
+
+<h2 id="does-rubbing-alcohol-smooth-3d-prints">Does rubbing alcohol smooth 3D prints?</h2>
+<p>Only if the print is made from a PVB filament. Polymaker's <a href="https://wiki.polymaker.com/polymaker-products/polymaker-filaments/specialty-filament/polysmooth-tm-pvb">PolySmooth page</a> explains that it prints with settings similar to PLA but is PVB-based, and PVB is soluble in alcohol. Polymaker gives two ways to smooth it: its Polysher machine, which it calls more consistent and safer, or spraying a thin coat of IPA, letting it dry for 15-20 minutes and repeating until the surface is as smooth as you want. Its smoothing guide adds that IPA should not be heated above 40°C, and warns to work in a well-ventilated area. Polymaker also notes PVB has lower heat resistance and strength, so it is meant for display pieces rather than functional parts.</p>
+<p>Ordinary PLA is not on the list of alcohol-smoothable materials in either Polymaker's or Prusa's guides, so spraying IPA on a PLA print won't remove its layer lines.</p>
+
+<h2 id="how-to-smooth-3d-printed-miniatures-and-terrain">How should you smooth 3D printed miniatures and terrain?</h2>
+<p>Tabletop pieces are a special case, because the detail is the point. Heavy smoothing trades detail for gloss, and on a 32 mm figure that trade is rarely worth it.</p>
+<ul>
+<li><strong>Resin miniatures:</strong> layer lines are usually fine enough that a normal primer hides them. Clean up support nubs with a hobby knife and fine paper after the part is washed and fully cured. Formlabs' <a href="https://formlabs.com/blog/resin-safety-resin-terms-faq/">resin safety FAQ</a> says to wear gloves whenever you handle liquid resin or unwashed parts, because liquid resins are sensitizers and repeated contact can cause an allergy.</li>
+<li><strong>FDM figures:</strong> print them at the thinnest practical layer height and orient the face and front toward the side with the cleanest layers. Then use a single filler primer coat and paint. Avoid acetone on figures: the vapor softens small features along with the lines, and Prusa warns that over-exposed parts deform irreversibly.</li>
+<li><strong>Terrain, buildings and vehicles:</strong> this is where smoothing pays off. Flat roofs, tank hulls and mech armor plates take sanding, filler primer and ironing well. A walker like the <a href="https://makerdownloads.com/download/apep-mech-baphominiatures">Apep Mech</a> or the scenery in our <a href="https://makerdownloads.com/category/terrain-scenery">terrain and scenery category</a> have large flat panels that look much better with the lines gone.</li>
+<li><strong>Bases:</strong> turn on ironing for the top surface of plain bases, or print them upside down so the top is the bed-side face.</li>
+</ul>
+
+<figure><img src="/images/blog/how-to-smooth-3d-prints-mech.jpg" alt="Render of a dark, heavily armored walking mech miniature with twin cannons on its back" loading="lazy"><figcaption>Preview: <a href="https://makerdownloads.com/download/apep-mech-baphominiatures">Apep Mech (Baphominiatures)</a> (free download on MakerDownloads). Hard armor plates like these are where sanding and filler primer pay off.</figcaption></figure>
+
+<p>Some texture can stay. Stone walls, wood planks and rough rock on terrain hide layer lines naturally, and a heavy drybrush finish hides the rest. Save the sanding for smooth, man-made surfaces.</p>
+
+<h2 id="which-smoothing-method-should-you-choose">Which smoothing method should you choose?</h2>
+<p>Pick by material and by how much detail you can afford to lose.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Method</th><th>Works on</th><th>Detail loss</th><th>Effort</th><th>Main safety concern</th></tr></thead>
+<tbody>
+<tr><td>Thinner / variable layers</td><td>Any filament</td><td>None</td><td>Longer print only</td><td>None</td></tr>
+<tr><td>Ironing</td><td>Flat top surfaces</td><td>Slightly softer edges</td><td>Low</td><td>None (watch for clogs)</td></tr>
+<tr><td>Sanding</td><td>Any filament or resin</td><td>Low to medium</td><td>High</td><td>Dust: wet sand, wear a mask</td></tr>
+<tr><td>Filler primer + sanding</td><td>Any filament or resin</td><td>Low</td><td>Medium to high</td><td>Aerosol and solvent fumes: ventilate</td></tr>
+<tr><td>Body filler / putty</td><td>Any</td><td>Medium on fine parts</td><td>High</td><td>Fumes and dust: ventilate</td></tr>
+<tr><td>Epoxy coating</td><td>Any filament</td><td>Medium (pools in recesses)</td><td>Medium</td><td>Skin and eye irritant: gloves, ventilation</td></tr>
+<tr><td>Acetone vapor</td><td>ABS, ASA</td><td>Medium to high</td><td>Low effort, high care</td><td>Flammable vapor: fire risk</td></tr>
+<tr><td>IPA mist or Polysher</td><td>PVB only</td><td>Low to medium</td><td>Low</td><td>Flammable vapor: ventilate</td></tr>
+</tbody>
+</table></div>
+
+<figure><img src="/images/blog/how-to-smooth-3d-prints-castle.jpg" alt="Gray render of a large castle model with crenellated round towers, flat curtain walls and a tall central keep" loading="lazy"><figcaption>Preview: <a href="https://makerdownloads.com/download/big-castle">Big castle</a> (free download on MakerDownloads). Flat walls take ironing and primer well; sloped roofs are where layer steps show most.</figcaption></figure>
+
+<p>For a first project, a good path is: print at a thinner layer, iron any flat tops, sand the big surfaces lightly, then do one or two rounds of filler primer. That covers most display pieces in PLA without any chemicals.</p>
+
+<h2 id="what-should-you-print-to-practice-smoothing">What should you print to practice smoothing?</h2>
+<p>Start with something forgiving and mostly flat, so you can see the difference each round makes. A few free files from the library that suit practice:</p>
+<ul>
+<li><a href="https://makerdownloads.com/download/dice-tower">Dice Tower</a>: flat walls and a top surface that's ideal for testing ironing and filler primer.</li>
+<li><a href="https://makerdownloads.com/download/big-castle">Big castle</a>: plain flat walls and round towers, so you can compare sanded and unsanded sections side by side.</li>
+<li><a href="https://makerdownloads.com/download/bell-tower">Bell Tower</a>: a mix of flat masonry and roof slopes, good for deciding where to smooth and where texture can stay.</li>
+<li><a href="https://makerdownloads.com/download/3d-printable-fantasy-props">3D Printable Fantasy Props</a>: small scatter pieces for practicing light sanding without losing detail.</li>
+<li>Mechs and vehicles in the <a href="https://makerdownloads.com/category/vehicles-mechs">vehicles and mechs category</a>, whose hard armor surfaces reward a careful primer-and-sand finish.</li>
+</ul>
+<p>Every file in the library has its own terms from its creator, so check the item page before you share or sell anything you print. You can browse more in <a href="https://makerdownloads.com/category/tabletop-miniatures">tabletop miniatures</a> or see what's new on the <a href="https://makerdownloads.com/latest">latest downloads</a> page. If you're new to the file format itself, start with <a href="https://makerdownloads.com/blog/what-is-an-stl-file">what an STL file is</a>.</p>
