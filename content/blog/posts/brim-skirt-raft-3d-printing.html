@@ -1,0 +1,139 @@
+<p>A skirt, a brim and a raft are three extras your slicer can print around or under a model on the first layer. A skirt is a loose outline that primes the nozzle, a <strong>3D print brim</strong> is a flat ring attached to the part that holds its edges down, and a raft is a thick throwaway platform the whole part sits on. Most prints need only a skirt; reach for a brim when corners lift or a part is tall and thin, and save rafts for the few jobs a brim can't fix.</p>
+
+<aside class="quick-answer"><p><strong>Quick answer:</strong> Use a <strong>skirt</strong> by default: it costs a few seconds and gets the filament flowing before the real print starts. Add a <strong>brim</strong> (start around 3-5 mm wide) for tall parts with a small footprint, sharp corners that curl, many tiny parts, or warp-prone materials like ABS and ASA. Use a <strong>raft</strong> only when the bottom of the part isn't flat, the bed is hard to level, or a brim still isn't enough, and accept a rougher underside. Resin printing uses the word "raft" too, but there it means something different.</p></aside>
+
+<h2 id="brim-vs-skirt-vs-raft">What is the difference between a brim, a skirt and a raft?</h2>
+<p>All three are added by the slicer, not drawn in the model, and all three are thrown away after the print.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Skirt</th><th>Brim</th><th>Raft</th></tr></thead>
+<tbody>
+<tr><td>What it is</td><td>One or more outlines printed around the models, not touching them</td><td>A single-layer flat ring attached to the edge of the first layer</td><td>A multi-layer grid with a solid top, printed under the whole model</td></tr>
+<tr><td>Main job</td><td>Primes the nozzle and shows you how the first layer is going</td><td>Adds grip at the edges to stop warping and tipping</td><td>Gives the part a fresh, flat surface to stick to and lifts it off the bed</td></tr>
+<tr><td>Touches the part?</td><td>No</td><td>Yes, at the outline (or with a small gap)</td><td>Yes, underneath, with a small vertical gap</td></tr>
+<tr><td>Extra material and time</td><td>Very little</td><td>A little (one layer, a few mm wide)</td><td>A lot (several full layers under the footprint)</td></tr>
+<tr><td>Effect on the finished part</td><td>None</td><td>Leaves a thin edge to trim</td><td>Rougher underside; slightly less accurate bottom</td></tr>
+<tr><td>Use it for</td><td>Almost every print</td><td>Tall, thin or small-footprint parts; sharp corners; ABS, ASA, PC</td><td>Uneven or round bottoms, tricky beds, badly warping parts</td></tr>
+</tbody>
+</table></div>
+
+<p>UltiMaker's <a href="https://support.ultimaker.com/articles/Knowledge/1667417985477">Cura build plate adhesion guide</a> sums up the same three choices: a skirt is a line around the object that is "not connected to the object", a brim is a single-layer flat area attached to the base to prevent warping, and a raft is "a thick grid with a roof" between the model and the plate. Cura also offers "None", with a warning that turning off all adhesion features can lead to failed prints.</p>
+
+<h2 id="what-is-a-skirt-in-3d-printing">What is a skirt in 3D printing, and do you need one?</h2>
+<p>Prusa's <a href="https://help.prusa3d.com/article/skirt-and-brim_133969">Skirt and Brim guide</a> defines the skirt as "a printed outline of all of the models on the print bed", printed before the models themselves. Its main purpose is to "stabilize the flow" of filament: a nozzle that has been heating up for a few minutes often oozes or starts thin, and the skirt takes that hit instead of your part.</p>
+<p>The skirt is also your first-layer check. Watch it go down. If the line is round and barely sticking, the nozzle is too high; if it is translucent, scraped thin or rippled, it is too low. On a Prusa you can fix that with Live Z adjust while the skirt is still printing, before the model starts.</p>
+<p>The main skirt settings, using PrusaSlicer's names:</p>
+<ul>
+<li><strong>Loops (minimum):</strong> how many outlines to print. Setting it to 0 turns the skirt off.</li>
+<li><strong>Distance from object:</strong> the gap between the skirt and your models.</li>
+<li><strong>Skirt height:</strong> how many layers tall it is. Prusa notes that its profiles typically use three layers because a one-layer skirt is hard to peel off the bed.</li>
+</ul>
+<p>Printers that draw a purge line already handle the priming, but a skirt costs almost nothing and the first-layer warning is worth keeping.</p>
+
+<h3>Draft shield: a skirt as tall as the print</h3>
+<p>PrusaSlicer also has a <strong>Draft shield</strong> option that raises the skirt to the height of the tallest object. It works like a thin wall that blocks drafts, and Prusa suggests it for ABS, ASA and similar materials that warp when cool air hits them. Prusa's <a href="https://help.prusa3d.com/article/warping_2011">warping troubleshooting page</a> lists a skirt used as a draft shield among its fixes, alongside a brim, slower printing and a stable room temperature.</p>
+
+<h2 id="what-is-a-brim-in-3d-printing">What does a 3D print brim do?</h2>
+<p>A brim is a flat, one-layer ring printed around the base of the model and fused to it. Bambu Lab's <a href="https://wiki.bambulab.com/en/software/bambu-studio/auto-brim">Bambu Studio brim page</a> uses almost the same words as Cura: "A brim is a single-layer flat area around the base of your model." It does two jobs:</p>
+<ul>
+<li><strong>It fights warping.</strong> Plastic shrinks as it cools, and that pull is strongest at corners and long edges. A brim spreads the force over a bigger area of bed, so the edges stay down. UltiMaker says a brim is most useful for high-shrinkage materials such as ABS and for models with a very large base or very thin bottom parts.</li>
+<li><strong>It stops tall, narrow parts from tipping.</strong> A spire on a 10 mm base has little grip and gets knocked by the nozzle on every layer. Prusa recommends a brim for "tall objects with a small base" and for printing many small objects at once.</li>
+</ul>
+<p>So the difference between a skirt and a brim is simply that a brim touches the part.</p>
+
+<figure><img src="/images/blog/brim-skirt-raft-3d-printing-bell-tower.jpg" alt="Title card for a bell tower terrain model showing a tall, narrow gothic tower with a pointed spire, unpainted and painted" loading="lazy"><figcaption>Preview: <a href="https://makerdownloads.com/download/bell-tower">Bell Tower – Free STL Miniature</a> (free download on MakerDownloads). Tall, narrow terrain like this is a classic brim job on an FDM printer.</figcaption></figure>
+
+<h2 id="brim-settings">What brim width and settings should you use?</h2>
+<p>Every slicer uses the same three ideas, even if the names differ.</p>
+<h3>Brim width</h3>
+<p>This is how far the brim reaches out from the part. Prusa advises "at least a 3 mm brim" for adhesion. UltiMaker Cura lets you set either a <strong>Brim width</strong> in millimeters or a <strong>Brim line count</strong>, which overrides the width. A wider brim grips harder but takes longer to clean off. Start at 3-5 mm for a part that tips or lifts slightly, and go wider for big ABS or ASA parts.</p>
+<p>If you want to see how a slicer reasons about it, OrcaSlicer's <a href="https://www.orcaslicer.com/wiki/print_settings/others/others_settings_brim?h=brim">brim settings page</a> documents its automatic brim: it bases the width on the part's height, footprint and material, caps it at 18 mm, and can skip the brim entirely when the computed width comes out under 5 mm. Bambu Studio's Auto mode works the same way in spirit: taller parts with smaller footprints, faster print speeds and materials such as PC, ABS, PA-CF, PET-CF and PLA-CF get wider brims, while TPU "usually needs a narrower brim".</p>
+<h3>Brim gap (separation)</h3>
+<p>A small gap between the part and the innermost brim line makes the brim much easier to snap off and leaves a cleaner edge, at the cost of some grip. PrusaSlicer calls it <strong>Brim separation gap</strong>, Cura calls it <strong>Brim distance</strong>, and Bambu Studio and OrcaSlicer call it <strong>Brim-object gap</strong>. One catch both Prusa and Bambu mention: elephant foot compensation shrinks the first layer slightly, so even a gap of 0 can leave a tiny space. Bambu suggests turning elephant foot compensation off if you want the brim fully attached.</p>
+<h3>Outer, inner or both</h3>
+<p>PrusaSlicer offers outer brim only, inner brim only, or both; Bambu Studio lists Outside only, Inside only, Inside and outside, and No brim. An inner brim is printed inside holes in the first layer, such as the middle of a ring. Cura's <strong>Brim only on outside</strong> option exists for the same reason: you rarely want plastic to dig out of a hole.</p>
+
+<h2 id="brim-ears">What are brim ears (mouse ears)?</h2>
+<p>A full brim around a big flat part is a lot of plastic to trim when only the corners ever lift. Brim ears, also called mouse ears, are small round pads placed just at the corners. They hold down the part where warping starts and leave the straight edges clean.</p>
+<ul>
+<li><strong>Bambu Studio:</strong> set the object's brim type to <strong>Painted</strong>, then open the Brim Ears tool. Bambu's <a href="https://wiki.bambulab.com/en/software/bambu-studio/brim-ears">brim ears guide</a> explains that you can click the model to place ears by hand or use auto-generate, which adds them at corners sharper than a <strong>Max angle</strong> you choose. You also set the ear <strong>Diameter</strong>. The ears only appear after you slice.</li>
+<li><strong>OrcaSlicer:</strong> choose the <strong>Mouse ear</strong> brim type. The width field becomes the ear radius, and <strong>Ear max angle</strong> controls where they go: 0 disables them, and 180 puts ears on almost any feature that isn't a straight line.</li>
+<li><strong>PrusaSlicer and Cura:</strong> there is no ear setting in the guides cited here. Prusa's warping page suggests a workaround in the same spirit: if a brim isn't enough, add a small cylinder next to the problem corner.</li>
+</ul>
+<p>Ears are a good fit for flat terrain tiles, wall sections and boxes, where a full brim would leave an edge to clean on every side.</p>
+
+<h2 id="what-is-a-raft-in-3d-printing">What is a raft in 3D printing, and when should you use one?</h2>
+<p>A raft is a separate platform, usually a few loose base layers topped with denser interface layers, printed first. The model is then printed on top with a small vertical gap so it can be peeled off. PrusaSlicer's <a href="https://help.prusa3d.com/article/support-material_1698">support material page</a> puts it simply: with raft layers set, the object "will be raised by this number of layers and support material will be generated under it." That is why the raft settings live with the support settings in PrusaSlicer, Bambu Studio and OrcaSlicer rather than with the skirt and brim.</p>
+<p>The key raft settings:</p>
+<ul>
+<li><strong>Raft layers:</strong> how many layers the raft has. In OrcaSlicer, 0 turns it off, and about half the layers are dense interface layers with the rest as base layers.</li>
+<li><strong>Raft contact Z distance:</strong> the gap between the top of the raft and the bottom of the part. OrcaSlicer's <a href="https://www.orcaslicer.com/wiki/print_settings/support/support_settings_raft">raft settings page</a> notes that a larger gap makes the raft easier to remove but leaves the underside rougher.</li>
+<li><strong>Raft expansion:</strong> how far the raft extends past the part's outline. A wider raft "spreads the warping forces over a larger area." In PrusaSlicer this setting only shows in Expert mode.</li>
+</ul>
+<h3>When a raft is worth it</h3>
+<ul>
+<li><strong>The bottom isn't flat.</strong> UltiMaker recommends a raft when the bottom surface isn't flat or the part doesn't stick well. A round or uneven base gets a level platform to sit on.</li>
+<li><strong>Warping that a brim didn't fix.</strong> Bambu Lab notes that you can enable a raft for materials such as ABS that are prone to warping.</li>
+<li><strong>A tricky bed.</strong> On an older printer with a worn or uneven surface, the raft's thick first layers soak up small leveling errors so the part starts on fresh plastic.</li>
+</ul>
+<h3>Why rafts aren't the default</h3>
+<p>Rafts use much more filament and time than a brim, and the underside of the part comes out with a textured, slightly less accurate surface because it was printed over a gap instead of on a smooth bed. The Boise State University MakerLab's <a href="https://www.boisestate.edu/library-makerlab/albertsons-library-makerlab/tutorials/cura-tutorials/build-plate-adhesion">build plate adhesion tutorial</a> takes the usual order: try a brim first, and "if this doesn't cut it, a raft might be a better option."</p>
+
+<h2 id="brim-vs-raft">Brim vs raft: which should you choose?</h2>
+<p>If a part warps or tips, a brim is almost always the first thing to try. It uses one layer of plastic, prints in a minute or two, and leaves the bottom face smooth. Choose a raft instead when:</p>
+<ul>
+<li>the part has a curved, textured or very small contact area that a brim can't grab around;</li>
+<li>you've tried a brim, a clean bed and slower first layers and the corners still lift;</li>
+<li>the bed surface is damaged or hard to level and you can't fix it right now.</li>
+</ul>
+<p>For warping in particular, check the basics before reaching for either. Prusa's warping page puts a clean bed (wiped with 90%+ isopropyl alcohol), a correct first-layer height, the right fan setting for the material and a room without drafts ahead of adhesion extras. An enclosure helps with high-temperature materials like ABS, ASA and PC, but Prusa doesn't recommend one for PLA or PETG. If you're still choosing a material, our <a href="https://makerdownloads.com/blog/pla-vs-petg">PLA vs PETG comparison</a> covers how each behaves on the bed.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Problem you see</th><th>Try first</th><th>Then</th></tr></thead>
+<tbody>
+<tr><td>First lines too thin, gappy or not sticking</td><td>Skirt, then adjust first-layer height</td><td>Clean the bed</td></tr>
+<tr><td>Corners of a flat part curling up</td><td>Brim ears or a brim</td><td>Draft shield or enclosure (ABS, ASA)</td></tr>
+<tr><td>Tall, thin part wobbles or gets knocked over</td><td>Brim, 3-5 mm or wider</td><td>Raft, or reorient the part</td></tr>
+<tr><td>Lots of tiny parts popping loose</td><td>Brim</td><td>Raft</td></tr>
+<tr><td>Round or uneven bottom</td><td>Raft</td><td>Cut a flat in the model if you can</td></tr>
+<tr><td>Rough, worn or hard-to-level bed</td><td>Raft</td><td>Fix or replace the bed surface</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="slicer-settings">Where are the brim and raft settings in each slicer?</h2>
+<p>In PrusaSlicer the skirt sits next to the brim under Print settings &gt; Skirt and brim, and in Cura it shares the Build Plate Adhesion section (Skirt line count, Skirt distance). The brim and raft move around more from slicer to slicer:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Slicer</th><th>Brim</th><th>Raft</th></tr></thead>
+<tbody>
+<tr><td>PrusaSlicer</td><td>Print settings &gt; Skirt and brim &gt; Brim: type, width, separation gap</td><td>Print settings &gt; Support material: raft layers, contact Z distance, expansion (Expert mode)</td></tr>
+<tr><td>UltiMaker Cura</td><td>Build Plate Adhesion Type: Brim, then Brim width or line count, Brim distance, Brim only on outside</td><td>Build Plate Adhesion Type: Raft, with the raft's base, middle and top layers in the same section</td></tr>
+<tr><td>Bambu Studio</td><td>Others group: brim type (Auto, Outside only, Inside only, Inside and outside, Painted, No brim), width, brim-object gap</td><td>Support settings: raft is treated as a type of support, with its own contact Z distance</td></tr>
+<tr><td>OrcaSlicer</td><td>Others &gt; Brim: type (including Auto and Mouse ear), width, brim-object gap</td><td>Support &gt; Raft: layers, contact Z distance, expansion</td></tr>
+</tbody>
+</table></div>
+<p>Bambu Studio's brim settings are per object, and PrusaSlicer lets you override them per object too (right-click the model, then Add settings &gt; Skirt and brim, in Advanced or Expert mode). That is handy when one tall part on a full plate needs a brim and the rest don't.</p>
+
+<h2 id="brims-rafts-for-miniatures">Do miniatures and terrain need a brim or a raft?</h2>
+<p>On an FDM printer, most miniatures on a round base and most terrain with a wide, flat bottom print fine with just a skirt. The base itself is a solid footprint. Add a brim when:</p>
+<ul>
+<li>the piece is tall and narrow, like the spire of the <a href="https://makerdownloads.com/download/bell-tower">Bell Tower</a> or a <a href="https://makerdownloads.com/download/dice-tower">dice tower</a>;</li>
+<li>you're printing a full plate of small parts, such as the pieces in our <a href="https://makerdownloads.com/category/bases">bases collection</a>, where one part popping loose can knock others over;</li>
+<li>a flat wall section or tile curls at the corners (try ears first).</li>
+</ul>
+<p>The trees in the <a href="https://makerdownloads.com/download/gnarly-tree-pack">Gnarly Tree Pack</a> stand on their own oval bases, which usually grip well. Find more test files in our <a href="https://makerdownloads.com/category/terrain-scenery">terrain and scenery</a> and <a href="https://makerdownloads.com/category/tabletop-miniatures">tabletop miniatures</a> categories.</p>
+
+<figure><img src="/images/blog/brim-skirt-raft-3d-printing-trees.jpg" alt="Painted tabletop terrain trees with twisted trunks and green foliage standing on oval bases on a grassy game board" loading="lazy"><figcaption>Preview: <a href="https://makerdownloads.com/download/gnarly-tree-pack">Gnarly Tree Pack – Free STL Miniature</a> (free download on MakerDownloads). Wide, flat bases like these usually need only a skirt.</figcaption></figure>
+
+<h3>"Rafts" on a resin printer are a different thing</h3>
+<p>If you print miniatures in resin, you'll see a raft setting in Lychee or Chitubox, but it isn't an adhesion helper in the FDM sense. A resin raft is a plate cured onto the build platform that holds all the support tips, so the part hangs from supports instead of sitting on the plate. One resin printing guide on <a href="https://doc.mango3d.io/doc/j3d-tech-s-guide-to-resin-printing/print-settings/rafts/">Mango3D's documentation site</a> suggests a raft at least 0.7 mm thick and points out that a raft with a raised lip gives your scraper an edge to get under.</p>
+<p>You can skip the raft in resin, but there are trade-offs. Formlabs' guide to <a href="https://formlabs.com/support/Printing-directly-on-the-build-platform-in-PreForm/">printing directly on the build platform</a> explains that the first layers are compressed for adhesion, so a part printed straight on the platform comes out about 0.1 mm shorter in Z, its first 0.75 mm of layers are merged into a flat base, and removal can chip the part. It only works for parts with a flat face to stand on. For supports and rafts in more detail, see our guide to <a href="https://makerdownloads.com/blog/3d-printing-supports">3D printing supports</a>.</p>
+<p>Keep uncured resin off your skin and out of your eyes: wear gloves when you scrape a raft or handle fresh prints. Toronto Metropolitan University's <a href="https://www.torontomu.ca/content/dam/facilities-management-development/environmental-health-safety/docs/sla-printing-safety.pdf">resin printing safety sheet</a> calls for nitrile gloves, safety glasses and a well-ventilated room, and says to handle parts without gloves only once they are fully cleaned and cured.</p>
+
+<h2 id="how-to-remove-a-brim">How do you remove a brim or raft cleanly?</h2>
+<ul>
+<li><strong>Let the bed cool first.</strong> Parts and brims release more easily from a cool bed, and the thin brim is less likely to stretch.</li>
+<li><strong>Peel the brim toward the part, not away from it.</strong> Working inward breaks it off at the joint instead of tearing the first layer.</li>
+<li><strong>Trim what's left.</strong> A sharp hobby knife or a deburring tool cleans the edge; cut away from your hands.</li>
+<li><strong>For rafts,</strong> flex the raft and pull it off in one piece, then sand the underside if it matters. If the raft is welded to the part, increase the raft contact Z distance next time.</li>
+</ul>
+<p>Whichever helper you use, remember that it changes only how a file prints, not what you're allowed to do with it. The files on MakerDownloads are offered for personal use unless an item's own page says otherwise, so check each file's terms before you share or sell prints. Ready for a test print? Browse <a href="https://makerdownloads.com/blog/free-stl-files-for-3d-printing-miniatures">free STL files for miniatures</a> or see what's <a href="https://makerdownloads.com/latest">new in the library</a>.</p>

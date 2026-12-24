@@ -18,6 +18,7 @@ bottom of the backlog with volume and KD.
 | 2026-12-21 | pla-vs-petg | pla vs petg (8100 / 8) | petg vs pla (14800/1), is petg stronger than pla (1600/0), what is petg filament (1600/8), petg temperature (1900/4), is petg uv resistant (480/0), does petg need an enclosure (260/0), pla vs petg strength (210/3), petg vs pla heat resistance (90/7), pla vs petg for miniatures (10) |
 | 2026-12-22 | 3mf-vs-stl | 3mf vs stl (1600 / 0) | 3mf to stl (5400/0), stl to 3mf (1600/0), what is a 3mf file (1300/18), stl vs 3mf (720/0), what is a 3mf file vs stl (110/0), convert 3mf file to stl (90/0), is 3mf better than stl (40/0), how to open 3mf file (40/0) |
 | 2026-12-23 | step-file-to-stl | step file to stl (2400 / 0) | step to stl (2400/0), stp file to stl (2400/0), stl to step (2400/0), step vs stl (880/0), convert step to stl (480/5), convert stl file to step (260/0), how to convert step to stl (140/0), can you convert stl to step (50/0) |
+| 2026-12-24 | brim-skirt-raft-3d-printing | 3d print brim (1300 / 15) | what is a brim in 3d printing (880/0), 3d printing raft (720/0), brim 3d printing (590/0), what is a raft in 3d printing (590/0), skirt 3d printing (480/0), skirt vs brim (320/0), brim vs raft (260/0), brim vs skirt vs raft (50/0), mouse ears 3d printing (50/0) |
 
 ## Backlog (highest opportunity first)
 
@@ -42,13 +43,13 @@ Check https://makerdownloads.com/categories and /search?q=<term> before choosing
 | 18 | STL vs OBJ: which 3D file should you use? | stl vs obj (210 / 0) | binary vs ascii stl (70/5) | Guides & How-Tos | Researched 2026-12-17. Small; consider a refresh section in 3mf-vs-stl instead. |
 | 20 | Is PLA food safe? | is pla food safe (4400 / 0) | food safe filament (1900/3) | 3D Printing | Researched 2026-12-20. Cite FDA and filament makers. Needs library fit. |
 | 21 | Best filament for miniatures | best filament for miniatures (210 / 0) | what filament should i use (210/13), strongest 3d printer filament (2400/5) | Tabletop Miniatures | Researched 2026-12-20. Strong library fit. |
-| 22 | What is a brim in 3D printing? | what is a brim in 3d printing (880 / 0) | 3d print brim (1300/9) | 3D Printing | Moved from the published supports article, which doesn't cover brims, skirts and rafts. |
 | 23 | PETG vs ABS / PLA vs ABS | petg vs abs (3600 / 9) | pla vs abs (3600/3), petg vs pla vs abs (1300/9) | 3D Printing | Researched 2026-12-21. Follow-up to pla-vs-petg; link it. |
 | 24 | Is PETG food safe? | is petg food safe (2400 / 0) | is pla food safe (4400/0), food safe filament (1900/3) | 3D Printing | Researched 2026-12-21. Could merge with #20 into one food-safe filament article. Cite FDA + makers. |
 | 25 | PETG print settings | petg print settings (480 / 0) | pla vs petg vs tpu (140/0) | 3D Printing | Researched 2026-12-21. Check overlap with pla-vs-petg first; maybe a refresh section instead. |
 | 26 | What is a 3MF file? (standalone) | 3mf file (3600 / 9) | 3mf file format (320/18) | Guides & How-Tos | Researched 2026-12-22. Mostly covered by 3mf-vs-stl ("what is a 3mf file" is a secondary there); only write if that post doesn't rank, else refresh it. |
 | 27 | What is a STEP file? | what is a step file (2400 / 22) | what is a stp file (590/20), stl to step converter (1300/0, transactional: converter tools rank) | Guides & How-Tos | Researched 2026-12-23. Partly covered by step-file-to-stl (STEP vs STL section); write only if that post doesn't rank for it, else refresh. |
-| 28 | Brim vs skirt vs raft | what is a brim in 3d printing (880 / 0) | 3d print brim (1300/9), skirt vs brim (320/0), brim vs raft (260/0) | 3D Printing | Researched 2026-12-23. Extends row 22 with comparison keywords; merge them into one article. |
+| 29 | ASA 3D printing: settings and when to use it | asa 3d printing (1000 / 0) | | 3D Printing | Researched 2026-12-24. Commercial intent; cite filament makers' TDS. Could fold into row 4 (filament types). |
+| 30 | How to remove a brim / raft cleanly | how to remove brim from 3d print (90 / 0) | brim width (70/0), when to use a raft 3d printing (20/0) | 3D Printing | Researched 2026-12-24. Small; covered by brim-skirt-raft-3d-printing, refresh that instead. |
 
 Do not target (seen in research): anything with weapon terms (glock, ghost gun, auto sear, frt),
 brand/character terms (warhammer, pokemon, disney, star wars, hello kitty, grinch, bluey),

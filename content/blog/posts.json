@@ -481,5 +481,57 @@
         "answer": "No. A file keeps the same terms whether it is STL, STEP or 3MF. Check the license on each file's own page before sharing or selling anything made from it."
       }
     ]
+  },
+  {
+    "slug": "brim-skirt-raft-3d-printing",
+    "title": "3D Print Brim vs Skirt vs Raft: What Each Does and When to Use It",
+    "seo_title": "3D Print Brim vs Skirt vs Raft: When to Use Each",
+    "description": "A 3D print brim stops warping, a skirt primes the nozzle and a raft lifts the part off the bed. Learn when to use each and which slicer settings matter.",
+    "excerpt": "Skirt, brim or raft? What each first-layer helper does, when a 3D print brim beats a raft, how brim ears work, and where the settings live in PrusaSlicer, Cura, Bambu Studio and OrcaSlicer.",
+    "category": "3D Printing",
+    "date": "2026-12-24",
+    "keywords": [
+      "3d print brim",
+      "what is a brim in 3d printing",
+      "brim 3d printing",
+      "3d printing raft",
+      "what is a raft in 3d printing",
+      "skirt 3d printing",
+      "skirt vs brim",
+      "brim vs raft",
+      "brim vs skirt vs raft",
+      "mouse ears 3d printing"
+    ],
+    "hero": {
+      "file": "brim-skirt-raft-3d-printing-hero.jpg",
+      "alt": "Close-up of a hotend printing a small white cube on a gridded raft, with a thin skirt outline around it on a Kapton-taped bed",
+      "credit": "Photo: syvwlch / Wikimedia Commons, CC BY 2.0"
+    },
+    "faq": [
+      {
+        "question": "Is a brim or a raft better for bed adhesion?",
+        "answer": "Try a brim first. It uses one layer of plastic, prints quickly and leaves the bottom of the part smooth. Switch to a raft when the part has an uneven or very small bottom, or a brim still doesn't stop it lifting."
+      },
+      {
+        "question": "What is the difference between a skirt and a brim?",
+        "answer": "A skirt is an outline printed around the model without touching it, used to prime the nozzle and check the first layer. A brim is attached to the model's edge and holds it down against warping and tipping."
+      },
+      {
+        "question": "How wide should a brim be?",
+        "answer": "Prusa advises at least a 3 mm brim for adhesion. Around 3-5 mm suits most parts that tip or lift slightly; large warp-prone parts in ABS or ASA may need a wider brim."
+      },
+      {
+        "question": "Does a raft ruin the bottom of a 3D print?",
+        "answer": "It doesn't ruin it, but the underside comes out rougher and slightly less accurate because it is printed over a small gap. A larger raft contact Z distance makes the raft easier to remove but leaves a rougher surface."
+      },
+      {
+        "question": "Do I need a skirt on every print?",
+        "answer": "No, but it is cheap insurance. A skirt primes the nozzle and lets you see whether the first layer is too high or too low before the real part starts."
+      },
+      {
+        "question": "What are mouse ears in 3D printing?",
+        "answer": "Mouse ears, or brim ears, are small round brim pads placed only at a part's corners. They hold down the corners where warping starts without leaving a brim to trim along every edge. Bambu Studio and OrcaSlicer can add them automatically."
+      }
+    ]
   }
 ]
