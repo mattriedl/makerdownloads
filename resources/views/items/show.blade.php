@@ -67,7 +67,7 @@
                         @if ($item->rating_count)
                             <a href="#reviews" class="hover:text-ink"><x-stars :rating="$item->rating_avg" :count="$item->rating_count"/></a>
                         @endif
-                        <span>{{ number_format($item->download_count) }} downloads</span>
+                        <span>{{ number_format($item->download_count) }} {{ (int) $item->download_count === 1 ? 'download' : 'downloads' }}</span>
                         @if ($item->license)<span>{{ $item->license }}</span>@endif
                     </div>
                 </div>

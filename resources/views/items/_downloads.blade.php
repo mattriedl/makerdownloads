@@ -5,6 +5,9 @@
 @php
     $options = $item->activeLinks->map(fn ($link) => ['link' => $link, 'name' => $link->optionName(), 'c' => \App\Support\LinkContents::for($link)]);
     $many = $options->count() > 1;
+    // "Complete pack" plus one option per file type, or options that are parts/versions of the pack.
+    $byFormat = $many && $options->first()['name'] === 'Complete pack'
+        && $options->slice(1)->every(fn ($o) => $o['link']->formatList() !== []);
     $allZip = $options->every(fn ($o) => $o['c']['delivery'] === 'zip');
     $packed = $options->flatMap(fn ($o) => $o['c']['packed'])->reject(fn ($e) => $e === 'zip')->unique()->values();
 @endphp
@@ -15,8 +18,10 @@
         <p class="mt-3 rounded-md border border-rule px-4 py-3 text-muted">No download available right now.</p>
     @else
         <p class="mt-1 max-w-[75ch] text-sm text-muted">
-            @if ($many)
+            @if ($byFormat)
                 Choose one option. The complete pack has every file; the others hold a single file type, so they download faster.
+            @elseif ($many)
+                Choose one option. Each one holds a different part or version of the pack.
             @endif
             @if ($allZip)
                 {{ $many ? 'Each option' : 'It' }} downloads as one .zip file, made for you when you click.

@@ -15,7 +15,7 @@
 </ul>
 <p>If you only need the shape, the two are equal, and you can pull a plain STL back out of any 3MF your slicer opens (the steps are below).</p>
 
-<figure><img src="/images/blog/3mf-vs-stl-fence.jpg" alt="Four painted 3D printed post-apocalyptic fence sections with corrugated metal and wire mesh on a workbench" loading="lazy"><figcaption>Preview: <a href="https://makerdownloads.com/download/corvus-games-post-apocalyptic-fence-barriers">Corvus Games Post Apocalyptic Fence Barriers</a> (free download on MakerDownloads). This set comes as five STL files.</figcaption></figure>
+<figure><img src="/images/blog/3mf-vs-stl-fence.jpg" alt="Four painted 3D printed post-apocalyptic fence sections with corrugated metal and wire mesh on a workbench" loading="lazy"><figcaption>Preview: <a href="https://makerdownloads.com/download/corvus-games-post-apocalyptic-fence-barriers">Corvus Games Post Apocalyptic Fence Barriers</a> (free download on MakerDownloads). This set comes as four STL files.</figcaption></figure>
 
 <h2 id="what-is-a-3mf-file">What is a 3MF file, and who makes the standard?</h2>
 <p>3MF is maintained by the 3MF Consortium, which the Library of Congress <a href="https://loc.gov/preservation/digital/formats/fdd/fdd000557.shtml">format description for 3MF</a> says launched in 2015 and grew out of 3D file format work donated by Microsoft. Members listed there include Autodesk, HP, Microsoft, Shapeways and others. The format is built on the Open Packaging Conventions, which use ZIP and XML, so a .3mf file is really a ZIP archive.</p>
@@ -51,7 +51,7 @@
 <p>So 3MF wins on features and STL wins on reach. That reach is why STL is still the usual download format, and why some designers add a 3MF alongside it for people who want a head start.</p>
 
 <h2 id="are-3mf-files-smaller-than-stl">Are 3MF files smaller than STL files?</h2>
-<p>Usually, yes. A binary STL has a fixed layout: an 84-byte header and count, then 50 bytes for every triangle. That makes its size easy to predict, and it is why detailed models get big fast: the seven STL parts of the <a href="https://makerdownloads.com/download/alien-field-generator">Alien Field Generator</a> come to a 43.9 MB download. 3MF stores each corner once and then zips the result.</p>
+<p>Usually, yes. A binary STL has a fixed layout: an 84-byte header and count, then 50 bytes for every triangle. That makes its size easy to predict, and it is why detailed models get big fast: the six STL parts of the <a href="https://makerdownloads.com/download/alien-field-generator">Alien Field Generator</a> come to a 43.9 MB download. 3MF stores each corner once and then zips the result.</p>
 <p>To put real numbers on it, we generated one test mesh (a sphere with 81,920 triangles and 40,962 corner points) and saved it three ways with the trimesh library:</p>
 
 <div class="table-wrap"><table>
@@ -83,7 +83,7 @@
 <h3 id="sliced-files">Sliced .gcode.3mf files</h3>
 <p>Bambu Studio's "Export plate sliced file" command produces a file ending in .gcode.3mf. Forum members explain that it differs from a standard 3MF because <a href="https://forum.bambulab.com/t/export-plate-sliced-file-3mf/110095">it also contains the G-code</a>. G-code is a list of moves and temperatures for one printer, nozzle and filament. If a downloaded sliced file was made for a different machine, do not send it to yours; open the model, choose your own printer profile and slice it again. One Bambu Lab user reported their printer refusing a downloaded file with the message <a href="https://forum.bambulab.com/t/downloaded-sliced-file-print-attempts-results-in-wrong-printer-warning/222174">"The printer model doesn't match; please re-slice."</a></p>
 
-<figure><img src="/images/blog/3mf-vs-stl-generator.jpg" alt="Render of a tan alien field generator terrain set with a tall curved spine, a square base and lattice floor tiles" loading="lazy"><figcaption>Preview: <a href="https://makerdownloads.com/download/alien-field-generator">Alien Field Generator</a> (free download on MakerDownloads), seven STL parts for sci-fi tables.</figcaption></figure>
+<figure><img src="/images/blog/3mf-vs-stl-generator.jpg" alt="Render of a tan alien field generator terrain set with a tall curved spine, a square base and lattice floor tiles" loading="lazy"><figcaption>Preview: <a href="https://makerdownloads.com/download/alien-field-generator">Alien Field Generator</a> (free download on MakerDownloads), six STL parts for sci-fi tables.</figcaption></figure>
 
 <h2 id="do-3mf-files-work-in-every-slicer">Do 3MF files work in every slicer?</h2>
 <p>The geometry does. The settings mostly do not. Prusa's own guide is blunt about it: settings saved by one slicer will not convert properly, or at all, when you open the file in another, so you have to set them again by hand. Here is what to expect in the three most common free slicers:</p>

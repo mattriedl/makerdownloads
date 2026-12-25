@@ -17,7 +17,7 @@
             @if ($item->relationLoaded('category') && $item->category)<span>{{ $item->category->name }}</span>@endif
             @if ($item->license)<span>{{ $item->license }}</span>@endif
             @if ($item->file_size)<span>{{ $item->file_size }}</span>@endif
-            <span>{{ number_format($item->download_count) }} downloads</span>
+            <span>{{ number_format($item->download_count) }} {{ (int) $item->download_count === 1 ? 'download' : 'downloads' }}</span>
             @if ($item->rating_count)<x-stars :rating="$item->rating_avg" size="size-3.5"/>@endif
         </p>
     </div>

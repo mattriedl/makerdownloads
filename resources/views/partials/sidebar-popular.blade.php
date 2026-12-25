@@ -13,7 +13,7 @@
                         <x-item-thumb :item="$item" class="size-8"/>
                         <span class="min-w-0 flex-1">
                             <span class="block truncate text-sm font-medium group-hover:text-brand">{{ $item->title }}</span>
-                            <span class="block text-xs text-muted">{{ number_format($item->download_count) }} downloads</span>
+                            <span class="block text-xs text-muted">{{ number_format($item->download_count) }} {{ (int) $item->download_count === 1 ? 'download' : 'downloads' }}</span>
                         </span>
                     </a>
                 </li>

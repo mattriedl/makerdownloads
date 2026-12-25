@@ -441,6 +441,17 @@ class LibraryImport extends Command
             ? ($others ? implode(', ', $others).', plus files packed in a '.implode(' / ', $archives).' archive' : 'files packed in a '.implode(' / ', $archives).' archive')
             : ($formats ? implode(', ', $formats) : 'the original files');
         $files = (int) $row['files'];
+        // Preview pictures travel along in most packs; when no picture type is a listed format,
+        // they are not counted as the product ("6 files in STL format", not 7).
+        $pictures = ['jpg', 'jpeg', 'jfif', 'png', 'webp', 'gif'];
+        if (! array_intersect(array_map('strtolower', $formats), $pictures)) {
+            foreach (preg_split('/\s+/', trim((string) ($row['format_counts'] ?? ''))) ?: [] as $tok) {
+                [$ext, $n] = array_pad(explode(':', $tok, 2), 2, 0);
+                if (in_array(strtolower($ext), $pictures, true) && $files - (int) $n >= 1) {
+                    $files -= (int) $n;
+                }
+            }
+        }
         $fileWord = $files === 1 ? 'file' : 'files';
 
         [$short, $intro, $use] = match ($row['category']) {
@@ -456,7 +467,11 @@ class LibraryImport extends Command
                 "<strong>{$title}</strong> is a print-ready design pack from our {$sub} collection. It contains {$files} {$fileWord} in {$fmt} format for t-shirts, mugs, stickers, signs and other print projects.",
                 'Vector files (SVG, EPS, AI) scale to any size without losing quality and work with cutting machines such as Cricut and Silhouette. PNG files are ready for printing and print-on-demand.',
             ],
-            'CNC Models' => [
+            'CNC Models' => $row['subcategory'] === 'Jewelry' ? [
+                "{$row['title']}: free 3D jewelry model ({$fmt}) for resin 3D printing, wax casting and jewelry CAD software.",
+                "<strong>{$title}</strong> is a 3D jewelry model from our {$sub} collection. It comes as {$fmt} with a JPG preview render.",
+                'Open the STL in your slicer or jewelry CAD software and scale it to the size you need; for a ring, check the inner diameter against the ring size you want. Jewelers usually print models like this in castable resin or wax and cast them in metal, and they also print on a standard resin printer. Flat pendants can also be carved as small reliefs on a CNC machine with a fine ball-nose bit.',
+            ] : [
                 "{$row['title']}: free 3D relief model ({$fmt}) for CNC routers, ready for Aspire, Carveco, ArtCAM and other CAM software.",
                 "<strong>{$title}</strong> is a 3D relief model from our {$sub} collection, made for carving on a CNC router or milling machine. It comes as {$fmt} with a JPG preview render.",
                 'Import the STL into your CAM software (Vectric Aspire, Carveco, ArtCAM, Fusion 360 and others), set the size and depth for your stock, then run a roughing pass and a finishing pass. A small ball-nose bit brings out the fine detail. The model also works for 3D printing.',
@@ -475,7 +490,8 @@ class LibraryImport extends Command
         $html = "<p>{$intro}</p>"
             ."<h2>What's included</h2><ul><li>Formats: ".e($fmt)."</li><li>Files: {$files}</li><li>Download size: ".e($size)."</li>{$buttons}</ul>"
             .'<h2>How to use it</h2><p>'.e($use).'</p>'
-            .'<p>Downloads come as a zip built for you on the spot. Pick a single format to keep the download small.'
+            .'<p>Downloads come as a zip built for you on the spot.'
+            .(count(array_filter(array_column($links, 'label'), fn ($l) => preg_match('/\S files$/i', (string) $l) && strcasecmp((string) $l, 'All files') !== 0)) ? ' Pick a single format to keep the download small.' : '')
             .($archives ? ' Inside the zip, open the '.implode(' / ', $archives).' archive with a free tool such as 7-Zip (Windows) or Keka (Mac).' : '')
             .(preg_match('/(^|\s)\d{3}:/', $row['format_counts'] ?? '') ? ' The archive is split into numbered parts (.001, .002 …): keep them in one folder and open the .001 file.' : '')
             .'</p>';
@@ -488,7 +504,7 @@ class LibraryImport extends Command
         $suffix = match ($row['category']) {
             'Tabletop Miniatures' => ' – Free STL Miniature',
             'T-Shirt Designs' => ' – T-Shirt Design Files',
-            'CNC Models' => ' – Free CNC STL Model',
+            'CNC Models' => $row['subcategory'] === 'Jewelry' ? ' – Free STL Jewelry Model' : ' – Free CNC STL Model',
             default => ' – Free Graphics',
         };
         $title = Str::limit($row['title'], 70 - mb_strlen($suffix), '');
@@ -504,7 +520,9 @@ class LibraryImport extends Command
         $text = match ($row['category']) {
             'Tabletop Miniatures' => "Download {$title}, a 3D-printable tabletop miniature in {$fmt} format. Free files for resin and FDM printers, ready for your slicer.",
             'T-Shirt Designs' => "Download {$title}: print-ready {$fmt} design files for t-shirts, mugs, stickers and cutting machines like Cricut and Silhouette.",
-            'CNC Models' => "Download {$title}, a free 3D relief model in {$fmt} format for CNC routers, ready for Aspire, Carveco and ArtCAM woodcarving.",
+            'CNC Models' => $row['subcategory'] === 'Jewelry'
+                ? "Download {$title}, a free 3D jewelry model in {$fmt} format for resin 3D printing and wax casting. Scale it to size in your slicer or jewelry CAD software."
+                : "Download {$title}, a free 3D relief model in {$fmt} format for CNC routers, ready for Aspire, Carveco and ArtCAM woodcarving.",
             default => "Download {$title}: {$fmt} graphics for design, craft, laser cutting and print projects. Free download, ready to use in your favourite software.",
         };
         $site = (string) setting('site_name', 'our site');
