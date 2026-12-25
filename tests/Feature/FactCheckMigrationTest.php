@@ -116,4 +116,34 @@ class FactCheckMigrationTest extends TestCase
 
         $this->assertSame('Ring – Free CNC STL Model', $item->fresh()->seo_title);
     }
+
+    public function test_cut_off_meta_descriptions_are_rewritten_in_whole_sentences(): void
+    {
+        $mini = $this->cat('Terrain & Scenery', 'Tabletop Miniatures');
+        $cut = 'Download Alien Field Generator, a 3D-printable tabletop miniature in STL format. Free files for resin and FDM printers, ready for your slicer. Free to.';
+        $item = $this->item($mini, 'Alien Field Generator', 'x', '<p>x</p>', 'Alien Field Generator – Free STL Miniature', 'STL');
+        DB::table('items')->where('id', $item->id)->update(['seo_description' => $cut]);
+        $own = $this->item($mini, 'Bell Tower', 'x', '<p>x</p>', 'Bell Tower', 'RAR');
+        DB::table('items')->where('id', $own->id)->update(['seo_description' => 'An admin wrote this one.']);
+
+        config(['app.url' => 'https://makerdownloads.com']);
+        (require database_path('migrations/2026_12_25_000200_tidy_item_seo_descriptions.php'))->up();
+
+        $new = $item->fresh()->seo_description;
+        $this->assertStringEndsWith('ready for your slicer.', preg_replace('/ (Free to download|Updated regularly|Download now)[^.]*\./', '', $new));
+        $this->assertStringNotContainsString('Free to.', $new);
+        $this->assertLessThanOrEqual(160, mb_strlen($new));
+        $this->assertSame('An admin wrote this one.', $own->fresh()->seo_description);
+    }
+
+    public function test_seo_text_keeps_whole_sentences(): void
+    {
+        $t = \App\Support\SeoText::fit('Download Corvus Games Post Apocalyptic Fence Barriers, a 3D-printable tabletop miniature in STL format. Free files for resin and FDM printers, ready for your slicer.', 'MakerDownloads.com');
+        $this->assertStringStartsWith('Download Corvus Games Post Apocalyptic Fence Barriers, a 3D-printable tabletop miniature in STL format. Free to download', $t);
+        $this->assertStringNotContainsString('ready for your.', $t);
+        $this->assertLessThanOrEqual(160, mb_strlen($t));
+        $short = \App\Support\SeoText::fit('Download Dice Tower, a 3D-printable tabletop miniature in STL format. Free files for resin and FDM printers, ready for your slicer.', 'MakerDownloads.com');
+        $this->assertGreaterThanOrEqual(140, mb_strlen($short));   // whole sentences beat filler words
+        $this->assertLessThanOrEqual(160, mb_strlen($short));
+    }
 }

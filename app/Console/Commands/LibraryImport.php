@@ -525,22 +525,8 @@ class LibraryImport extends Command
                 : "Download {$title}, a free 3D relief model in {$fmt} format for CNC routers, ready for Aspire, Carveco and ArtCAM woodcarving.",
             default => "Download {$title}: {$fmt} graphics for design, craft, laser cutting and print projects. Free download, ready to use in your favourite software.",
         };
-        $site = (string) setting('site_name', 'our site');
-        foreach ([" Free to download from {$site}.", ' Updated regularly.', ' Download now.'] as $extra) {
-            if (mb_strlen($text) >= 150) {
-                break;
-            }
-            $text .= $extra;
-        }
-        if (mb_strlen($text) > 160) {
-            $cut = mb_substr($text, 0, 159);
-            $text = rtrim(mb_substr($cut, 0, (int) mb_strrpos($cut, ' ') ?: 159), ' ,.;:-–').'.';
-        }
-        while (mb_strlen($text) < 150) {
-            $text .= ' Free.';
-        }
 
-        return mb_substr($text, 0, 160);
+        return \App\Support\SeoText::fit($text, (string) setting('site_name', 'our site'));
     }
 
     private static function humanSize(float $bytes): string
