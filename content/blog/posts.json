@@ -585,5 +585,56 @@
         "answer": "Dry sand with coarse grits, then switch to wet sanding from around 400 grit. Water reduces clogging and dust and gives a more even finish, especially on primer."
       }
     ]
+  },
+  {
+    "slug": "what-is-a-dxf-file",
+    "title": "What Is a DXF File? A Maker's Guide for Laser, CNC and Cutting Machines",
+    "seo_title": "What Is a DXF File? DXF vs SVG and DWG, and How to Open One",
+    "description": "What is a DXF file? Learn what the CAD format stores, how it compares with SVG and DWG, how to open it for free, and how to fix DXF size and cutting problems.",
+    "excerpt": "DXF explained for makers: what the format stores, DXF vs SVG vs DWG, free programs that open it, why DXF files import at the wrong size, and how to fix open shapes before you cut.",
+    "category": "CNC & Laser",
+    "date": "2026-12-27",
+    "keywords": [
+      "what is a dxf file",
+      "dxf file",
+      "dxf file format",
+      "what does dxf stand for",
+      "dxf vs dwg",
+      "dxf vs svg",
+      "how to open a dxf file",
+      "dxf files for laser cutting",
+      "what program opens dxf files"
+    ],
+    "hero": {
+      "file": "what-is-a-dxf-file-hero.jpg",
+      "alt": "Flat panel layouts for a laser-cut doll house, drawn as outlines with tabs, slots, windows and doorways",
+      "credit": "Preview: Doll House 2 (free download on MakerDownloads)"
+    },
+    "faq": [
+      {
+        "question": "What does DXF stand for?",
+        "answer": "DXF stands for Drawing Interchange Format, also called Drawing Exchange Format. Autodesk introduced it with AutoCAD 1.0 in 1982 so drawings could move between CAD programs."
+      },
+      {
+        "question": "Can I open a DXF file without AutoCAD?",
+        "answer": "Yes. Inkscape and LibreCAD open DXF files for free on Windows, Mac and Linux, Autodesk Viewer opens them in a web browser, and laser and CNC programs such as LightBurn import them directly."
+      },
+      {
+        "question": "Is DXF or SVG better for laser cutting?",
+        "answer": "Neither is better in general. Both are vector formats, so use the one your laser software imports most reliably. If one gives you missing lines or the wrong size, try the other."
+      },
+      {
+        "question": "Why is my DXF file the wrong size?",
+        "answer": "DXF coordinates have no fixed units, so your software has to guess whether the drawing is in millimeters or inches. If the design is 25.4 times too big or small, change the import units and import it again."
+      },
+      {
+        "question": "Can Cricut Design Space use DXF files?",
+        "answer": "Yes. Design Space accepts DXF and SVG uploads and separates the design into layers by color. Convert text to outlines and remove fills, clipping paths and images first, or the upload may fail."
+      },
+      {
+        "question": "Is a DXF file 2D or 3D?",
+        "answer": "DXF is mostly used for 2D drawings. It can hold some 3D data, but its 3D support is limited, so 3D printing and 3D relief carving use mesh formats such as STL instead."
+      }
+    ]
   }
 ]
