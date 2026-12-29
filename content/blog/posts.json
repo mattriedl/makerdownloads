@@ -636,5 +636,56 @@
         "answer": "DXF is mostly used for 2D drawings. It can hold some 3D data, but its 3D support is limited, so 3D printing and 3D relief carving use mesh formats such as STL instead."
       }
     ]
+  },
+  {
+    "slug": "svg-to-dxf",
+    "title": "How to Convert SVG to DXF (and DXF to SVG) for Laser and CNC",
+    "seo_title": "SVG to DXF: How to Convert Cut Files for Free (and Back)",
+    "description": "Convert SVG to DXF for free in Inkscape: how to prep the file, which export options to pick, how to convert DXF to SVG and fix size errors before cutting.",
+    "excerpt": "A step-by-step guide to converting SVG to DXF and DXF to SVG: what gets lost, Inkscape's R12 and R14 options explained, online converter privacy, and a checklist for size and curve problems before you cut.",
+    "category": "CNC & Laser",
+    "date": "2026-12-28",
+    "keywords": [
+      "svg to dxf",
+      "convert svg to dxf",
+      "svg to dxf converter",
+      "dxf to svg",
+      "convert dxf to svg",
+      "inkscape export dxf",
+      "svg to dxf converter free",
+      "how to convert svg to dxf",
+      "svg to dxf inkscape"
+    ],
+    "hero": {
+      "file": "svg-to-dxf-hero.jpg",
+      "alt": "Layered mandala flower designs in brown, orange and cream, shown as single layers and as stacked finished pieces",
+      "credit": "Preview: Laser Cut 3D Mandala Flower Set 1 (free download on MakerDownloads)"
+    },
+    "faq": [
+      {
+        "question": "How do I convert SVG to DXF for free?",
+        "answer": "Open the SVG in Inkscape, convert everything to paths with Path > Object to Path, then use File > Save a Copy and choose Desktop Cutting Plotter (AutoCAD DXF R14). Check the size in your machine software afterwards."
+      },
+      {
+        "question": "Why is my text missing after converting SVG to DXF?",
+        "answer": "Inkscape's DXF exporters write paths and basic shapes, not text objects. Select the text and use Path > Object to Path before exporting, and the letters will come through as outlines."
+      },
+      {
+        "question": "Should I use DXF R12 or R14?",
+        "answer": "Start with R14, which writes curves as splines and lets you set units and layers. If your software rejects the file, turn on Flatten Béziers or try R12, which turns every curve into short straight segments."
+      },
+      {
+        "question": "Why did my circles get a sharp corner in the DXF?",
+        "answer": "The ROBO-Master spline option in Inkscape's R14 exporter can distort curves, and Inkscape's own label warns about it. Export again with that option turned off."
+      },
+      {
+        "question": "Can I convert DXF to SVG?",
+        "answer": "Yes. Open the DXF in Inkscape with File > Open, choose manual scaling or Read from file so the size stays correct, then save it as Inkscape SVG. LightBurn can also import a DXF and export it as SVG."
+      },
+      {
+        "question": "Does converting a file change its license?",
+        "answer": "No. A design keeps its original terms in any format. If it was offered for personal use, the converted DXF or SVG is still for personal use, so check each file's terms before selling or sharing."
+      }
+    ]
   }
 ]

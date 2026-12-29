@@ -21,6 +21,7 @@ bottom of the backlog with volume and KD.
 | 2026-12-24 | brim-skirt-raft-3d-printing | 3d print brim (1300 / 15) | what is a brim in 3d printing (880/0), 3d printing raft (720/0), brim 3d printing (590/0), what is a raft in 3d printing (590/0), skirt 3d printing (480/0), skirt vs brim (320/0), brim vs raft (260/0), brim vs skirt vs raft (50/0), mouse ears 3d printing (50/0) |
 | 2026-12-24 | how-to-smooth-3d-prints | how to smooth 3d prints (1000 / 0) | filler primer for 3d prints (1000/0), sanding 3d prints (720/0), how to make 3d prints smooth (720/0), how to sand 3d prints (480/0), how to smooth pla prints (390/0), 3d printing layer lines (260/0), vapor smoothing 3d prints (260/0), acetone smoothing (170/6), how to smooth petg prints (110/0) |
 | 2026-12-27 | what-is-a-dxf-file | what is a dxf file (3600 / 13) | dxf file (8100/22), how to open a dxf file (880/9), dxf file format (720/10), dxf vs dwg (720/0), dxf files for laser cutting (210/7), what program opens dxf files (110/25), dxf vs svg (90/0), what does dxf stand for (90/4) |
+| 2026-12-28 | svg-to-dxf | svg to dxf (1900 / 0) | dxf to svg (880/0), svg to dxf converter (590/0), convert svg to dxf (480/0), convert dxf to svg (260/0), inkscape export dxf (90/0), svg to dxf converter free (90/0), how to convert svg to dxf (50/0), svg to dxf inkscape (20/0) |
 
 ## Backlog (highest opportunity first)
 
@@ -51,7 +52,6 @@ Check https://makerdownloads.com/categories and /search?q=<term> before choosing
 | 29 | ASA 3D printing: settings and when to use it | asa 3d printing (1000 / 0) | | 3D Printing | Researched 2026-12-24. Commercial intent; cite filament makers' TDS. Could fold into row 4 (filament types). |
 | 30 | How to remove a brim / raft cleanly | how to remove brim from 3d print (90 / 0) | brim width (70/0), when to use a raft 3d printing (20/0) | 3D Printing | Researched 2026-12-24. Small; covered by brim-skirt-raft-3d-printing, refresh that instead. |
 | 31 | How to paint 3D prints (PLA terrain, props) | how to paint 3d prints (880 / 0) | best primer for 3d prints (260/0) | 3D Printing | Researched 2026-12-24. Follow-up to how-to-smooth-3d-prints and how-to-paint-miniatures; check overlap with the miniatures post first. |
-| 33 | How to convert SVG to DXF (and DXF to SVG) | svg to dxf (1900 / 0) | convert svg to dxf (480/0), dxf to svg (880/0), inkscape dxf (90/0) | CNC & Laser | Researched 2026-12-27. Page one is converter tools + Inkscape tutorials (2016). Link what-is-a-dxf-file. |
 | 34 | How to convert PNG/JPG to DXF (tracing for laser/CNC) | png to dxf (1900 / 0) | stl to dxf (320/0) | CNC & Laser | Researched 2026-12-27. Tracing workflow (Inkscape Trace Bitmap); overlaps row 10 (png to stl), keep intents separate. |
 | 35 | Free DXF viewers | dxf viewer (4400 / 23) | dxf file free (880/14) | Guides & How-Tos | Researched 2026-12-27. Transactional (viewer tools rank); partly covered by what-is-a-dxf-file "how to open" section, consider a refresh instead. |
 
@@ -63,7 +63,7 @@ brand/character terms (warhammer, pokemon, disney, star wars, hello kitty, grinc
 
 | Occasion | Peak | Publish window | Ideas (verify volume first) |
 |----------|------|----------------|-----------------------------|
-| Valentine's Day | Feb 14 | Jan 3 - Feb 1 | valentines laser cut files, valentines svg files, valentines t-shirt designs |
+| Valentine's Day | Feb 14 | Jan 3 - Feb 1 | valentines laser cut files (10/0), valentines svg files (20/0), free valentine svg files (10/0), valentines t-shirt designs (re-checked 2026-12-28: tiny volumes, consider one combined post) |
 | St. Patrick's Day | Mar 17 | Feb 3 - Mar 3 | st patricks day svg / shirt designs |
 | Easter | early-mid April | 4-6 weeks before | easter laser cut files (30/0), easter svg files |
 | Mother's Day | 2nd Sunday of May | late Mar - late Apr | mothers day laser cut files free (20/0), mothers day svg |

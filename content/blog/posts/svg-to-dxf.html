@@ -1,0 +1,131 @@
+<p>Most free cut files come as SVG, but plenty of CNC and CAD programs would rather have a DXF. Converting <strong>SVG to DXF</strong> takes a minute in free software like Inkscape, as long as you prepare the file first and pick the right export options. This guide walks through the conversion both ways, explains what gets lost along the way, and shows how to check the result before you waste a sheet of plywood.</p>
+
+<aside class="quick-answer"><p><strong>Quick answer:</strong> Open the SVG in Inkscape, convert text and shapes to paths (Path &gt; Object to Path), then use File &gt; Save a Copy and choose "Desktop Cutting Plotter (AutoCAD DXF R14)". Leave the ROBO-Master option off, keep the document unit as the base unit, and turn on Flatten Béziers if your software can't read curves. To go the other way, open the DXF in Inkscape and save it as SVG. Always check the size after import.</p></aside>
+
+<h2 id="do-you-need-to-convert-svg-to-dxf">Do you even need to convert SVG to DXF?</h2>
+<p>Before you convert anything, check whether your machine software already reads the format you have. Many hobby programs take both, and every conversion is a chance to lose detail or change the size.</p>
+<ul>
+<li><strong>LightBurn</strong> imports SVG, DXF, AI and PDF files, and its File &gt; Export command saves the current selection as AI, SVG or DXF (<a href="https://docs.lightburnsoftware.com/2.1/Reference/UI/FileMenu/">LightBurn docs</a>). If you own LightBurn, you rarely need a separate converter.</li>
+<li><strong>Cricut Design Space</strong> accepts both SVG and DXF uploads and uses them to separate a design into layers by color (<a href="https://help.cricut.com/hc/en-us/articles/360009553213">Cricut Help</a>). Its help page applies the same upload rules to both formats, so switching between them won't fix an "unsupported items" error.</li>
+<li><strong>Autodesk Fusion</strong> can place an SVG on a sketch with Insert &gt; Insert SVG, and it can export any sketch as a DXF from the Browser (<a href="https://help.autodesk.com/cloudhelp/ENU/Fusion-Model/files/SLD-INS-SVG.htm">Autodesk Fusion help</a>). CNC users who already design in Fusion can convert there.</li>
+</ul>
+<p>Conversion is worth it when your CAM program, plasma table software or CAD tool only takes DXF, when a designer only offers SVG, or when you need to edit a DXF in a graphics program. If you're new to the format, our guide <a href="https://makerdownloads.com/blog/what-is-a-dxf-file">What is a DXF file?</a> explains how DXF differs from SVG and DWG.</p>
+
+<figure><img src="/images/blog/svg-to-dxf-letters.jpg" alt="Rows of layered alphabet letters in red, green and cream outlines, each letter shown in several stacked layers" loading="lazy"><figcaption>Preview: <a href="https://makerdownloads.com/download/multilayer-laser-cut-letters">Multilayer Laser Cut Letters</a> (free download on MakerDownloads). This pack comes as SVG, EPS, AI and PDF, so CNC users would convert it to DXF.</figcaption></figure>
+
+<h2 id="what-gets-lost">What changes when you convert SVG to DXF?</h2>
+<p>SVG is a graphics format and DXF is a CAD format, so a converter has to translate between two different ideas of what a drawing is. Knowing what doesn't survive saves you from the most common surprises.</p>
+<ul>
+<li><strong>Only outlines survive.</strong> A DXF stores geometry: lines, arcs, polylines and curves. Fill colors, gradients and stroke widths have no equivalent, so a thick line in your SVG becomes a single thin path along its center. If you need the outer edge of a thick line, convert it first with Path &gt; Stroke to Path.</li>
+<li><strong>Text and images are left behind.</strong> The help text of Inkscape's R14 exporter lists the elements it supports: paths (lines and splines), rectangles and clones. Its code also handles lines, circles and ellipses, but text and embedded pictures are not on the list, so they are skipped (<a href="https://gitlab.com/inkscape/extensions/-/blob/master/dxf_outlines.inx">Inkscape extensions source</a>).</li>
+<li><strong>Clipped and masked artwork disappears.</strong> Inkscape's R12 exporter skips any shape inside a clip path, mask or definitions block. Release clips and masks, and turn the visible result into real paths, before exporting.</li>
+<li><strong>Colors become color numbers.</strong> DXF uses a numbered color index rather than exact colors. Inkscape's R14 exporter maps each stroke color to one of six basic hues, with black written as color 7, so two similar colors in your SVG can end up as the same DXF color. If you separate cut, score and engrave lines by color, use clearly different colors, or put them on separate layers.</li>
+<li><strong>Curves may turn into segments.</strong> Depending on the method, smooth curves are written as splines or as many short straight lines. Both can cut well, but the choice matters for some programs (see the R12 vs R14 section below).</li>
+</ul>
+
+<h2 id="how-to-prepare-an-svg">How do you prepare an SVG before converting it?</h2>
+<p>Five minutes of cleanup in Inkscape avoids most failed imports. These steps match what the exporter can actually write:</p>
+<ol>
+<li><strong>Select everything and ungroup.</strong> Use Edit &gt; Select All in All Layers, then Object &gt; Ungroup until nothing is grouped. Nested groups with odd transforms are a frequent cause of shapes landing in the wrong place.</li>
+<li><strong>Convert objects to paths.</strong> With everything selected, choose Path &gt; Object to Path. This turns text, stars, polygons and other special objects into plain paths that every exporter understands.</li>
+<li><strong>Turn strokes into outlines if needed.</strong> For a design that relies on line thickness, such as a thick border you want to cut as a band, use Path &gt; Stroke to Path. Skip this for designs drawn as thin cut lines.</li>
+<li><strong>Remove what can't be cut.</strong> Delete embedded photos, gradient backgrounds and decorative effects. Cricut's help center lists the same items as unsupported in uploads: pattern fills, clipping paths, editable text, linked images and embedded non-vector images.</li>
+<li><strong>Check the document size and units.</strong> Open File &gt; Document Properties and make sure the units and page size match the real size you want to cut. This is what your DXF coordinates will be based on.</li>
+<li><strong>Separate operations.</strong> If the design has cut, score and engrave lines, put each kind on its own layer or give it a distinct stroke color.</li>
+</ol>
+
+<h2 id="how-to-convert-svg-to-dxf-in-inkscape">How do you convert SVG to DXF in Inkscape?</h2>
+<p>Inkscape describes itself as "a Free and open source vector graphics editor for GNU/Linux, Windows and macOS" (<a href="https://inkscape.org/about/">Inkscape</a>), which makes it the usual way to convert SVG to DXF without uploading files anywhere. Once the file is prepared:</p>
+<ol>
+<li>Choose <strong>File &gt; Save a Copy</strong>. The Inkscape Beginners' Guide recommends Save a Copy for exports and keeping your original file as Inkscape SVG, because "most export file formats do not support all Inkscape features" (<a href="https://inkscape-manuals.readthedocs.io/en/1.1/export-other-formats.html">Inkscape Beginners' Guide</a>).</li>
+<li>In the file type list, pick <strong>Desktop Cutting Plotter (AutoCAD DXF R14) (*.dxf)</strong>. The R12 option is covered in the next section.</li>
+<li>Name the file and click Save. The R14 options dialog opens.</li>
+<li>Set the options:
+<ul>
+<li><strong>ROBO-Master compatible spline output:</strong> leave it off (it is off by default). Inkscape's own label warns that it "may distort some shapes," because these splines have zero curvature at their end points. A bug report on the extension describes round parts cut in metal that came back with a corner because the option was switched on by accident (<a href="https://gitlab.com/inkscape/extensions/-/issues/225">Inkscape issue 225</a>).</li>
+<li><strong>Use LWPOLYLINE type of line output:</strong> on by default. It writes straight runs as connected polylines instead of separate lines. The same bug report notes that this option doesn't change shapes.</li>
+<li><strong>Flatten Béziers:</strong> off by default. Inkscape explains that "some tools do not support curves in DXF files," and this option exports curves as a series of straight line segments. Turn it on if your CAM or plasma software shows missing or broken curves.</li>
+<li><strong>Use Document unit as base unit:</strong> on by default. Leave it on if your document is set up in millimeters or inches. If you turn it off, the base unit menu lets you choose px, ft, in, mm, cm or m, and one SVG unit becomes one of the chosen unit in the DXF.</li>
+<li><strong>Layer export selection:</strong> export all layers, only visible ones, or layers whose names match the text you enter. This is handy for exporting only the cut layer of a design.</li>
+</ul></li>
+<li>Click OK, then import the new DXF into your machine software and check its size.</li>
+</ol>
+<p>For CNC work, your CAM program then turns the DXF outlines into profile, pocket or V-carve toolpaths. Our <a href="https://makerdownloads.com/blog/free-cnc-files">free CNC files guide</a> covers those next steps.</p>
+
+<h2 id="dxf-r12-vs-r14">Should you choose DXF R12 or R14 in Inkscape?</h2>
+<p>Inkscape offers two DXF exporters, both labeled Desktop Cutting Plotter. The difference is mostly how curves are written:</p>
+<ul>
+<li><strong>R14</strong> writes curves as SPLINE entities unless you turn on Flatten Béziers, and it gives you the unit, layer and encoding options described above.</li>
+<li><strong>R12</strong> has no options dialog. Its code breaks every curve into short straight segments and writes each shape as a POLYLINE, a format that very old programs understand.</li>
+</ul>
+<p>Start with R14. If your software complains about splines or won't open the file, try R14 with Flatten Béziers turned on, then R12. Here is how the common conversion routes compare:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Method</th><th>How curves come out</th><th>Units</th><th>Best for</th></tr></thead>
+<tbody>
+<tr><td>Inkscape, DXF R14</td><td>Splines, or straight segments with Flatten Béziers on</td><td>Document unit by default; px, in, mm and more selectable</td><td>Most laser, CNC and CAD programs</td></tr>
+<tr><td>Inkscape, DXF R12</td><td>Always short straight segments (polylines)</td><td>No options dialog; check the size after import</td><td>Older or picky software that rejects splines</td></tr>
+<tr><td>LightBurn, File &gt; Export</td><td>Depends on LightBurn's export</td><td>Check in the program you import into</td><td>Laser users who already own LightBurn</td></tr>
+<tr><td>Autodesk Fusion, Export DXF from a sketch</td><td>CAD geometry from the sketch</td><td>You choose the unit type in the export dialog</td><td>CNC users who design or edit in Fusion</td></tr>
+<tr><td>Online converter</td><td>Varies by site; usually no options</td><td>Varies; often guessed</td><td>A quick one-off conversion of a file you're allowed to upload</td></tr>
+</tbody>
+</table></div>
+
+<figure><img src="/images/blog/svg-to-dxf-family-tree.jpg" alt="Nine family tree sign designs in red outlines, with tree branches, a house, a bench and the word Family, plus rows of small heart shapes" loading="lazy"><figcaption>Preview: <a href="https://makerdownloads.com/download/family-tree-01">Family Tree 01</a> (free download on MakerDownloads). It ships as SVG, DXF and CDR, so no conversion is needed.</figcaption></figure>
+
+<h2 id="online-svg-to-dxf-converters">Are free online SVG to DXF converters safe to use?</h2>
+<p>Page one of a search for an SVG to DXF converter is mostly free online tools. They work for simple files, but you give up control over the options above, and you send your file to someone else's server. Read each site's retention policy before uploading:</p>
+<ul>
+<li>CloudConvert says files "are kept only for processing and deleted immediately afterwards" (<a href="https://cloudconvert.com/security">CloudConvert security</a>).</li>
+<li>Convertio says input files are deleted right after conversion, while "the output files are deleted after 24 hours" unless you delete them sooner (<a href="https://convertio.co/security">Convertio security</a>).</li>
+<li>Some newer tools say the conversion runs in your browser and nothing is uploaded. Check that claim on the site itself before relying on it.</li>
+</ul>
+<p>Two more cautions. First, many online converters don't tell you which DXF version, unit or curve style they wrote, so check the result just as carefully as one you made yourself. Second, converting a file doesn't change its license. A design you downloaded for personal use stays personal use after it becomes a DXF, and you shouldn't share the converted file if the original terms don't allow it.</p>
+
+<h2 id="how-to-convert-dxf-to-svg">How do you convert DXF to SVG?</h2>
+<p>Going the other way is useful when a design only comes as DXF and you want to edit it in a graphics program, color it for a craft cutter, or combine it with other artwork. In Inkscape, open the DXF with File &gt; Open (or File &gt; Import), set the import options, then save the result as Inkscape SVG.</p>
+<p>The DXF import dialog has a few settings worth understanding, all described in the extension's own help text (<a href="https://gitlab.com/inkscape/extensions/-/blob/master/dxf_input.inx">Inkscape extensions source</a>):</p>
+<ul>
+<li><strong>Method of scaling:</strong> Manual scale, Automatic scaling to size A4, or Read from file. Manual scaling assumes the DXF drawing is in millimeters, automatic scaling fits the drawing to the width of an A4 page (which changes its real size), and Read from file uses the DXF's $MEASUREMENT setting.</li>
+<li><strong>Manual scale factor:</strong> 1.0 by default. If the drawing was made in inches, a factor of 25.4 converts it to the correct size under the millimeter assumption.</li>
+<li><strong>Layers:</strong> the help text notes that layers are preserved only with File &gt; Open, not with Import. Use Open if the designer put cut and engrave lines on separate layers.</li>
+<li><strong>Blocks:</strong> support for DXF blocks is limited. If parts of a CAD drawing are missing, the help suggests exploding blocks in the CAD program first.</li>
+</ul>
+<p>After import, select everything and look at the shapes in outline view (View &gt; Display Mode &gt; Outline). DXF outlines often arrive as many separate segments, so use Path &gt; Combine or join the nodes before you add fills or colors. LightBurn users can skip Inkscape entirely: import the DXF and use File &gt; Export to save it as SVG.</p>
+
+<figure><img src="/images/blog/svg-to-dxf-doll-house.jpg" alt="Flat black outline drawings of doll house panels with tabs, slots, windows, a door and a staircase" loading="lazy"><figcaption>Preview: <a href="https://makerdownloads.com/download/doll-house-2">Doll House 2</a> (free download on MakerDownloads). It comes only as DXF, a good candidate for DXF to SVG conversion if your cutter prefers SVG.</figcaption></figure>
+
+<h2 id="why-is-the-converted-file-the-wrong-size">Why is the converted file the wrong size?</h2>
+<p>Size problems are the most common complaint after a conversion, and they almost always come from units. SVG files use pixels as their basic unit, and the CSS standard fixes 1 inch at 96 pixels, which works out to about 37.8 pixels per centimeter (<a href="https://www.w3.org/TR/css-values-3/">W3C CSS Values</a>). Inkscape's R14 exporter follows the same rule: its help says "96 px = 1 in". DXF coordinates, on the other hand, are just numbers, so the program that opens the DXF has to decide whether 100 means millimeters, inches or something else.</p>
+<p>The size error usually tells you the cause:</p>
+<ul>
+<li><strong>Off by 25.4:</strong> inches read as millimeters, or the reverse. Change the import units in your machine software and import again.</li>
+<li><strong>Off by 96 (or by about 3.78):</strong> pixel values were treated as inches (or as millimeters). Re-export from Inkscape with a real base unit, such as mm, instead of px.</li>
+<li><strong>Off by about 6.7 percent:</strong> the file may be an old Inkscape drawing. Inkscape 0.92 changed its default resolution "from 90dpi to 96dpi, to match the CSS standard," and 96 divided by 90 is about 1.067. Inkscape offers to rescale such "legacy" files when you open them (<a href="https://wiki.inkscape.org/wiki/Release_notes/0.92">Inkscape 0.92 release notes</a>).</li>
+<li><strong>Fits an A4 page:</strong> the DXF was imported into Inkscape with automatic scaling. Import again with manual scaling or Read from file.</li>
+</ul>
+<p>Whatever the cause, fix it by changing units and re-importing rather than by dragging the design to size. Slots and tabs on box joints and slot-together models are drawn for one material thickness, and resizing by eye breaks the fit.</p>
+
+<h2 id="how-to-check-a-converted-file">How do you check a converted file before cutting?</h2>
+<p>A converted file can look perfect on screen and still fail on the machine. Run through this list after every conversion:</p>
+<ol>
+<li><strong>Measure something known.</strong> Compare one dimension, such as a slot width or the overall size, with the designer's notes or your original SVG.</li>
+<li><strong>Look at the outline view.</strong> Check that every shape you expect is there and that no text or images went missing.</li>
+<li><strong>Check that cut shapes are closed.</strong> Fills, pockets and inside cuts need closed outlines. If your software reports open shapes, use its join or auto-close tool.</li>
+<li><strong>Look for doubled lines.</strong> Overlapping copies of the same path make a laser cut twice and burn the edge. Delete duplicates.</li>
+<li><strong>Inspect the curves.</strong> Circles should still be round. A corner on a circle points to the ROBO-Master option; jagged curves point to flattening with too few segments.</li>
+<li><strong>Cut a small test.</strong> Try one part on scrap before you commit a full sheet.</li>
+</ol>
+<p>Safety still applies once the file is ready. Never laser-cut PVC or vinyl: Carnegie Mellon's laser cutter guideline lists PVC emissions as "HCl, possible phosgene, benzene, trace dioxins/furans and PCBs," says laser cutters may only be used in well-ventilated areas, and requires that they be "always attended when operating" (<a href="https://www.cmu.edu/ehs/Guidelines/ehs-guideline-laser-cutter-safety-v.11.pdf">Carnegie Mellon EHS</a>). On a CNC router, wear eye and hearing protection and use dust collection.</p>
+
+<h2 id="free-files-in-svg-and-dxf">Where can you find free cut files that already include SVG and DXF?</h2>
+<p>The easiest conversion is the one you don't have to do. Many designs in the <a href="https://makerdownloads.com/category/laser-cut-craft">Laser Cut &amp; Craft collection</a> on MakerDownloads come with both formats. Each item page lists its formats and lets you download just the ones you need:</p>
+<ul>
+<li><a href="https://makerdownloads.com/download/laser-cut-3d-mandala-flower-set-1">Laser Cut 3D Mandala Flower Set 1</a>: 32 files in EPS, SVG, PNG and DXF.</li>
+<li><a href="https://makerdownloads.com/download/family-tree-01">Family Tree 01</a> and <a href="https://makerdownloads.com/download/birth-announcement-01">Birth Announcement 01</a>: 30 files each in SVG, DXF and CDR.</li>
+<li><a href="https://makerdownloads.com/download/celtic-trees">Celtic Trees</a>: 255 files in SVG, EPS, AI and DXF.</li>
+<li><a href="https://makerdownloads.com/download/dream-catcher-4">Dream Catcher 4</a> and <a href="https://makerdownloads.com/download/doll-house-2">Doll House 2</a>: DXF only, ready for CAM software or a DXF to SVG conversion.</li>
+<li><a href="https://makerdownloads.com/download/multilayer-mandala-laser-cut-file">Multilayer Mandala Laser Cut File</a> and <a href="https://makerdownloads.com/download/multilayer-laser-cut-letters">Multilayer Laser Cut Letters</a>: SVG with EPS and AI, ready for an SVG to DXF conversion.</li>
+</ul>
+<p>For more layered designs, browse the <a href="https://makerdownloads.com/category/mandala-patterns">Mandala Patterns category</a>, and see our <a href="https://makerdownloads.com/blog/free-laser-cut-files">free laser cut files guide</a> for tips on preparing them. For carved 3D reliefs instead of flat cuts, the <a href="https://makerdownloads.com/category/cnc-models">CNC Models category</a> uses STL files, which don't need this conversion at all. New uploads appear on the <a href="https://makerdownloads.com/latest">latest downloads</a> page.</p>
+<p>A note on licenses: files on MakerDownloads are offered for personal use unless an item page says otherwise, and each design keeps its own terms in whatever format you convert it to. Check them before you make anything to sell. If a file uses a Creative Commons license, <a href="https://creativecommons.org/cc-licenses/">Creative Commons explains what each license allows</a>.</p>
