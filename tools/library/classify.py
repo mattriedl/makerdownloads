@@ -243,8 +243,8 @@ TRADEMARKS = ["warhammer", "40k", "eldar", "aeldari", "space marines?", "sisters
 HOLD_PATHS = ["TableTopMinis/MINI (236)", "TableTopMinis/+Tabletop & Miniatures/Herasy Labs 37",
               "TshirtDesigns/200 000/1/1/800 Characters"]  # 800 Characters: Disney, Warner, Garfield, Smurfs ...
 
-THREE_D = ["stl", "obj", "3mf", "lys", "ctb", "chitubox", "blend", "fbx", "ztl", "step", "stp", "gcode"]
-DESIGN = ["svg", "png", "eps", "ai", "pdf", "psd", "dxf", "cdr", "jpg", "jpeg", "tif", "tiff", "webp"]
+THREE_D = ["stl", "obj", "3mf", "lys", "ctb", "chitubox", "cbddlp", "blend", "fbx", "ztl", "step", "stp", "gcode"]
+DESIGN = ["svg", "png", "eps", "ai", "pdf", "psd", "dxf", "dwg", "cdr", "jpg", "jpeg", "tif", "tiff", "webp"]
 ARCHIVE = ["rar", "7z", "zip"]
 IGNORE = {"txt", "url", "html", "htm", "db", "ini", "nfo", "ds_store", "jfif", "gif", "doc", "docx", "rtf", "lnk",
           "md", "json", "xml", "log", "torrent", "exe", "bat"}
@@ -265,7 +265,9 @@ def formats_for(row, category):
     # the "All files" button already includes them.
     if not main and any(re.fullmatch(r"\d{3}", e) for e in counts):
         main = ["7z"]
-    return main[:4], counts
+    # Every format the pack holds is listed and gets its own button (no cap: a cap of four hid
+    # DXF, DWG and CDR on laser-cut packs that ship six or seven formats).
+    return main, counts
 
 
 VARIANT_WORDS = {"supported", "unsupported", "presupported", "pre", "pre-supported", "laser", "router", "cnc",

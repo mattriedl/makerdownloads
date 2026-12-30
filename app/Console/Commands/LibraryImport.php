@@ -42,10 +42,10 @@ class LibraryImport extends Command
     protected $description = 'Create draft items from the classified download library (makerdownloads.com)';
 
     /** Shown on buttons and in tags. */
-    private const FORMAT_NAMES = [
+    public const FORMAT_NAMES = [
         'stl' => 'STL', 'obj' => 'OBJ', '3mf' => '3MF', 'lys' => 'Lychee', 'ctb' => 'CTB', 'chitubox' => 'Chitubox',
         'blend' => 'Blender', 'fbx' => 'FBX', 'svg' => 'SVG', 'png' => 'PNG', 'eps' => 'EPS', 'ai' => 'AI',
-        'pdf' => 'PDF', 'psd' => 'PSD', 'dxf' => 'DXF', 'cdr' => 'CDR', 'jpg' => 'JPG', 'jpeg' => 'JPG',
+        'pdf' => 'PDF', 'psd' => 'PSD', 'dxf' => 'DXF', 'dwg' => 'DWG', 'cdr' => 'CDR', 'cbddlp' => 'CBDDLP', 'jpg' => 'JPG', 'jpeg' => 'JPG',
         'tif' => 'TIFF', 'tiff' => 'TIFF', 'webp' => 'WebP', 'rar' => 'RAR', '7z' => '7Z', 'zip' => 'ZIP',
     ];
 
@@ -335,7 +335,7 @@ class LibraryImport extends Command
             'slug' => $title !== $item->title ? Str::slug($title) : $item->slug,
             'short_description' => Str::limit($short, 300, '…'),
             'description' => $html,
-            'file_type' => Str::limit(implode(', ', $formatNames), 50, ''),
+            'file_type' => self::fileType($formatNames),
             'seo_title' => $this->seoTitle($row, $formatNames),
             'seo_description' => $this->seoDescription($row, $formatNames),
         ]);
@@ -355,7 +355,7 @@ class LibraryImport extends Command
             'short_description' => Str::limit($short, 300, '…'),
             'description' => $html,
             'file_size' => $size,
-            'file_type' => Str::limit(implode(', ', $formatNames), 50, ''),
+            'file_type' => self::fileType($formatNames),
             ...$this->publishState(),
             'seo_title' => $this->seoTitle($row, $formatNames),
             'seo_description' => $this->seoDescription($row, $formatNames),
@@ -527,6 +527,21 @@ class LibraryImport extends Command
         };
 
         return \App\Support\SeoText::fit($text, (string) setting('site_name', 'our site'));
+    }
+
+    /** "SVG, EPS, AI …" in the 50-character column, cut only between whole format names. */
+    public static function fileType(array $names): string
+    {
+        $out = '';
+        foreach ($names as $name) {
+            $next = $out === '' ? $name : $out.', '.$name;
+            if (mb_strlen($next) > 50) {
+                break;
+            }
+            $out = $next;
+        }
+
+        return $out;
     }
 
     private static function humanSize(float $bytes): string
