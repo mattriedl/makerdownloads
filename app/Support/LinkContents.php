@@ -83,6 +83,39 @@ class LinkContents
     {
         $ext = strtolower(pathinfo((string) ($link->file_path ?: parse_url((string) $link->url, PHP_URL_PATH)), PATHINFO_EXTENSION));
 
+        // A zip we host: read its list of files, so the option can say what is inside.
+        if ($link->type === ItemLink::TYPE_HOSTED && $ext === 'zip') {
+            $inside = Cache::remember('link_contents_'.$link->id.'_'.$link->updated_at?->timestamp, now()->addDay(), function () use ($link) {
+                $path = \Illuminate\Support\Facades\Storage::disk('local')->path((string) $link->file_path);
+                $zip = new \ZipArchive;
+                if (! is_file($path) || $zip->open($path, \ZipArchive::RDONLY) !== true) {
+                    return null;
+                }
+                $byType = [];
+                for ($i = 0; $i < $zip->numFiles; $i++) {
+                    $name = (string) $zip->getNameIndex($i);
+                    if (! str_ends_with($name, '/')) {
+                        $e = strtolower(pathinfo($name, PATHINFO_EXTENSION)) ?: 'other';
+                        $byType[$e] = ($byType[$e] ?? 0) + 1;
+                    }
+                }
+                $zip->close();
+
+                return $byType;
+            });
+            if ($inside) {
+                return [
+                    'delivery' => 'zip',
+                    'delivered_as' => '.zip',
+                    'files' => array_sum($inside),
+                    'by_type' => $inside,
+                    'packed' => array_values(array_intersect(array_keys($inside), self::PACKED)),
+                    'previews' => 0,
+                    'summary' => self::describe($inside),
+                ];
+            }
+        }
+
         return [
             'delivery' => $link->isExternal() ? 'external' : 'file',
             'delivered_as' => $ext ? '.'.$ext : '',

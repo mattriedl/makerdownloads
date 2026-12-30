@@ -1,0 +1,49 @@
+{
+ "pack": "test",
+ "items": [
+  {
+   "no": 1,
+   "title": "Tiger Face T-Shirt Design",
+   "slug": "tiger-face-t-shirt-design",
+   "subcategory": "Animals & Pets",
+   "intro": "A tiger stares straight out from this design. Bold orange fur, black stripes and bright green eyes stand out against the dark shirt.",
+   "shirt": "black",
+   "best_on": "black shirts, as shown",
+   "width_in": 12,
+   "height_in": 12.3,
+   "scan_dpi": null,
+   "has_svg": true,
+   "artist": "Anonymous",
+   "source_title": "Tiger",
+   "source_site": "Openclipart",
+   "source_url": "https://openclipart.org/detail/13252/tiger",
+   "zip_bytes": 2135869,
+   "publish_now": true,
+   "png": "001_01-036_tiger.png",
+   "svg": "001_01-036_tiger.svg",
+   "mockup": "001_01-036_tiger_black.jpg"
+  },
+  {
+   "no": 98,
+   "title": "Durer Rhinoceros T-Shirt Design",
+   "slug": "durer-rhinoceros-t-shirt-design",
+   "subcategory": "Vintage & Retro",
+   "intro": "A famous armored-looking rhino with the word RHINOCERVS above it. A reproduction of \"The Rhinoceros\" by Albrecht Durer. Prints as a rectangle.",
+   "shirt": "heather gray",
+   "best_on": "heather gray shirts, as shown",
+   "width_in": 12,
+   "height_in": 9.5,
+   "scan_dpi": 269,
+   "has_svg": false,
+   "artist": "Albrecht Dürer (German, 1471–1528)",
+   "source_title": "The Rhinoceros",
+   "source_site": "The Cleveland Museum of Art",
+   "source_url": "https://clevelandart.org/art/1993.9",
+   "zip_bytes": 22168942,
+   "publish_now": false,
+   "png": "098_11-094_the-rhinoceros.png",
+   "svg": null,
+   "mockup": "098_11-094_the-rhinoceros_heather-grey.jpg"
+  }
+ ]
+}

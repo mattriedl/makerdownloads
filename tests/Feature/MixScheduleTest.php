@@ -47,4 +47,26 @@ class MixScheduleTest extends TestCase
         $this->assertSame('Beds 19', end($beds));
         $this->assertCount(60, $items);
     }
+
+    public function test_equal_splits_each_day_between_categories_with_items_left(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-13 06:00', 'America/Los_Angeles'));
+        $t = now()->addDay();
+        foreach ([['CNC', 40], ['Shirts', 9], ['Minis', 30]] as [$name, $n]) {
+            $cat = Category::create(['name' => $name]);
+            for ($i = 0; $i < $n; $i++) {
+                Item::create(['category_id' => $cat->id, 'title' => "{$name} {$i}", 'status' => 'scheduled', 'published_at' => $t = $t->addMinutes(10)]);
+            }
+        }
+
+        $this->artisan('content:mix-schedule', ['--per-day' => 9, '--equal' => true])->assertSuccessful();
+
+        $days = Item::with('category')->orderBy('published_at')->get()
+            ->groupBy(fn ($i) => $i->published_at->setTimezone('America/Los_Angeles')->toDateString())->values();
+        // 3 a day each while all three have items; Shirts run out after 3 days and the others share its slots
+        foreach ([0, 1, 2] as $d) {
+            $this->assertSame(['CNC' => 3, 'Minis' => 3, 'Shirts' => 3], $days[$d]->countBy(fn ($i) => $i->category->name)->sortKeys()->all());
+        }
+        $this->assertSame(['CNC' => 5, 'Minis' => 4], $days[3]->countBy(fn ($i) => $i->category->name)->sortKeys()->all());
+    }
 }

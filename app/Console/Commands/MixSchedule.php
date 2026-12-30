@@ -13,12 +13,14 @@ use Illuminate\Console\Command;
  * category (sub-categories alternate inside a category), unused quota goes to the categories with
  * the most items waiting, and the day's items are interleaved and spread evenly over the release
  * window. Items keep their order inside a category. Today only gets what is left of its allowance.
+ * With --equal, each day is split evenly between the categories that still have items waiting.
  */
 class MixSchedule extends Command
 {
     protected $signature = 'content:mix-schedule
         {--per-day=25 : Releases per day}
         {--quota= : Per top category, e.g. "CNC Models=10,T-Shirt Designs=5" (others share the rest)}
+        {--equal : Split each day equally between the top categories that have items waiting}
         {--hours=7-21 : Daily release window (local hours)}
         {--tz=America/Los_Angeles : Time zone of the window}
         {--dry-run : Show the plan without saving}';
@@ -78,7 +80,14 @@ class MixSchedule extends Command
                 }
             }
 
-            $picked = $this->pickDay($queues, $quota, $slots);
+            $dayQuota = $quota;
+            if ($this->option('equal')) {
+                // Equal shares for every category with items left; spare slots go to whoever has most waiting.
+                $waiting = array_keys(array_filter($queues, 'count'));
+                $share = $waiting ? intdiv($slots, count($waiting)) : 0;
+                $dayQuota = array_fill_keys($waiting, $share) + $quota;
+            }
+            $picked = $this->pickDay($queues, $dayQuota, $slots);
             $gap = $start->diffInSeconds($windowEnd) / max(1, count($picked));
             foreach ($picked as $i => $id) {
                 $plan[$id] = $start->addSeconds((int) round($gap * $i))->setSecond(0);
