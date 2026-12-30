@@ -70,6 +70,13 @@ return [
             'path' => env('MAIL_SENDMAIL_PATH', '/usr/sbin/sendmail -bs -i'),
         ],
 
+        // Cloudflare Email Sending over HTTPS (App\Mail\Transport\CloudflareApiTransport).
+        'cloudflare' => [
+            'transport' => 'cloudflare',
+            'account_id' => env('CLOUDFLARE_EMAIL_ACCOUNT_ID'),
+            'token' => env('CLOUDFLARE_EMAIL_TOKEN'),
+        ],
+
         'log' => [
             'transport' => 'log',
             'channel' => env('MAIL_LOG_CHANNEL'),

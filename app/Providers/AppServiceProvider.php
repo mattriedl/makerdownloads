@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Mail\Transport\CloudflareApiTransport;
 use App\Support\AdTracker;
 use App\Support\Notifier;
 use App\Support\Settings;
@@ -9,6 +10,7 @@ use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
@@ -29,6 +31,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Model::preventLazyLoading(! $this->app->isProduction());
+
+        Mail::extend('cloudflare', fn (array $config) => new CloudflareApiTransport(
+            (string) ($config['account_id'] ?? ''), (string) ($config['token'] ?? '')));
 
         // Remember when and from where people last signed in (shown in Admin → Users).
         Event::listen(Login::class, function (Login $event) {
