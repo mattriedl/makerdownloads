@@ -1,9 +1,9 @@
 {{--
-    "Report a problem" form, opened by any element with data-open-dialog="report".
+    "Report a problem" form, opened by any element with data-open-dialog="report-dialog".
     On a download page pass $link so the report names the exact mirror that failed.
 --}}
 @php($reportLink = $link ?? null)
-<dialog id="report" class="m-auto w-[min(32rem,calc(100%-2rem))] rounded-[var(--r-panel)] border border-rule bg-surface p-0 text-ink backdrop:bg-black/60">
+<dialog id="report-dialog" class="m-auto w-[min(32rem,calc(100%-2rem))] rounded-[var(--r-panel)] border border-rule bg-surface p-0 text-ink backdrop:bg-black/60">
     <form method="post" action="{{ route('items.report', $item) }}" class="space-y-4 p-5">
         @csrf
         @if ($reportLink)
@@ -54,5 +54,5 @@
     </form>
 </dialog>
 @if ($errors->any())
-    <script>document.addEventListener('DOMContentLoaded', () => document.getElementById('report')?.showModal());</script>
+    <script>document.addEventListener('DOMContentLoaded', () => document.getElementById('report-dialog')?.showModal());</script>
 @endif

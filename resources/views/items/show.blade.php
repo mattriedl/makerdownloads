@@ -155,7 +155,7 @@
                         @endforeach
                     </ul>
                 @endif
-                <button type="button" data-open-dialog="report" class="mt-4 flex items-center gap-1.5 text-sm text-muted hover:text-ink" id="report">
+                <button type="button" data-open-dialog="report-dialog" class="mt-4 flex items-center gap-1.5 text-sm text-muted hover:text-ink" id="report">
                     <x-ui-icon name="flag" class="size-4"/> Report a problem
                 </button>
             </aside>

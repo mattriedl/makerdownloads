@@ -151,6 +151,20 @@ class LinksAndFilesTest extends TestCase
         Mail::assertQueued(TemplateMail::class, fn ($m) => str_contains($m->renderedSubject, 'Contact form: (no subject)'));
     }
 
+    public function test_report_button_opens_the_report_dialog(): void
+    {
+        $html = $this->get("/download/{$this->item->slug}")->assertOk()->getContent();
+
+        // The button's own id ("report", the anchor after sending) must not be the dialog's id,
+        // or getElementById finds the button and the dialog never opens.
+        preg_match_all('/data-open-dialog="([^"]+)"/', $html, $openers);
+        $this->assertNotEmpty($openers[1]);
+        foreach (array_unique($openers[1]) as $id) {
+            $this->assertSame(1, substr_count($html, 'id="'.$id.'"'), "id \"{$id}\" must be unique");
+            $this->assertMatchesRegularExpression('/<dialog id="'.preg_quote($id, '/').'"/', $html);
+        }
+    }
+
     private function fakeScanner(?array $result): void
     {
         $this->app->instance(VirusScanner::class, new class($result) extends VirusScanner
