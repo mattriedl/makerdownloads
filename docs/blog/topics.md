@@ -22,6 +22,7 @@ bottom of the backlog with volume and KD.
 | 2026-12-24 | how-to-smooth-3d-prints | how to smooth 3d prints (1000 / 0) | filler primer for 3d prints (1000/0), sanding 3d prints (720/0), how to make 3d prints smooth (720/0), how to sand 3d prints (480/0), how to smooth pla prints (390/0), 3d printing layer lines (260/0), vapor smoothing 3d prints (260/0), acetone smoothing (170/6), how to smooth petg prints (110/0) |
 | 2026-12-27 | what-is-a-dxf-file | what is a dxf file (3600 / 13) | dxf file (8100/22), how to open a dxf file (880/9), dxf file format (720/10), dxf vs dwg (720/0), dxf files for laser cutting (210/7), what program opens dxf files (110/25), dxf vs svg (90/0), what does dxf stand for (90/4) |
 | 2026-12-28 | svg-to-dxf | svg to dxf (1900 / 0) | dxf to svg (880/0), svg to dxf converter (590/0), convert svg to dxf (480/0), convert dxf to svg (260/0), inkscape export dxf (90/0), svg to dxf converter free (90/0), how to convert svg to dxf (50/0), svg to dxf inkscape (20/0) |
+| 2026-12-30 | pla-vs-abs | pla vs abs (3600 / 3) | abs vs pla (3600/3), petg vs abs (3600/9), abs vs asa (1900/0), petg vs pla vs abs (1300/9), abs print temperature (880/0), abs heat resistance (390/0), is abs stronger than pla (320/6), is abs toxic to print (90/4), does abs need an enclosure (30/0) |
 
 ## Backlog (highest opportunity first)
 
@@ -44,7 +45,6 @@ Check https://makerdownloads.com/categories and /search?q=<term> before choosing
 | 18 | STL vs OBJ: which 3D file should you use? | stl vs obj (210 / 0) | binary vs ascii stl (70/5) | Guides & How-Tos | Researched 2026-12-17. Small; consider a refresh section in 3mf-vs-stl instead. |
 | 20 | Is PLA food safe? | is pla food safe (4400 / 0) | food safe filament (1900/3) | 3D Printing | Researched 2026-12-20. Cite FDA and filament makers. Needs library fit. |
 | 21 | Best filament for miniatures | best filament for miniatures (210 / 0) | what filament should i use (210/13), strongest 3d printer filament (2400/5) | Tabletop Miniatures | Researched 2026-12-20. Strong library fit. |
-| 23 | PETG vs ABS / PLA vs ABS | petg vs abs (3600 / 9) | pla vs abs (3600/3), petg vs pla vs abs (1300/9) | 3D Printing | Researched 2026-12-21. Follow-up to pla-vs-petg; link it. |
 | 24 | Is PETG food safe? | is petg food safe (2400 / 0) | is pla food safe (4400/0), food safe filament (1900/3) | 3D Printing | Researched 2026-12-21. Could merge with #20 into one food-safe filament article. Cite FDA + makers. |
 | 25 | PETG print settings | petg print settings (480 / 0) | pla vs petg vs tpu (140/0) | 3D Printing | Researched 2026-12-21. Check overlap with pla-vs-petg first; maybe a refresh section instead. |
 | 26 | What is a 3MF file? (standalone) | 3mf file (3600 / 9) | 3mf file format (320/18) | Guides & How-Tos | Researched 2026-12-22. Mostly covered by 3mf-vs-stl ("what is a 3mf file" is a secondary there); only write if that post doesn't rank, else refresh it. |
@@ -54,6 +54,8 @@ Check https://makerdownloads.com/categories and /search?q=<term> before choosing
 | 31 | How to paint 3D prints (PLA terrain, props) | how to paint 3d prints (880 / 0) | best primer for 3d prints (260/0) | 3D Printing | Researched 2026-12-24. Follow-up to how-to-smooth-3d-prints and how-to-paint-miniatures; check overlap with the miniatures post first. |
 | 34 | How to convert PNG/JPG to DXF (tracing for laser/CNC) | png to dxf (1900 / 0) | stl to dxf (320/0) | CNC & Laser | Researched 2026-12-27. Tracing workflow (Inkscape Trace Bitmap); overlaps row 10 (png to stl), keep intents separate. |
 | 35 | Free DXF viewers | dxf viewer (4400 / 23) | dxf file free (880/14) | Guides & How-Tos | Researched 2026-12-27. Transactional (viewer tools rank); partly covered by what-is-a-dxf-file "how to open" section, consider a refresh instead. |
+| 36 | ABS filament: settings, enclosure and drying | abs filament (8100 / 15) | acetone smoothing abs (480/4), pla vs abs strength (140/9) | 3D Printing | Researched 2026-12-30. Transactional intent per OpenSEO; partly covered by pla-vs-abs, consider a refresh instead. |
+| 37 | How to convert JPG/PNG to DXF | jpg to dxf (1000 / 0) | inkscape trace bitmap (590/1), image to dxf (480/17), convert png to dxf (320/0) | CNC & Laser | Researched 2026-12-30. Pair with row 34 (png to dxf 1900/0) as one article. |
 
 Do not target (seen in research): anything with weapon terms (glock, ghost gun, auto sear, frt),
 brand/character terms (warhammer, pokemon, disney, star wars, hello kitty, grinch, bluey),

@@ -687,5 +687,61 @@
         "answer": "No. A design keeps its original terms in any format. If it was offered for personal use, the converted DXF or SVG is still for personal use, so check each file's terms before selling or sharing."
       }
     ]
+  },
+  {
+    "slug": "pla-vs-abs",
+    "title": "PLA vs ABS: Strength, Heat, Fumes and Which to Print",
+    "seo_title": "PLA vs ABS: Strength, Heat Resistance, Fumes and Settings",
+    "description": "PLA vs ABS compared with same-brand data-sheet numbers: strength, impact, heat resistance, print settings, enclosures, fumes, and how PETG and ASA fit in.",
+    "excerpt": "PLA vs ABS side by side: what makers' data sheets say about strength, impact and heat, the settings and enclosure ABS needs, NIOSH's ventilation advice, and which plastic suits minis and terrain.",
+    "category": "3D Printing",
+    "date": "2026-12-30",
+    "keywords": [
+      "pla vs abs",
+      "abs vs pla",
+      "petg vs abs",
+      "petg vs pla vs abs",
+      "is abs stronger than pla",
+      "abs print temperature",
+      "abs heat resistance",
+      "does abs need an enclosure",
+      "is abs toxic to print",
+      "abs vs asa"
+    ],
+    "hero": {
+      "file": "pla-vs-abs-hero.jpg",
+      "alt": "Spools of red, yellow, white, blue, green, black and natural 3D printer filament lined up on a metal cart in a makerspace",
+      "credit": "Photo: Kalle / Wikimedia Commons, CC BY-SA 2.0"
+    },
+    "faq": [
+      {
+        "question": "Is ABS stronger than PLA?",
+        "answer": "It depends on the kind of strength. In Polymaker's same-brand tests, PLA has higher tensile strength and stiffness, while ABS absorbs more than five times as much energy in a notched impact test and stretches much further before breaking. ABS is tougher; PLA is stiffer."
+      },
+      {
+        "question": "What temperature does ABS print at?",
+        "answer": "Makers' recommendations are roughly 240-280 °C for the nozzle and 90-110 °C for the bed. Prusa suggests 255 °C and 100 °C, and Polymaker lists 245-265 °C and 90-100 °C for its PolyLite ABS. Use the range on your own spool."
+      },
+      {
+        "question": "Can I print ABS without an enclosure?",
+        "answer": "Small parts sometimes work, but Prusa, Bambu Lab and Polymaker all recommend an enclosure for ABS because drafts and cool air make it warp and crack between layers. Without one, Prusa suggests using a draft shield and avoiding drafts around the printer."
+      },
+      {
+        "question": "Are ABS fumes dangerous?",
+        "answer": "ABS gives off more ultrafine particles than PLA, according to NIOSH, and Prusa names styrene as the fume of concern. Print it in a well-ventilated room, ideally with an enclosure that exhausts outdoors or through a HEPA filter, and don't sit next to the printer for hours."
+      },
+      {
+        "question": "Is PLA or ABS better for miniatures?",
+        "answer": "PLA is usually better for miniatures and terrain on a filament printer: it is stiff, holds detail and prints without an enclosure. ABS makes more sense for gaming gear that gets dropped, carried around or left somewhere hot."
+      },
+      {
+        "question": "Is PETG better than ABS?",
+        "answer": "PETG is easier to print and does not need an enclosure, and in Polymaker's tests it has higher tensile strength than ABS. ABS still wins on heat resistance, impact strength and acetone smoothing."
+      },
+      {
+        "question": "Does acetone dissolve PLA?",
+        "answer": "Acetone does not smooth PLA the way it smooths ABS. Prusa's acetone tests on PLA were unsuccessful, so PLA is usually sanded and primed instead."
+      }
+    ]
   }
 ]

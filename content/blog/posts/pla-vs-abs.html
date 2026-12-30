@@ -1,0 +1,145 @@
+<p>When you compare <strong>PLA vs ABS</strong>, the honest answer is that each one wins at different things. PLA is stiffer, stronger in a straight pull and far easier to print. ABS survives knocks and heat much better, but it warps, needs an enclosure and gives off fumes you should vent. Below are the numbers from one maker's data sheets, the settings each plastic needs, how PETG and ASA fit in, and which to load for miniatures, terrain and gaming gear.</p>
+
+<aside class="quick-answer"><p><strong>Quick answer:</strong> Print PLA for miniatures, display terrain, prototypes and anything that stays indoors and out of the heat. Choose ABS (or ASA) when a part must take drops, survive temperatures near 100 °C or be smoothed with acetone, and only if your printer is enclosed and the room is well ventilated. If you want something tougher than PLA without the fumes and warping, try PETG first.</p></aside>
+
+<h2 id="pla-vs-abs-differences">PLA vs ABS: what is the difference?</h2>
+<p>Both are thermoplastics sold on spools for filament (FDM) printers, but they come from different families and behave very differently in the machine.</p>
+<ul>
+<li><strong>PLA</strong> (polylactic acid) is made from plant starch. Prusa's <a href="https://help.prusa3d.com/article/pla_2062">PLA material guide</a> says it melts at around 175 °C, "gets soft and deforms at temperatures over 60 °C," and is "brittle and inflexible": it "breaks along layers or into shards upon impact."</li>
+<li><strong>ABS</strong> (acrylonitrile butadiene styrene) is the plastic used in LEGO bricks, car parts and phone parts, according to Prusa's <a href="https://help.prusa3d.com/article/abs_2058">ABS material guide</a>. Prusa praises its "high tenacity" and "good high-temperature resistance," and lists its main drawbacks as significant warping, the need for an enclosure and "potentially dangerous fumes (styrene)."</li>
+</ul>
+<p>So the trade is simple to describe: PLA gives you an easy print and a rigid, detailed part; ABS gives you a tougher, heat-resistant part in exchange for more setup, more failed first layers and more attention to ventilation.</p>
+
+<figure><img src="/images/blog/pla-vs-abs-printer-farm.jpg" alt="Seven open-frame 3D printers on white shelves in a hackerspace, with filament stored in labeled plastic boxes on the top shelf" loading="lazy"><figcaption>Open-frame printers like these handle PLA well; ABS makers recommend an enclosed printer. Photo: Majabojarska / Wikimedia Commons, CC BY 4.0</figcaption></figure>
+
+<h2 id="is-abs-stronger-than-pla">Is ABS stronger than PLA?</h2>
+<p>Page one of Google can't agree on this. Some articles say ABS is stronger; others say PLA has the higher tensile strength. Both are right, because "strong" means several different things. The fairest way to settle it is to compare filaments from the same maker, tested the same way. Polymaker publishes ISO test results for its basic <a href="https://wiki.polymaker.com/polymaker-products/more-about-our-products/documents/technical-data-sheets/pla/polylite-tm-pla">PolyLite PLA</a>, <a href="https://wiki.polymaker.com/polymaker-products/more-about-our-products/documents/technical-data-sheets/abs-asa/polylite-tm-abs">PolyLite ABS</a> and <a href="https://wiki.polymaker.com/polymaker-products/more-about-our-products/documents/technical-data-sheets/petg-pet/polylite-tm-petg">PolyLite PETG</a> on its wiki:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Property (test)</th><th>PolyLite PLA</th><th>PolyLite ABS</th><th>PolyLite PETG</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td>Tensile strength along layers, X-Y (ISO 527)</td><td>52.3 MPa</td><td>33.4 MPa</td><td>50.8 MPa</td><td>PLA resists a straight pull best</td></tr>
+<tr><td>Tensile strength across layers, Z (ISO 527)</td><td>40.5 MPa</td><td>29.7 MPa</td><td>42.8 MPa</td><td>ABS layers part at a lower load</td></tr>
+<tr><td>Elongation at break, X-Y</td><td>6.3%</td><td>17.9%</td><td>8.4%</td><td>ABS stretches much further before it snaps</td></tr>
+<tr><td>Bending (flexural) modulus, X-Y (ISO 178)</td><td>3,231 MPa</td><td>2,127 MPa</td><td>1,899 MPa</td><td>PLA is the stiffest of the three</td></tr>
+<tr><td>Notched Charpy impact, X-Y (ISO 179)</td><td>3.3 kJ/m²</td><td>18.0 kJ/m²</td><td>2.6 kJ/m²</td><td>ABS absorbs more than five times PLA's impact</td></tr>
+<tr><td>Heat deflection at 0.45 MPa (ISO 75)</td><td>60 °C</td><td>100 °C</td><td>78 °C</td><td>ABS holds its shape about 40 °C hotter than PLA</td></tr>
+<tr><td>Density (ISO 1183)</td><td>1.17 g/cm³</td><td>1.12 g/cm³</td><td>1.25 g/cm³</td><td>A 1 kg spool of ABS is about 4% longer than PLA</td></tr>
+</tbody>
+</table></div>
+
+<p>Read that way, the argument disappears:</p>
+<ul>
+<li><strong>PLA is stronger and stiffer</strong> if you pull on a part or load it like a shelf bracket. That rigidity also helps thin details, like spears and swords on minis, keep their shape.</li>
+<li><strong>ABS is tougher.</strong> It bends and stretches before it breaks and absorbs far more energy in an impact test. A dropped ABS part is more likely to survive; a dropped PLA part is more likely to crack or shatter.</li>
+<li><strong>ABS handles heat far better</strong>: about 40 °C more in Polymaker's tests.</li>
+</ul>
+<p>Polymaker notes that these are typical values for reference and comparison, not design data, and that real parts vary with print settings. Other brands will test differently, so compare data sheets within one brand rather than mixing numbers from different makers.</p>
+
+<h2 id="abs-heat-resistance">How much heat can ABS take compared with PLA?</h2>
+<p>This is the biggest practical gap between the two.</p>
+<ul>
+<li><strong>PLA:</strong> Prusa says it softens and deforms above 60 °C, and Bambu Lab's <a href="https://wiki.bambulab.com/en/general/filament-guide-material-table">filament material table</a> advises against using PLA where the environment is about 50 °C or higher. Polymaker's PLA sheet gives a heat deflection temperature of 60 °C and a glass transition of 61 °C.</li>
+<li><strong>ABS:</strong> Polymaker's ABS sheet lists a heat deflection temperature of 100 °C at 0.45 MPa (98 °C at 1.8 MPa), a glass transition of 101 °C and a Vicat softening point of 104 °C.</li>
+</ul>
+<p>In everyday terms, a PLA part on a sunny windowsill, near a heater or in a parked car can sag. An ABS part in the same spot will usually hold its shape. That is why ABS is a common choice for parts near motors, lamps and anything that runs warm. PETG sits between the two, at 78 °C on Polymaker's sheet.</p>
+
+<h2 id="abs-print-temperature">What temperature do you print PLA and ABS at?</h2>
+<p>ABS needs a much hotter nozzle and bed, and the fan stays mostly off. Here is what three makers recommend, in their own words and ranges:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Source</th><th>PLA nozzle</th><th>PLA bed</th><th>ABS nozzle</th><th>ABS bed</th></tr></thead>
+<tbody>
+<tr><td>Prusa material guides</td><td>215 °C first layer, 210 °C after</td><td>60 °C</td><td>255 °C</td><td>100 °C (80-110 °C)</td></tr>
+<tr><td>Bambu Lab material table</td><td>190-240 °C</td><td>45-65 °C (PEI)</td><td>240-280 °C</td><td>90-100 °C</td></tr>
+<tr><td>Polymaker PolyLite data sheets</td><td>190-230 °C</td><td>25-60 °C</td><td>245-265 °C</td><td>90-100 °C</td></tr>
+</tbody>
+</table></div>
+
+<p>A few more settings matter as much as the temperatures:</p>
+<ul>
+<li><strong>Cooling fan:</strong> Polymaker lists the fan as ON for PLA and OFF for ABS. Strong cooling on ABS makes layers shrink unevenly and split.</li>
+<li><strong>Build surface:</strong> Prusa recommends a smooth or powder-coated PEI sheet with a glue stick for ABS. Polymaker suggests a PC or textured PEI plate, with glue when needed.</li>
+<li><strong>First layer:</strong> because ABS pulls up at the corners, a brim helps a lot. Our guide to <a href="https://makerdownloads.com/blog/brim-skirt-raft-3d-printing">brims, skirts and rafts</a> explains when to use each.</li>
+</ul>
+<p>Start with the range printed on your own spool, then fine-tune with a temperature tower. Brands and colors vary, and the label beats any general chart.</p>
+
+<h2 id="does-abs-need-an-enclosure">Does ABS need an enclosure?</h2>
+<p>For anything bigger than a small part, yes. All three makers say so:</p>
+<ul>
+<li>Prusa's ABS guide says "the printer should be inside an enclosure with a higher ambient temperature" and lists "requires printer enclosure" as a con. Without one, it suggests turning on the draft shield in PrusaSlicer's skirt and brim settings. It also warns against creating a draft around the print.</li>
+<li>Bambu Lab rates open-frame printers "not recommended" for ABS and enclosed printers "recommended," because ABS needs a higher bed and chamber temperature to limit warping.</li>
+<li>Polymaker's ABS sheet says an enclosure is "needed." Its PLA sheet says "not needed."</li>
+</ul>
+<p>The enclosure is there to keep the air around the part warm and still. ABS shrinks as it cools, so a cold draft on one side of a tall print pulls the corners off the bed or opens cracks between layers. Prusa also notes that ABS parts shrink slightly after cooling, so print a test piece before you print anything that has to fit something else.</p>
+<p>PLA is the opposite. It prints happily on an open-frame machine, and it is the safer choice if your printer has no cover.</p>
+
+<h2 id="is-abs-toxic-to-print">Is ABS toxic to print? What about PLA fumes?</h2>
+<p>Every filament printer releases tiny particles and gases while it melts plastic, and ABS releases more than PLA. Treat ventilation as part of printing ABS, not an optional extra.</p>
+<p>NIOSH, the U.S. research agency for workplace safety, covers this in <a href="https://www.cdc.gov/niosh/docs/2024-103/pdfs/2024-103.pdf">Approaches to Safe 3D Printing</a>, a guide for makerspaces, schools, libraries and small businesses. It reports that "printing with ABS material yields higher airborne ultrafine particle concentrations than PLA materials," and that emissions rise with nozzle temperature and vary by brand. Prusa names styrene as the fume of concern for ABS.</p>
+<p>NIOSH's practical recommendations translate well to a home workshop or garage:</p>
+<ol>
+<li><strong>Ventilate the room.</strong> NIOSH recommends at least six air changes per hour, or a portable HEPA air cleaner, and found three air changes per hour was not enough for regular, long-term printing.</li>
+<li><strong>Enclose and exhaust.</strong> Ventilated enclosures that exhaust outdoors or through a HEPA filter cut particles by 97-99% in the studies NIOSH cites. A closed box with no exhaust keeps the warmth but not the fumes away from you.</li>
+<li><strong>Keep your distance.</strong> NIOSH suggests a separately ventilated room you enter only when needed. In a home, that means not printing ABS next to where you sleep or sit for hours.</li>
+<li><strong>Wait before opening.</strong> NIOSH suggests waiting about 20 minutes after a print finishes before opening the enclosure.</li>
+<li><strong>Print as cool as works.</strong> Use the lowest nozzle temperature that gives good layers.</li>
+<li><strong>Clean wet.</strong> Wipe surfaces with a damp cloth or use a HEPA vacuum rather than sweeping or blowing dust with compressed air.</li>
+</ol>
+<p>PLA is not emission-free either, so the same habits are good practice for any printer. They just matter more with ABS.</p>
+
+<h2 id="petg-vs-abs">PETG vs ABS: which is the better upgrade from PLA?</h2>
+<p>For most hobbyists, PETG is the easier step up. Looking at the Polymaker data above, PETG beats ABS in tensile strength (50.8 vs 33.4 MPa along the layers), and prints without an enclosure according to Polymaker's own sheet. We cover it in detail in <a href="https://makerdownloads.com/blog/pla-vs-petg">PLA vs PETG</a>.</p>
+<p>ABS still wins in three places:</p>
+<ul>
+<li><strong>Heat:</strong> 100 °C heat deflection on Polymaker's sheet, against 78 °C for PETG.</li>
+<li><strong>Impact:</strong> 18.0 kJ/m² notched Charpy, against 2.6 kJ/m² for PETG in Polymaker's tests.</li>
+<li><strong>Finishing:</strong> ABS can be sanded wet or dry, glued and smoothed with acetone (more on that below). PETG can't be smoothed that way.</li>
+</ul>
+<p>Here is the three-way summary:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>If you need...</th><th>PLA</th><th>PETG</th><th>ABS</th></tr></thead>
+<tbody>
+<tr><td>Easiest printing on any printer</td><td>Best</td><td>Good</td><td>Hardest (enclosure needed)</td></tr>
+<tr><td>Fine detail and stiffness</td><td>Best</td><td>Good</td><td>Good</td></tr>
+<tr><td>Survives drops and knocks</td><td>Poor</td><td>Fair</td><td>Best</td></tr>
+<tr><td>Heat resistance</td><td>About 60 °C</td><td>About 78 °C</td><td>About 100 °C</td></tr>
+<tr><td>Acetone smoothing and gluing</td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><td>Fumes and ventilation</td><td>Lowest</td><td>Low</td><td>Highest; vent the room</td></tr>
+</tbody>
+</table></div>
+<p>Heat figures are Polymaker's heat deflection temperatures at 0.45 MPa; other brands differ.</p>
+
+<h2 id="abs-vs-asa">ABS vs ASA: which is better outdoors?</h2>
+<p>ASA (acrylonitrile styrene acrylate) is ABS's close cousin; Prusa calls ABS "basically a predecessor" of ASA. The difference is sunlight. Prusa says ABS "lacks UV resistance (unlike ASA)" and that outdoor ABS parts "turn yellowish and more brittle over time." It also notes ASA has less warping and odor than ABS.</p>
+<p>Polymaker's <a href="https://wiki.polymaker.com/polymaker-products/more-about-our-products/documents/technical-data-sheets/abs-asa/polylite-tm-asa">PolyLite ASA sheet</a> puts the two close together on heat (103 °C heat deflection at 0.45 MPa, against 100 °C for ABS) and lists the same need for an enclosure and the fan off. In that brand's tests ASA is stronger in a straight pull (43.8 vs 33.4 MPa) but has lower impact strength (10.3 vs 18.0 kJ/m²). Bambu Lab gives both the same temperatures: 240-280 °C nozzle and 90-100 °C bed.</p>
+<p>The rule of thumb: ASA for anything that lives in the sun (garden markers, mounts on a car or bike, outdoor signs), ABS for tough indoor parts.</p>
+
+<h2 id="pla-or-abs-for-miniatures-and-terrain">Should you use PLA or ABS for miniatures and terrain?</h2>
+<p>For most tabletop printing on a filament printer, PLA is the better pick.</p>
+<ul>
+<li><strong>Miniatures and display pieces:</strong> PLA's stiffness keeps fine details crisp and thin parts straight, and it prints well on open-frame machines. Browse the <a href="https://makerdownloads.com/category/tabletop-miniatures">tabletop miniatures</a> category for files to try.</li>
+<li><strong>Terrain and scenery:</strong> walls, ruins, fences and buildings sit on a shelf or a table, so PLA's lower heat resistance rarely matters. Large, flat pieces like terrain tiles are also the shapes most likely to lift at the corners in ABS. The <a href="https://makerdownloads.com/category/terrain-scenery">terrain and scenery</a> category has plenty, including the <a href="https://makerdownloads.com/download/corvus-games-post-apocalyptic-fence-barriers">post-apocalyptic fence barriers</a> and the <a href="https://makerdownloads.com/download/alien-field-generator">alien field generator</a>.</li>
+<li><strong>Gaming gear that gets handled:</strong> something that gets dropped, carried in a bag or left in a hot car, like a <a href="https://makerdownloads.com/download/dice-tower">dice tower</a>, is where ABS's toughness (or PETG) pays off.</li>
+<li><strong>Vehicles and mechs for play:</strong> models from the <a href="https://makerdownloads.com/category/vehicles-mechs">vehicles and mechs</a> category with thin antennas or gun barrels that get knocked off the table survive better in a tougher plastic, but PLA is fine for display.</li>
+</ul>
+
+<figure><img src="/images/blog/pla-vs-abs-fence-barriers.jpg" alt="Four painted 3D printed fence and barrier terrain pieces with rusty corrugated metal and mesh panels on a hobby desk" loading="lazy"><figcaption>Preview: <a href="https://makerdownloads.com/download/corvus-games-post-apocalyptic-fence-barriers">Corvus Games Post Apocalyptic Fence Barriers</a> (free download on MakerDownloads)</figcaption></figure>
+
+<p>Both plastics take primer and paint. Our guide on <a href="https://makerdownloads.com/blog/how-to-paint-miniatures">how to paint miniatures</a> covers priming and the rest of the process. Before you print any file, check its download page for the creator's license terms: they vary from file to file, and free to download does not mean free to sell.</p>
+
+<h2 id="can-you-smooth-abs-with-acetone">Can you smooth ABS with acetone, and does it work on PLA?</h2>
+<p>Yes for ABS, no for PLA. Prusa's ABS guide says ABS parts can be "sanded wet and dry and smoothed with acetone fumes," and lists acetone gluing as an advantage: acetone softens the surface so two ABS parts can be bonded. Prusa also calls ABS and ASA "by far, the most suitable materials for smoothing."</p>
+<p>Acetone does not smooth PLA. For PLA you sand, use filler primer, or try other methods. Our guide on <a href="https://makerdownloads.com/blog/how-to-smooth-3d-prints">how to smooth 3D prints</a> compares the options for each plastic and covers the safety side of vapor smoothing. The <a href="https://www.cdc.gov/niosh/npg/npgd0004.html">NIOSH Pocket Guide entry for acetone</a> lists a flash point of 0 °F, so keep the quantity small, work in a ventilated space and keep it away from flames and sparks. Vapor also softens small features, so it suits props and smooth shapes better than detailed figures.</p>
+
+<h2 id="pla-or-abs-which-to-buy">So which should you buy: PLA or ABS?</h2>
+<p>If you are new to 3D printing, start with PLA. It forgives mistakes, prints on any machine, and gives the cleanest results for minis and terrain. Add a second material once a project needs it:</p>
+<ol>
+<li><strong>It needs to be tougher or a little more heat resistant</strong>, and your printer is open? Try PETG.</li>
+<li><strong>It will see real heat (near 100 °C) or hard knocks</strong>, or you want acetone-smoothed surfaces, and you have an enclosed printer in a ventilated room? Use ABS.</li>
+<li><strong>It lives outdoors in the sun?</strong> Use ASA.</li>
+<li><strong>It stays indoors on a shelf or a gaming table?</strong> PLA is almost always enough.</li>
+</ol>
+<p>Whichever plastic you choose, keep spools dry. Bambu Lab suggests drying PLA at 55 °C and ABS at 80 °C for 8 hours in a blast oven; Polymaker lists 55 °C for 6 hours for its PLA and 70 °C for 6 hours for its ABS. Follow the instructions for your own filament, and check a home oven with a separate thermometer before trusting it.</p>
+<p>Ready to print? Pick something from the <a href="https://makerdownloads.com/latest">latest uploads</a> or the <a href="https://makerdownloads.com/popular">most popular files</a>.</p>
