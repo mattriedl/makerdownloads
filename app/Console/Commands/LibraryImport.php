@@ -50,7 +50,7 @@ class LibraryImport extends Command
     ];
 
     private const CATEGORY_ICONS = [
-        'Tabletop Miniatures' => 'gamepad', 'T-Shirt Designs' => 'layout', 'Graphics & Icons' => 'photo',
+        'Tabletop Miniatures' => 'gamepad', 'Laser Cut Files' => 'scissors', 'T-Shirt Designs' => 'layout', 'Graphics & Icons' => 'photo',
         'CNC Models' => 'cube',
     ];
 
@@ -454,7 +454,19 @@ class LibraryImport extends Command
         }
         $fileWord = $files === 1 ? 'file' : 'files';
 
-        [$short, $intro, $use] = match ($row['category']) {
+        $kind = $row['kind'] ?? '';
+        [$short, $intro, $use] = match (true) {
+            $kind === 'laser' => [
+                "{$row['title']}: free cut file ({$fmt}) for laser cutters, Cricut and Silhouette.",
+                "<strong>{$title}</strong> is a cut file from our {$sub} collection, for laser cutters and cutting machines. It contains {$files} {$fileWord} in {$fmt} format.",
+                'Laser: open the SVG, DXF or PDF and set the shapes to cut (DXF units are millimetres). Cricut and Silhouette: upload the SVG (Silhouette Basic Edition: use the DXF) and check the size after upload. Layered designs: cut the bottom layer first and glue the layers in number order. The narrowest parts are about 1 mm at the supplied size, so avoid making them smaller in wood or acrylic, and try a piece of scrap first.',
+            ],
+            $kind === 'box' => [
+                "{$row['title']}: free laser-cut box plans ({$fmt}) with finger joints, ready for your laser cutter.",
+                "<strong>{$title}</strong> is a laser-cut box design from our {$sub} collection. It contains {$files} {$fileWord} in {$fmt} format.",
+                'Open the file in your laser software and set the lines to cut. The parts are drawn for the material thickness listed above, so measure your sheet first: joints only fit when the thickness matches. Cut a test piece from scrap to check the fit before cutting the whole box.',
+            ],
+            default => match ($row['category']) {
             'Tabletop Miniatures' => [
                 "{$row['title']}: 3D-printable tabletop miniature files ({$fmt}) from our {$row['subcategory']} collection, ready for your slicer.",
                 $archives
@@ -481,6 +493,7 @@ class LibraryImport extends Command
                 "<strong>{$title}</strong> is a graphics pack from our {$sub} collection. It contains {$files} {$fileWord} in {$fmt} format.",
                 'Open the files in your design software, or in your cutting machine software for laser and craft projects.',
             ],
+            },
         };
 
         $buttons = count($links) > 1
@@ -488,24 +501,31 @@ class LibraryImport extends Command
             : '';
 
         $html = "<p>{$intro}</p>"
-            ."<h2>What's included</h2><ul><li>Formats: ".e($fmt)."</li><li>Files: {$files}</li><li>Download size: ".e($size)."</li>{$buttons}</ul>"
+            ."<h2>What's included</h2><ul><li>Formats: ".e($fmt)."</li><li>Files: {$files}</li><li>Download size: ".e($size)."</li>{$buttons}"
+            .implode('', array_map(fn ($d) => '<li>'.e(trim($d)).'</li>', array_filter(explode(' | ', (string) ($row['details'] ?? '')), 'strlen')))
+            .'</ul>'
             .'<h2>How to use it</h2><p>'.e($use).'</p>'
             .'<p>Downloads come as a zip built for you on the spot.'
             .(count(array_filter(array_column($links, 'label'), fn ($l) => preg_match('/\S files$/i', (string) $l) && strcasecmp((string) $l, 'All files') !== 0)) ? ' Pick a single format to keep the download small.' : '')
             .($archives ? ' Inside the zip, open the '.implode(' / ', $archives).' archive with a free tool such as 7-Zip (Windows) or Keka (Mac).' : '')
             .(preg_match('/(^|\s)\d{3}:/', $row['format_counts'] ?? '') ? ' The archive is split into numbered parts (.001, .002 …): keep them in one folder and open the .001 file.' : '')
-            .'</p>';
+            .'</p>'
+            .(($row['credit'] ?? '') !== '' ? '<h2>Credits and licence</h2><p>'.e($row['credit']).'</p>' : '');
 
         return [$short, $html];
     }
 
     private function seoTitle(array $row, array $formats): string
     {
-        $suffix = match ($row['category']) {
+        $suffix = match (true) {
+            ($row['kind'] ?? '') === 'laser' => ' – Free SVG Cut File',
+            ($row['kind'] ?? '') === 'box' => ' – Free Laser Cut Box',
+            default => match ($row['category']) {
             'Tabletop Miniatures' => ' – Free STL Miniature',
             'T-Shirt Designs' => ' – T-Shirt Design Files',
             'CNC Models' => $row['subcategory'] === 'Jewelry' ? ' – Free STL Jewelry Model' : ' – Free CNC STL Model',
             default => ' – Free Graphics',
+            },
         };
         $title = Str::limit($row['title'], 70 - mb_strlen($suffix), '');
 
@@ -517,13 +537,17 @@ class LibraryImport extends Command
     {
         $fmt = $formats ? implode(', ', array_slice($formats, 0, 3)) : 'original';
         $title = Str::limit($row['title'], 60, '');
-        $text = match ($row['category']) {
+        $text = match (true) {
+            ($row['kind'] ?? '') === 'laser' => "Download {$title}, a free cut file in {$fmt} format for laser cutters, Cricut and Silhouette. Ready for wood, acrylic, paper and vinyl.",
+            ($row['kind'] ?? '') === 'box' => "Download {$title}, free laser-cut box plans in {$fmt} format with finger joints. Ready for wood or acrylic on your laser cutter.",
+            default => match ($row['category']) {
             'Tabletop Miniatures' => "Download {$title}, a 3D-printable tabletop miniature in {$fmt} format. Free files for resin and FDM printers, ready for your slicer.",
             'T-Shirt Designs' => "Download {$title}: print-ready {$fmt} design files for t-shirts, mugs, stickers and cutting machines like Cricut and Silhouette.",
             'CNC Models' => $row['subcategory'] === 'Jewelry'
                 ? "Download {$title}, a free 3D jewelry model in {$fmt} format for resin 3D printing and wax casting. Scale it to size in your slicer or jewelry CAD software."
                 : "Download {$title}, a free 3D relief model in {$fmt} format for CNC routers, ready for Aspire, Carveco and ArtCAM woodcarving.",
             default => "Download {$title}: {$fmt} graphics for design, craft, laser cutting and print projects. Free download, ready to use in your favourite software.",
+            },
         };
 
         return \App\Support\SeoText::fit($text, (string) setting('site_name', 'our site'));
