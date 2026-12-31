@@ -110,6 +110,50 @@ class CatalogSnapshotController extends Controller
             200, ['X-Robots-Tag' => 'noindex', 'Cache-Control' => 'no-store']);
     }
 
+    /** A JPEG grid of the pictures inside one item's library folder (first 16), file name under each. */
+    public function folderSheet(string $token, int $id)
+    {
+        $this->guard($token);
+        $item = Item::with('links')->findOrFail($id);
+        $files = [];
+        foreach ($item->links as $link) {
+            if ($link->isFolder()) {
+                foreach ($link->folderFiles() as $abs => $name) {
+                    if (preg_match('/\.(jpe?g|png|webp|gif)$/i', $name) && @filesize($abs) < 12 * 1024 * 1024) {
+                        $files[$abs] = $name;
+                    }
+                }
+            }
+        }
+        $files = array_slice($files, 0, 16, true);
+        $cols = 4;
+        $tw = 300;
+        $th = 220;
+        $rows = (int) ceil(max(1, count($files)) / $cols);
+        $img = imagecreatetruecolor($cols * $tw, $rows * ($th + 16));
+        $white = imagecolorallocate($img, 255, 255, 255);
+        $black = imagecolorallocate($img, 0, 0, 0);
+        imagefill($img, 0, 0, $white);
+        $i = 0;
+        foreach ($files as $abs => $name) {
+            $x = ($i % $cols) * $tw;
+            $y = intdiv($i, $cols) * ($th + 16);
+            if ($src = @imagecreatefromstring((string) file_get_contents($abs))) {
+                $w = imagesx($src);
+                $h = imagesy($src);
+                $s = min(($tw - 4) / $w, $th / $h);
+                imagecopyresampled($img, $src, $x + 2, $y, 0, 0, (int) ($w * $s), (int) ($h * $s), $w, $h);
+                imagedestroy($src);
+            }
+            imagestring($img, 2, $x + 4, $y + $th + 2, Str::limit($name, 45, '…'), $black);
+            $i++;
+        }
+        ob_start();
+        imagejpeg($img, null, 82);
+
+        return response(ob_get_clean(), 200, ['Content-Type' => 'image/jpeg', 'Cache-Control' => 'no-store']);
+    }
+
     /** A JPEG grid of thumbnails (id under each), for looking over image quality. */
     public function sheet(Request $request, string $token, int $n)
     {
@@ -267,6 +311,7 @@ class CatalogSnapshotController extends Controller
                 'set' => $set ? substr(md5(json_encode($set)), 0, 12) : null,
                 'sizes' => $sizes ? substr(md5(json_encode(array_count_values(array_map('strval', $sizes)))), 0, 12) : null,
                 'paths' => $item->links->pluck('file_path')->filter()->unique()->values()->all(),
+                'names' => array_slice(array_map(fn ($n, $b) => strtolower(basename($n)).':'.$b, array_keys($set), $set), 0, 600),
                 'desc_len' => mb_strlen($text),
                 'thumb' => $this->quality($item->thumbnail),
                 'shots' => $item->screenshots->count(),
@@ -495,6 +540,56 @@ class CatalogSnapshotController extends Controller
             }
 
             return response(implode("\n", $lines)."\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8', 'Cache-Control' => 'no-store']);
+        }
+
+        if ($section === 'overlap') {
+            // Items whose files are largely the same files (name + size) as another item's.
+            $index = [];
+            $own = [];
+            foreach ($feat as $id => $f) {
+                $names = array_values(array_filter($f['names'] ?? [], fn ($n) => ! preg_match('/^(readme|license|licence|thumbs\.db|.*\.txt:|.*\.url:|.*\.html?:)/', $n) && ! str_ends_with($n, ':0')));
+                $own[$id] = count($names);
+                foreach ($names as $n) {
+                    $index[$n][] = $id;
+                }
+            }
+            $pairs = [];
+            foreach ($index as $n => $ids) {
+                $ids = array_values(array_unique($ids));
+                if (count($ids) < 2 || count($ids) > 30) {
+                    continue;
+                }
+                foreach ($ids as $i => $a) {
+                    foreach (array_slice($ids, $i + 1) as $b) {
+                        $pairs[$a.'-'.$b] = ($pairs[$a.'-'.$b] ?? 0) + 1;
+                    }
+                }
+            }
+            $byId = $items->keyBy('id');
+            arsort($pairs);
+            foreach ($pairs as $k => $shared) {
+                [$a, $b] = array_map('intval', explode('-', $k));
+                $small = max(1, min($own[$a], $own[$b]));
+                if ($shared < 2 && $small > 1) {
+                    continue;
+                }
+                $pct = (int) round(100 * $shared / $small);
+                if ($pct < (int) $request->query('minpct', 50)) {
+                    continue;
+                }
+                $lines[] = "{$shared} shared ({$pct}% of smaller) | ".implode(' || ', array_map(fn ($id) => $id.'|'.$st($byId[$id]->status).'|'.$byId[$id]->category_id.'|'.$own[$id].'|'.Str::limit($byId[$id]->title, 45, '…'), [$a, $b]));
+            }
+
+            return response(implode("\n", $lines)."\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8', 'Cache-Control' => 'no-store']);
+        }
+
+        if ($section === 'names') {
+            $out = [];
+            foreach (array_filter(array_map('intval', explode(',', (string) $request->query('ids', '')))) as $id) {
+                $out[$id] = array_slice($feat[$id]['names'] ?? [], 0, 80);
+            }
+
+            return response()->json($out, 200, ['Cache-Control' => 'no-store']);
         }
 
         if ($section === 'item') {
