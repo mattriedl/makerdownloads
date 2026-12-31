@@ -23,7 +23,7 @@
         'operatingSystem' => $item->platforms,
         'applicationCategory' => $item->category?->name,
         'fileSize' => $item->file_size,
-        'image' => $item->thumbnail ? asset('storage/'.$item->thumbnail) : null,
+        'image' => \App\Support\Images::preview($item->thumbnail, 1200),
         'offers' => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'USD'],
         'aggregateRating' => $item->rating_count ? [
             '@type' => 'AggregateRating', 'ratingValue' => $item->rating_avg, 'ratingCount' => $item->rating_count,
@@ -31,7 +31,7 @@
     ]);
 @endphp
 <x-layout :title="$item->metaTitle()" :description="$item->metaDescription()"
-          :image="$item->thumbnail ? asset('storage/'.$item->thumbnail) : null"
+          :image="\App\Support\Images::preview($item->thumbnail, 1200)"
           :noindex="$item->noindex || ! $item->isPublished()" :category="$item->category_id">
     <x-slot:head>
         <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>

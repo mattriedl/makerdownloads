@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Item;
 use App\Models\Page;
 use App\Models\Post;
+use App\Support\Images;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
 
@@ -50,7 +51,7 @@ class SeoController extends Controller
             return view('seo.sitemap', ['urls' => $items->map(fn (Item $item) => [
                 'loc' => route('items.show', $item),
                 'lastmod' => $item->updated_at,
-                'image' => $item->thumbnail ? asset('storage/'.$item->thumbnail) : null,
+                'image' => Images::readyPreview($item->thumbnail, 1200),
             ])])->render();
         });
 

@@ -11,7 +11,7 @@
 <div data-gallery class="space-y-3">
     <div class="relative overflow-hidden rounded-[var(--r-panel)] border border-rule bg-raised">
         <button type="button" data-gallery-open class="block w-full cursor-zoom-in" aria-label="View larger">
-            <img data-gallery-main src="{{ \App\Support\Images::url($shots[0]->path, 1200) }}" alt="{{ $alt($shots[0], 0) }}"
+            <img data-gallery-main src="{{ \App\Support\Images::preview($shots[0]->path, 1200) }}" alt="{{ $alt($shots[0], 0) }}"
                  class="mx-auto h-64 w-full object-contain sm:h-80 lg:h-96" decoding="async">
         </button>
         @if ($shots->count() > 1)
@@ -33,17 +33,17 @@
         <ul class="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-8" aria-label="All images">
             @foreach ($shots as $i => $shot)
                 <li>
-                    <a href="{{ asset('storage/'.$shot->path) }}" data-gallery-thumb="{{ $i }}"
-                       data-large="{{ \App\Support\Images::url($shot->path, 1200) }}" data-full="{{ asset('storage/'.$shot->path) }}" data-alt="{{ $alt($shot, $i) }}" data-caption="{{ $shot->caption }}" title="{{ $shot->caption }}"
+                    <a href="{{ \App\Support\Images::preview($shot->path, 1920) }}" data-gallery-thumb="{{ $i }}"
+                       data-large="{{ \App\Support\Images::preview($shot->path, 1200) }}" data-full="{{ \App\Support\Images::preview($shot->path, 1920) }}" data-alt="{{ $alt($shot, $i) }}" data-caption="{{ $shot->caption }}" title="{{ $shot->caption }}"
                        class="block overflow-hidden rounded-md border-2 {{ $i === 0 ? 'border-brand' : 'border-transparent' }} bg-raised hover:border-rule focus-visible:border-brand"
                        aria-label="Show image {{ $i + 1 }}" @if ($i === 0) aria-current="true" @endif>
-                        <img src="{{ \App\Support\Images::url($shot->path, 240) }}" alt="{{ $alt($shot, $i) }}" loading="lazy" decoding="async" class="aspect-square w-full object-cover">
+                        <img src="{{ \App\Support\Images::preview($shot->path, 240) }}" alt="{{ $alt($shot, $i) }}" loading="lazy" decoding="async" class="aspect-square w-full object-cover">
                     </a>
                 </li>
             @endforeach
         </ul>
     @else
-        <a hidden data-gallery-thumb="0" data-large="{{ \App\Support\Images::url($shots[0]->path, 1200) }}" data-full="{{ asset('storage/'.$shots[0]->path) }}" data-alt="{{ $alt($shots[0], 0) }}"></a>
+        <a hidden data-gallery-thumb="0" data-large="{{ \App\Support\Images::preview($shots[0]->path, 1200) }}" data-full="{{ \App\Support\Images::preview($shots[0]->path, 1920) }}" data-alt="{{ $alt($shots[0], 0) }}"></a>
     @endif
 
     <dialog data-gallery-dialog class="m-auto max-h-[95vh] w-[min(80rem,96vw)] rounded-[var(--r-panel)] border border-rule bg-surface p-0 text-ink backdrop:bg-black/80">
