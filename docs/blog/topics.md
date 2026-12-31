@@ -23,6 +23,7 @@ bottom of the backlog with volume and KD.
 | 2026-12-27 | what-is-a-dxf-file | what is a dxf file (3600 / 13) | dxf file (8100/22), how to open a dxf file (880/9), dxf file format (720/10), dxf vs dwg (720/0), dxf files for laser cutting (210/7), what program opens dxf files (110/25), dxf vs svg (90/0), what does dxf stand for (90/4) |
 | 2026-12-28 | svg-to-dxf | svg to dxf (1900 / 0) | dxf to svg (880/0), svg to dxf converter (590/0), convert svg to dxf (480/0), convert dxf to svg (260/0), inkscape export dxf (90/0), svg to dxf converter free (90/0), how to convert svg to dxf (50/0), svg to dxf inkscape (20/0) |
 | 2026-12-30 | pla-vs-abs | pla vs abs (3600 / 3) | abs vs pla (3600/3), petg vs abs (3600/9), abs vs asa (1900/0), petg vs pla vs abs (1300/9), abs print temperature (880/0), abs heat resistance (390/0), is abs stronger than pla (320/6), is abs toxic to print (90/4), does abs need an enclosure (30/0) |
+| 2026-12-31 | png-to-dxf | png to dxf (1900 / 0) | jpg to dxf (1000/0), inkscape trace bitmap (590/1), image to dxf (480/17), convert png to dxf (320/0), convert jpg to dxf, how to convert png to dxf, png to dxf for laser cutting (not measured: OpenSEO keyword data failed this run; figures from 2026-12-27/30 research) |
 
 ## Backlog (highest opportunity first)
 
@@ -52,10 +53,9 @@ Check https://makerdownloads.com/categories and /search?q=<term> before choosing
 | 29 | ASA 3D printing: settings and when to use it | asa 3d printing (1000 / 0) | | 3D Printing | Researched 2026-12-24. Commercial intent; cite filament makers' TDS. Could fold into row 4 (filament types). |
 | 30 | How to remove a brim / raft cleanly | how to remove brim from 3d print (90 / 0) | brim width (70/0), when to use a raft 3d printing (20/0) | 3D Printing | Researched 2026-12-24. Small; covered by brim-skirt-raft-3d-printing, refresh that instead. |
 | 31 | How to paint 3D prints (PLA terrain, props) | how to paint 3d prints (880 / 0) | best primer for 3d prints (260/0) | 3D Printing | Researched 2026-12-24. Follow-up to how-to-smooth-3d-prints and how-to-paint-miniatures; check overlap with the miniatures post first. |
-| 34 | How to convert PNG/JPG to DXF (tracing for laser/CNC) | png to dxf (1900 / 0) | stl to dxf (320/0) | CNC & Laser | Researched 2026-12-27. Tracing workflow (Inkscape Trace Bitmap); overlaps row 10 (png to stl), keep intents separate. |
 | 35 | Free DXF viewers | dxf viewer (4400 / 23) | dxf file free (880/14) | Guides & How-Tos | Researched 2026-12-27. Transactional (viewer tools rank); partly covered by what-is-a-dxf-file "how to open" section, consider a refresh instead. |
+| 38 | STL to DXF (2D profiles from 3D models) | stl to dxf (320 / 0) | | CNC & Laser | Seen 2026-12-27. Projection/slice workflow (FreeCAD, Fusion); different intent from png-to-dxf. |
 | 36 | ABS filament: settings, enclosure and drying | abs filament (8100 / 15) | acetone smoothing abs (480/4), pla vs abs strength (140/9) | 3D Printing | Researched 2026-12-30. Transactional intent per OpenSEO; partly covered by pla-vs-abs, consider a refresh instead. |
-| 37 | How to convert JPG/PNG to DXF | jpg to dxf (1000 / 0) | inkscape trace bitmap (590/1), image to dxf (480/17), convert png to dxf (320/0) | CNC & Laser | Researched 2026-12-30. Pair with row 34 (png to dxf 1900/0) as one article. |
 
 Do not target (seen in research): anything with weapon terms (glock, ghost gun, auto sear, frt),
 brand/character terms (warhammer, pokemon, disney, star wars, hello kitty, grinch, bluey),

@@ -1,0 +1,159 @@
+<p>A PNG or JPG is a grid of colored pixels, while a laser cutter or CNC router needs lines to follow. That's why turning a <strong>PNG to DXF</strong> isn't really a file conversion: something has to trace the picture and draw new outlines around its shapes. This guide shows how to do that for free in Inkscape, when LightBurn or a command-line tracer is the faster route, and how to check the traced DXF before it ruins a sheet of plywood.</p>
+
+<aside class="quick-answer"><p><strong>Quick answer:</strong> Open the image in Inkscape, select it, and choose Path &gt; Trace Bitmap. Use Brightness cutoff for solid black shapes or Centerline tracing for line drawings, click Update until the preview looks clean, then apply, delete the original picture, and save a copy as "Desktop Cutting Plotter (AutoCAD DXF R14)". JPGs work the same way but need more speckle cleanup. Before tracing, check whether the design already comes with an SVG or DXF.</p></aside>
+
+<h2 id="can-you-convert-png-to-dxf-directly">Can you convert a PNG to DXF directly?</h2>
+<p>Not in the way you can convert a Word file to a PDF. A PNG stores pixels: the Library of Congress describes it as "a lossless, portable, compressed, raster (bit-mapped) image" (<a href="https://loc.gov/preservation/digital/formats/fdd/fdd000153.shtml">Library of Congress</a>). A DXF stores geometry, such as lines, arcs and polylines, which a laser or CNC machine can follow. There's nothing in a PNG for a converter to copy over, so every PNG to DXF tool does the same thing behind the scenes: it decides which pixels belong to a shape and draws a path around them. That step is called tracing or vectorizing.</p>
+<p>Tracing is an interpretation, not a copy. Inkscape's own tutorial says that "the Tracer's purpose is not to reproduce an exact duplicate of the original image," and calls its output a set of curves to use as a resource for your drawing (<a href="https://inkscape.org/doc/tutorials/tracing/tutorial-tracing.html">Inkscape tracing tutorial</a>). In practice that means:</p>
+<ul>
+<li><strong>Clean, high-contrast art traces well.</strong> A black silhouette on white comes out almost perfect.</li>
+<li><strong>Photos and soft gradients trace badly.</strong> The tracer has to turn shades into hard edges, and the result is usually blotchy.</li>
+<li><strong>You'll almost always tidy up afterward.</strong> Expect to delete specks, smooth a few curves and fix the size.</li>
+</ul>
+<p>Once the picture is a set of paths, saving it as DXF is the easy part. If you're new to the format, our guide <a href="https://makerdownloads.com/blog/what-is-a-dxf-file">What is a DXF file?</a> covers what it stores and which programs open it.</p>
+
+<h2 id="do-you-need-to-trace-at-all">Do you need to trace the image at all?</h2>
+<p>Check two things before you start tracing, because either one can save you the whole job.</p>
+<h3>Does the design already come with a vector file?</h3>
+<p>Many cut-file packs include a PNG preview next to the real cutting files. On MakerDownloads, <a href="https://makerdownloads.com/download/family-tree-01">Family Tree 01</a> comes as SVG, DXF and CDR, and <a href="https://makerdownloads.com/download/christmas-pendants">Christmas Pendants</a> as EPS, AI and DXF. <a href="https://makerdownloads.com/download/bugs">Bugs</a> includes an SVG next to its PNG and PDF files. Tracing the PNG in packs like these would give you a worse copy of a file you already have. If a pack has SVG but no DXF, convert the SVG instead: our <a href="https://makerdownloads.com/blog/svg-to-dxf">SVG to DXF guide</a> walks through it, and the conversion keeps the designer's original curves.</p>
+
+<h3>Does your machine software read images itself?</h3>
+<p>Some programs trace for you, so you never need a DXF file:</p>
+<ul>
+<li><strong>Cricut Design Space</strong> takes .jpg, .bmp, .png and .gif uploads as "basic images." You remove the background, and Cricut's help center explains that "the checkerboard background indicates the areas that have been removed and will not cut" (<a href="https://help.cricut.com/hc/en-us/articles/360009556313">Cricut Help</a>).</li>
+<li><strong>LightBurn</strong> has a built-in Trace Image tool (Tools &gt; Trace Image, or Alt+T on Windows and Option+T on Mac) that turns an imported picture into vectors you can cut right away (<a href="https://docs.lightburnsoftware.com/2.0/Reference/TraceImage/">LightBurn docs</a>).</li>
+<li><strong>xTool Studio</strong> has a Trace button on its top toolbar that converts "a bitmap image into a vector" (<a href="https://support.xtool.com/article/2527">xTool support</a>).</li>
+</ul>
+<p>You still need a real DXF when your CAM program, plasma table or CAD software only imports DXF, or when you want to share a cut-ready file with someone who uses different software.</p>
+
+<h2 id="which-images-trace-well">Which images trace well, and is PNG better than JPG?</h2>
+<p>For tracing, PNG is usually the better starting point. The Library of Congress notes that "all compression in PNG is lossless" and that PNG supports an alpha channel for transparency, "often used for logos with transparent backgrounds." JPEG, by contrast, uses lossy compression that typically shrinks files about 10:1 to 20:1, and "quality varies according to the sophistication of the encoding and the degree of compression applied" (<a href="https://loc.gov/preservation/digital/formats/fdd/fdd000017.shtml">Library of Congress</a>). Heavier compression leaves blocky smudges around hard edges, and a tracer treats those smudges as shapes.</p>
+<p>The image's content matters even more than its format. This table matches common kinds of images to the trace mode that suits them:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Image type</th><th>How well it traces</th><th>Inkscape mode to try</th><th>What to watch for</th></tr></thead>
+<tbody>
+<tr><td>Black silhouette or stencil on white</td><td>Very well</td><td>Brightness cutoff</td><td>Floating inner pieces that fall out when cut</td></tr>
+<tr><td>Logo with a few flat colors</td><td>Well</td><td>Multiple scans (Colors) or Color quantization</td><td>One stacked object per color; similar colors merging</td></tr>
+<tr><td>Line drawing, handwriting or sketch</td><td>Well for engraving or scoring</td><td>Centerline tracing</td><td>Open paths that can't be cut out as pieces</td></tr>
+<tr><td>Outline art you want only the edges of</td><td>Fair</td><td>Edge detection</td><td>Double lines along each edge</td></tr>
+<tr><td>Low-quality JPG with compression smudges</td><td>Fair to poor</td><td>Brightness cutoff with speckle suppression</td><td>Rough, lumpy edges and hundreds of tiny specks</td></tr>
+<tr><td>Photograph</td><td>Poor for cutting</td><td>Usually better engraved as an image</td><td>Blotchy shapes with no clean outline</td></tr>
+</tbody>
+</table></div>
+
+<p>A photo is usually better engraved as an image than traced into cut lines. Laser software such as LightBurn can engrave raster images directly, so save tracing for designs that need real outlines.</p>
+
+<figure><img src="/images/blog/png-to-dxf-bugs.jpg" alt="A grid of insect designs: three beetles drawn as thin outlines at the top and six solid black beetle and moth silhouettes below" loading="lazy"><figcaption>Preview: <a href="https://makerdownloads.com/download/bugs">Bugs</a> (free download on MakerDownloads). The solid silhouettes are the kind of art Brightness cutoff traces cleanly; the thin outline drawings suit centerline tracing or the pack's own SVG.</figcaption></figure>
+
+<h2 id="how-to-convert-png-to-dxf-in-inkscape">How do you convert PNG to DXF in Inkscape?</h2>
+<p>Inkscape is free and open source, and its Trace Bitmap tool is "derived from the original Potrace library by Peter Selinger" (<a href="https://inkscape.org/doc/tutorials/tracing/tutorial-tracing.html">Inkscape</a>). These steps follow the Inkscape Beginners' Guide (<a href="https://inkscape-manuals.readthedocs.io/en/latest/tracing-an-image.html">Inkscape manual</a>), plus the export step for DXF:</p>
+<ol>
+<li><strong>Import the image.</strong> Use File &gt; Import and pick your PNG or JPG.</li>
+<li><strong>Select it</strong> with the Selector tool.</li>
+<li><strong>Open the tracer.</strong> Choose Path &gt; Trace Bitmap, or press Shift+Alt+B.</li>
+<li><strong>Pick a mode</strong> (see the next section) and adjust its threshold.</li>
+<li><strong>Click Update</strong> after each change to refresh the preview.</li>
+<li><strong>Apply the trace.</strong> When the preview looks right, click Apply (OK in some versions). The vector version appears on top of your picture.</li>
+<li><strong>Delete the original image.</strong> Drag the new paths aside, compare them with the picture, then select the picture and delete it. Inkscape's DXF exporters skip images, so leaving it there won't hurt the DXF, but it keeps you from confusing the two.</li>
+<li><strong>Set the real size.</strong> Select the paths and type the finished width or height in the W and H boxes on the toolbar, with the lock on so the shape doesn't stretch. Pixels have no physical size, so this is the step that decides how big the part will cut.</li>
+<li><strong>Save as DXF.</strong> Use File &gt; Save a Copy and choose "Desktop Cutting Plotter (AutoCAD DXF R14) (*.dxf)." Our <a href="https://makerdownloads.com/blog/svg-to-dxf">SVG to DXF guide</a> explains each option in that dialog, including why to leave ROBO-Master spline output off and when to turn on Flatten Béziers.</li>
+</ol>
+
+<h2 id="inkscape-trace-bitmap-settings">Which Inkscape Trace Bitmap settings should you use?</h2>
+<p>The Trace Bitmap dialog has two tabs. <strong>Single scan</strong> makes one path, which is what you want for most cut files. <strong>Multiple scans</strong> gives more detail but creates a separate object for each scan; the Beginners' Guide example uses 10 color scans and ends up with 10 stacked objects, which you ungroup to move one by one.</p>
+<h3>Single scan modes</h3>
+<ul>
+<li><strong>Brightness cutoff</strong> is the one most people need. The manual calls it the most frequently used mode, best for dark shapes on a light background. It decides black or white from "the sum of the red, green and blue (or shades of gray) of a pixel," with a threshold between 0.0 (black) and 1.0 (white). Raise the threshold to pull in lighter areas, lower it to drop them.</li>
+<li><strong>Edge detection</strong> traces only the contours of shapes, using "the edge detection algorithm devised by J. Canny." It tends to give you an outline on each side of a line, which is rarely what a cutter needs.</li>
+<li><strong>Color quantization</strong> traces along the borders between colors, which helps with flat-color logos.</li>
+<li><strong>Autotrace</strong> is a different tracing engine with more parameters to tweak. Try it if Brightness cutoff gives odd shapes.</li>
+<li><strong>Centerline tracing (autotrace)</strong> reduces each stroke to a single open path along its middle. The tutorial says it aims for strokes "that are easy to modify instead of filled areas," which is ideal for engraving or scoring a line drawing, signature or handwritten note.</li>
+</ul>
+<h3>The cleanup options</h3>
+<p>Below the modes are three options that matter most for cutting. Inkscape's developers described them when they were added (<a href="https://lists.inkscape.org/hyperkitty/list/inkscape-devel@lists.inkscape.org/thread/2X572YGVAO7OLRLE2LWBJ3MAIDUQ4DNB/">Inkscape developer list</a>):</p>
+<ul>
+<li><strong>Speckles</strong> suppresses spots smaller than the size you set. Turn it up for scanned or JPG images; every speck you remove here is a tiny cut you won't have to delete later.</li>
+<li><strong>Smooth corners</strong> "controls how much smoothing is applied to corners in the traced path." Lower it for sharp geometric art, raise it for organic shapes.</li>
+<li><strong>Optimize</strong> joins neighboring curve segments within a tolerance, which means fewer nodes. Fewer nodes make a smoother cut and a file that machine software loads faster.</li>
+</ul>
+
+<figure><img src="/images/blog/png-to-dxf-geometric-animals.jpg" alt="Nine geometric animal heads made of straight-line polygons, including a monkey, lion, raccoon, rhino and koala, mostly drawn as thin outlines" loading="lazy"><figcaption>Preview: <a href="https://makerdownloads.com/download/geometric-animals">Geometric Animals</a> (free download on MakerDownloads). Straight-edged art like this needs low corner smoothing if you ever trace it; the pack includes SVG and EPS files, so you don't have to.</figcaption></figure>
+
+<h2 id="how-to-convert-jpg-to-dxf">How do you convert JPG to DXF?</h2>
+<p>The steps are the same as for a PNG: Inkscape, LightBurn and online tools all accept JPGs. The difference is in the cleanup, because JPEG compression leaves faint smudges around edges. A few habits help:</p>
+<ul>
+<li><strong>Start from the largest, least-compressed copy you can find.</strong> A bigger image gives the tracer more pixels along each edge, so curves come out smoother.</li>
+<li><strong>Raise the speckle setting</strong> (Speckles in Inkscape, Ignore Less Than in LightBurn, Denoising in xTool Studio) until the stray dots disappear from the preview.</li>
+<li><strong>Use a firmer threshold.</strong> Moving the brightness threshold away from the gray smudge values makes edges crisper.</li>
+<li><strong>Simplify the result.</strong> If the traced path still looks lumpy, Inkscape's Path &gt; Simplify reduces nodes further. Check the shape after each use, because it also softens corners.</li>
+<li><strong>Remove the background first.</strong> If the subject sits on a busy background, erase the background in an image editor before tracing, or you'll trace the clutter too.</li>
+</ul>
+
+<h2 id="tracing-in-lightburn-and-xtool">Can you trace in LightBurn or xTool Studio instead?</h2>
+<p>Yes, and if you already use one of them for your laser, it's often quicker than a round trip through Inkscape.</p>
+<h3>LightBurn Trace Image</h3>
+<p>LightBurn's tracer works on a brightness range (<a href="https://docs.lightburnsoftware.com/2.0/Reference/TraceImage/">LightBurn docs</a>):</p>
+<ul>
+<li><strong>Cutoff and Threshold</strong> set the lower and upper ends of the brightness range that gets outlined. The default range is 0 to 128.</li>
+<li><strong>Ignore Less Than</strong> skips areas with too few pixels, which removes small specks from noisy images.</li>
+<li><strong>Smoothness</strong> turns more line segments into curves: 0.0 gives only lines and 1.33 only curves.</li>
+<li><strong>Optimize</strong> reduces the number of nodes; the default is 0.2.</li>
+<li><strong>Sketch Trace</strong> looks for edges by local contrast rather than overall brightness, for unevenly lit photos of sketches, handwriting or documents.</li>
+<li><strong>Trace Transparency</strong> traces the alpha layer, which is handy for PNG logos with transparent backgrounds.</li>
+</ul>
+<p>LightBurn's File &gt; Export command can then save the traced shapes as DXF if you need the file elsewhere.</p>
+<h3>xTool Studio Trace</h3>
+<p>xTool Studio offers two modes: Auto-trace outlines color blocks, and Center tracing follows the centerline of single-color art and line drawings. Its sliders are Fuzziness Threshold (default 100, range 0-255), Denoising (default 50, range 0-100) and Smoothness (default 0.8, range 0-1), according to <a href="https://support.xtool.com/article/2527">xTool's help article</a>.</p>
+
+<h2 id="png-to-dxf-tools-compared">Which PNG to DXF tool should you use?</h2>
+<p>Page one of a search for PNG to DXF is mostly online converters. They work, but they're one option among several:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Tool</th><th>Cost</th><th>Writes DXF?</th><th>Best for</th><th>Trade-off</th></tr></thead>
+<tbody>
+<tr><td>Inkscape (Trace Bitmap)</td><td>Free, open source</td><td>Yes (R12 and R14 exporters)</td><td>Full control and cleanup before export</td><td>More steps; you set the size yourself</td></tr>
+<tr><td>LightBurn (Trace Image)</td><td>Paid laser software</td><td>Yes (File &gt; Export)</td><td>Laser users who want to trace and cut in one program</td><td>Only worth it if you already use LightBurn</td></tr>
+<tr><td>xTool Studio (Trace)</td><td>xTool's own laser software</td><td>Not covered in its trace help</td><td>Tracing for an xTool laser</td><td>Built around xTool's own workflow</td></tr>
+<tr><td>Cricut Design Space (image upload)</td><td>Free app</td><td>No</td><td>Cutting a PNG or JPG directly on a Cricut</td><td>No DXF to take elsewhere</td></tr>
+<tr><td>Potrace (command line)</td><td>Free, open source</td><td>Yes, directly</td><td>Batch tracing many black-and-white images</td><td>Needs BMP or PNM input; output is in pixels</td></tr>
+<tr><td>Online converters</td><td>Usually free</td><td>Yes</td><td>A quick one-off trace of simple art</td><td>Few settings; you upload your image to a third party</td></tr>
+</tbody>
+</table></div>
+
+<p>If you use an online converter, read its privacy policy first, and don't upload images you don't have the right to share. Our <a href="https://makerdownloads.com/blog/svg-to-dxf">SVG to DXF guide</a> looks at converter file-retention policies in more detail.</p>
+
+<h3>Tracing with Potrace from the command line</h3>
+<p>Potrace, the engine Inkscape's tracer grew out of, can write DXF by itself with the <code>-b dxf</code> backend. Its manual has a few details worth knowing before you rely on it (<a href="https://man.archlinux.org/man/potrace.1.en">potrace manual</a>):</p>
+<ul>
+<li>It reads PBM, PGM, PPM and BMP bitmaps, so convert a PNG or JPG to BMP first.</li>
+<li>In the DXF backend, "all Bezier curves are approximated by piecewise circular arcs," which many CAM programs handle well.</li>
+<li>The DXF backend is pixel-based: one unit in the file is one pixel of the source image, so scale the drawing to its real size after import.</li>
+<li><code>-t</code> suppresses speckles up to a given number of pixels, and <code>-i</code> inverts the image if your art is white on black.</li>
+</ul>
+
+<h2 id="how-to-check-a-traced-dxf">How do you check a traced DXF before cutting?</h2>
+<p>A trace that looks fine on screen can still cut badly. Open the DXF in your machine software (not just the program that made it) and check:</p>
+<ol>
+<li><strong>Size.</strong> Measure one known dimension. If the part is far too big or small, the file was probably saved in pixels or a different unit; rescale it now, not after the first cut.</li>
+<li><strong>Specks and duplicates.</strong> Zoom in and delete tiny stray shapes. Look for doubled lines too, which make a laser cut the same spot twice.</li>
+<li><strong>Closed shapes.</strong> Parts you want to cut out need closed paths. Centerline traces are open lines, so use them for engraving or scoring rather than for cutting pieces free.</li>
+<li><strong>Floating pieces.</strong> In a stencil or sign, the middles of letters like O, A and B fall out when cut. Add small bridges to hold them, or cut them as separate parts on purpose.</li>
+<li><strong>Thin details.</strong> Very thin strokes can burn away on a laser or snap off in wood. Thicken them or simplify the design.</li>
+<li><strong>Inside corners on a CNC.</strong> A round router bit can't cut a sharp inside corner: Hubs notes that the minimum internal corner radius "equals the cutter radius" (<a href="https://www.hubs.com/knowledge-base/sharp-corners-in-cnc-machining/">Hubs</a>). Choose a bit small enough for the tightest inside corner in the trace.</li>
+<li><strong>Material.</strong> Whatever you trace, never laser-cut PVC or vinyl. Carnegie Mellon's laser cutter guideline lists PVC emissions as "HCl, possible phosgene, benzene, trace dioxins/furans and PCBs" (<a href="https://www.cmu.edu/ehs/Guidelines/ehs-guideline-laser-cutter-safety-v.11.pdf">Carnegie Mellon EHS</a>).</li>
+</ol>
+<p>A quick test on cardboard or scrap is the cheapest check of all. It catches size mistakes, open paths and fragile details before you cut the good material.</p>
+
+<figure><img src="/images/blog/png-to-dxf-butterflies.jpg" alt="Layered mandala designs in shades of green with a butterfly at the center, shown as separate cut layers next to the finished stacked design" loading="lazy"><figcaption>Preview: <a href="https://makerdownloads.com/download/butterfly-laser-cut-bundle">Butterfly Laser Cut Bundle</a> (free download on MakerDownloads). Multi-layer designs like this come with SVG and EPS files; tracing the PNG preview would merge the layers and lose fine detail.</figcaption></figure>
+
+<h2 id="is-it-legal-to-trace-an-image">Is it legal to trace any image into a DXF?</h2>
+<p>Tracing changes the file format, not who owns the design. The U.S. Copyright Office defines a derivative work as "a work based on or derived from one or more already existing works," and says only the copyright owner has the right to prepare one, or to authorize someone else to (<a href="https://www.copyright.gov/circs/circ14.pdf">U.S. Copyright Office, Circular 14</a>). A traced copy of someone else's logo, character or illustration is still based on their work. This is general information, not legal advice, but the safe habits are simple:</p>
+<ul>
+<li>Trace your own drawings, photos and handwriting freely.</li>
+<li>For anything else, check the license or get permission, especially before selling what you make.</li>
+<li>Free files have terms too. Items in the MakerDownloads library are offered for personal use unless an item's page says otherwise, so check each file's own terms before using it in anything you sell.</li>
+</ul>
+
+<h2 id="where-to-find-cut-ready-files">Where can you find free files that don't need tracing?</h2>
+<p>The quickest PNG to DXF conversion is the one you skip. Our <a href="https://makerdownloads.com/category/laser-cut-files">laser cut files</a> category collects free designs, many with SVG or DXF included, and the <a href="https://makerdownloads.com/category/layered-scenes-flowers">layered scenes and flowers</a> and <a href="https://makerdownloads.com/category/animal-silhouettes">animal silhouettes</a> categories have plenty of high-contrast art. For routers, browse <a href="https://makerdownloads.com/category/cnc-models">CNC models</a> and our roundup of <a href="https://makerdownloads.com/blog/free-cnc-files">free CNC files</a>. Each item page lists its file formats, so you can tell before downloading whether you'll get vectors or only images. Our guide to <a href="https://makerdownloads.com/blog/free-laser-cut-files">free laser cut files</a> explains what to look for in a pack, and <a href="https://makerdownloads.com/latest">the latest uploads</a> show what's new.</p>

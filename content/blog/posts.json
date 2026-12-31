@@ -743,5 +743,55 @@
         "answer": "Acetone does not smooth PLA the way it smooths ABS. Prusa's acetone tests on PLA were unsuccessful, so PLA is usually sanded and primed instead."
       }
     ]
+  },
+  {
+    "slug": "png-to-dxf",
+    "title": "PNG to DXF: How to Convert an Image for Laser and CNC",
+    "seo_title": "PNG to DXF: Convert a PNG or JPG for Laser and CNC",
+    "description": "Convert PNG or JPG to DXF for laser and CNC: trace in Inkscape, LightBurn or Potrace, pick the right Trace Bitmap settings, and check the size before cutting.",
+    "excerpt": "Why a PNG can't simply be converted to DXF, how to trace it in Inkscape, LightBurn or xTool Studio, which settings clean up JPG noise, and the checks that save your material.",
+    "category": "CNC & Laser",
+    "date": "2026-12-31",
+    "keywords": [
+      "png to dxf",
+      "jpg to dxf",
+      "convert png to dxf",
+      "convert jpg to dxf",
+      "image to dxf",
+      "inkscape trace bitmap",
+      "how to convert png to dxf",
+      "png to dxf for laser cutting"
+    ],
+    "hero": {
+      "file": "png-to-dxf-hero.jpg",
+      "alt": "Nine family tree frame designs drawn as thin red cut lines, with rows of small heart and flower name tags below each frame",
+      "credit": "Preview: Family Tree 01 – Free Laser Cut Files (free download on MakerDownloads)"
+    },
+    "faq": [
+      {
+        "question": "Can you convert a PNG to DXF without tracing?",
+        "answer": "No. A PNG stores pixels and a DXF stores lines and curves, so every converter traces the picture to create outlines, even when it hides that step. The result depends on how clean and high-contrast the image is."
+      },
+      {
+        "question": "What is the best free way to convert PNG to DXF?",
+        "answer": "Inkscape is free and open source: import the image, use Path > Trace Bitmap, set the real size, then save a copy as Desktop Cutting Plotter (AutoCAD DXF R14). It gives you more control over cleanup than most online converters."
+      },
+      {
+        "question": "Why is my traced DXF the wrong size?",
+        "answer": "Pixels have no physical size, and some tracers, such as Potrace's DXF backend, write one unit per pixel. Set the width or height before exporting, then measure a known dimension in your machine software and rescale if needed."
+      },
+      {
+        "question": "Is JPG or PNG better for converting to DXF?",
+        "answer": "PNG usually traces cleaner because its compression is lossless and it can keep a transparent background. JPG compression leaves smudges around edges, so raise the speckle or noise setting and start from the largest copy you can find."
+      },
+      {
+        "question": "Can a traced line drawing be cut out on a laser?",
+        "answer": "Centerline tracing makes open single lines, which are good for engraving or scoring but can't cut a piece free. To cut shapes out, use Brightness cutoff or another outline mode that makes closed paths."
+      },
+      {
+        "question": "Is it legal to trace someone else's image into a DXF?",
+        "answer": "Tracing changes the format, not the ownership. The U.S. Copyright Office says only the copyright owner may prepare derivative works or authorize others to, so trace your own art or check the license first. This is general information, not legal advice."
+      }
+    ]
   }
 ]
