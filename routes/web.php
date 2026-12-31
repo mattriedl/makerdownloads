@@ -27,6 +27,8 @@ Route::get('/', HomeController::class)->name('home');
 // TEMPORARY catalog review (Dec 2026): secret-token, read-only. Remove with CatalogSnapshotController.
 Route::get('/_catalog/{token}/categories', [CatalogSnapshotController::class, 'categories'])->where('token', '[a-f0-9]{48}');
 Route::get('/_catalog/{token}/items', [CatalogSnapshotController::class, 'items'])->where('token', '[a-f0-9]{48}');
+Route::get('/_catalog/{token}/features', [CatalogSnapshotController::class, 'features'])->where('token', '[a-f0-9]{48}');
+Route::get('/_catalog/{token}/report', [CatalogSnapshotController::class, 'report'])->where('token', '[a-f0-9]{48}');
 Route::get('/_catalog/{token}/sheet/{n}', [CatalogSnapshotController::class, 'sheet'])->where(['token' => '[a-f0-9]{48}', 'n' => '[0-9]+']);
 
 // Browsing
