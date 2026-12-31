@@ -5,7 +5,6 @@ use App\Http\Controllers\AdController;
 use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BrowseController;
-use App\Http\Controllers\CatalogSnapshotController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ConsentController;
@@ -23,14 +22,6 @@ use App\Http\Controllers\TicketController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
-
-// TEMPORARY catalog review (Dec 2026): secret-token, read-only. Remove with CatalogSnapshotController.
-Route::get('/_catalog/{token}/categories', [CatalogSnapshotController::class, 'categories'])->where('token', '[a-f0-9]{48}');
-Route::get('/_catalog/{token}/items', [CatalogSnapshotController::class, 'items'])->where('token', '[a-f0-9]{48}');
-Route::get('/_catalog/{token}/features', [CatalogSnapshotController::class, 'features'])->where('token', '[a-f0-9]{48}');
-Route::get('/_catalog/{token}/report', [CatalogSnapshotController::class, 'report'])->where('token', '[a-f0-9]{48}');
-Route::get('/_catalog/{token}/folder/{id}', [CatalogSnapshotController::class, 'folderSheet'])->where(['token' => '[a-f0-9]{48}', 'id' => '[0-9]+']);
-Route::get('/_catalog/{token}/sheet/{n}', [CatalogSnapshotController::class, 'sheet'])->where(['token' => '[a-f0-9]{48}', 'n' => '[0-9]+']);
 
 // Browsing
 Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');

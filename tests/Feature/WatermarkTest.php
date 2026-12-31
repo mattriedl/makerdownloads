@@ -66,8 +66,10 @@ class WatermarkTest extends TestCase
         $this->assertGreaterThan(20, $changed, 'corner text drawn');
         $this->assertSame($original, Storage::disk('public')->get($path));
 
-        // Small list icons are not marked.
-        $this->assertStringContainsString('storage/'.Images::resizedPath($path, 192), $html);
+        // Small list icons are not marked, but their names are keyed too, so no address on the page
+        // follows from the original's.
+        $this->assertStringContainsString('storage/'.Images::resizedPath($path, 192, false, true), $html);
+        $this->assertStringNotContainsString(preg_replace('/\.[^.]+$/', '', $path), $html);
     }
 
     public function test_watermarks_can_be_turned_off(): void
@@ -76,7 +78,7 @@ class WatermarkTest extends TestCase
         app(Settings::class)->set('image_watermark', false, 'general');
         $path = $this->whiteImage('plain.png', 1300, 900);
 
-        $this->assertStringContainsString(Images::resizedPath($path, 1200), Images::preview($path, 1200));
+        $this->assertStringContainsString(Images::resizedPath($path, 1200, false, true), Images::preview($path, 1200));
         $this->assertStringNotContainsString('/'.Images::WATERMARK_DIR.'/', Images::preview($path, 1200));
     }
 }

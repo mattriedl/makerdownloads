@@ -29,6 +29,9 @@ class Images
     /** Folder of the watermarked copies inside each width folder; bump it to remake them all. */
     public const WATERMARK_DIR = 'wm1';
 
+    /** Folder of the small, unmarked item preview copies (keyed names too). */
+    public const PLAIN_KEYED_DIR = 'p1';
+
     public static function url(?string $path, int $width): ?string
     {
         return static::serve($path, $width, false);
@@ -37,7 +40,7 @@ class Images
     /** An item picture (thumbnail or screenshot): like url(), with the site watermark. */
     public static function preview(?string $path, int $width): ?string
     {
-        return static::serve($path, $width, static::watermarkText() !== null && $width >= self::WATERMARK_MIN_WIDTH);
+        return static::serve($path, $width, static::watermarkText() !== null && $width >= self::WATERMARK_MIN_WIDTH, true);
     }
 
     /**
@@ -50,7 +53,7 @@ class Images
             return null;
         }
         $mark = static::watermarkText() !== null && $width >= self::WATERMARK_MIN_WIDTH;
-        $resized = static::resizedPath($path, $width, $mark);
+        $resized = static::resizedPath($path, $width, $mark, true);
         $disk = Storage::disk('public');
 
         return $disk->exists($resized)
@@ -58,13 +61,13 @@ class Images
             : null;
     }
 
-    private static function serve(?string $path, int $width, bool $mark): ?string
+    private static function serve(?string $path, int $width, bool $mark, bool $keyed = false): ?string
     {
         if (blank($path)) {
             return null;
         }
 
-        $resized = static::resizedPath($path, $width, $mark);
+        $resized = static::resizedPath($path, $width, $mark, $keyed);
         $disk = Storage::disk('public');
 
         if ($disk->exists($resized) || static::make($path, $resized, $width, $mark)) {
@@ -74,14 +77,17 @@ class Images
         return asset('storage/'.$path);
     }
 
-    public static function resizedPath(string $path, int $width, bool $watermarked = false): string
+    /**
+     * Where the copy lives. Item previews ($keyed, always for watermarked copies) get a keyed file
+     * name, so a copy's address doesn't give away where the original is.
+     */
+    public static function resizedPath(string $path, int $width, bool $watermarked = false, bool $keyed = false): string
     {
         $path = ltrim($path, '/');
-        if ($watermarked) {
-            // A keyed name, so a marked copy's address doesn't give away where the original is.
+        if ($watermarked || $keyed) {
             $key = substr(hash_hmac('sha256', $path, (string) config('app.key')), 0, 32);
 
-            return 'resized/'.$width.'/'.self::WATERMARK_DIR.'/'.substr($key, 0, 2).'/'.$key.'.webp';
+            return 'resized/'.$width.'/'.($watermarked ? self::WATERMARK_DIR : self::PLAIN_KEYED_DIR).'/'.substr($key, 0, 2).'/'.$key.'.webp';
         }
 
         return 'resized/'.$width.'/'.preg_replace('/\.[^.\/]+$/', '', $path).'.webp';
@@ -111,6 +117,7 @@ class Images
         foreach ($disk->directories('resized') as $dir) {
             $disk->delete(static::resizedPath($path, (int) basename($dir)));
             $disk->delete(static::resizedPath($path, (int) basename($dir), true));
+            $disk->delete(static::resizedPath($path, (int) basename($dir), false, true));
         }
     }
 

@@ -150,7 +150,7 @@ class SeoTest extends TestCase
         $item->update(['thumbnail' => $path]);
 
         $html = $this->get('/download/'.$item->slug)->assertOk()->getContent();
-        $resized = Images::resizedPath($path, 192);
+        $resized = Images::resizedPath($path, 192, false, true);
         $this->assertStringContainsString('storage/'.$resized, $html);
         Storage::disk('public')->assertExists($resized);
         [$w, , $type] = getimagesizefromstring(Storage::disk('public')->get($resized));
