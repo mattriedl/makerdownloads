@@ -69,4 +69,27 @@ class MixScheduleTest extends TestCase
         }
         $this->assertSame(['CNC' => 5, 'Minis' => 4], $days[3]->countBy(fn ($i) => $i->category->name)->sortKeys()->all());
     }
+
+    public function test_proportional_makes_every_category_finish_on_the_same_day(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-13 06:00', 'America/Los_Angeles'));
+        $t = now()->addDay();
+        foreach ([['CNC', 200], ['Shirts', 20], ['Minis', 1000], ['Laser', 980]] as [$name, $n]) {
+            $cat = Category::create(['name' => $name]);
+            for ($i = 0; $i < $n; $i++) {
+                Item::create(['category_id' => $cat->id, 'title' => "{$name} {$i}", 'status' => 'scheduled', 'published_at' => $t = $t->addMinutes(1)]);
+            }
+        }
+
+        $this->artisan('content:mix-schedule', ['--per-day' => 45, '--proportional' => true])->assertSuccessful();
+
+        $items = Item::with('category')->get();
+        $last = $items->groupBy(fn ($i) => $i->category->name)
+            ->map(fn ($g) => $g->max('published_at')->setTimezone('America/Los_Angeles')->toDateString());
+        $this->assertCount(1, $last->unique(), 'every category ends on the same day: '.json_encode($last));
+        $days = $items->groupBy(fn ($i) => $i->published_at->setTimezone('America/Los_Angeles')->toDateString());
+        $this->assertSame(45, $days->first()->count());
+        $this->assertEqualsWithDelta(20, $days->first()->where('category.name', 'Minis')->count(), 1);
+        $this->assertEqualsWithDelta(4, $days->first()->where('category.name', 'CNC')->count(), 1);
+    }
 }

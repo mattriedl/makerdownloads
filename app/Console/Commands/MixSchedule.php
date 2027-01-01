@@ -14,6 +14,8 @@ use Illuminate\Console\Command;
  * the most items waiting, and the day's items are interleaved and spread evenly over the release
  * window. Items keep their order inside a category. Today only gets what is left of its allowance.
  * With --equal, each day is split evenly between the categories that still have items waiting.
+ * With --proportional, each day is split in proportion to what each category has waiting, so every
+ * category runs out on the same day.
  */
 class MixSchedule extends Command
 {
@@ -21,6 +23,7 @@ class MixSchedule extends Command
         {--per-day=25 : Releases per day}
         {--quota= : Per top category, e.g. "CNC Models=10,T-Shirt Designs=5" (others share the rest)}
         {--equal : Split each day equally between the top categories that have items waiting}
+        {--proportional : Split each day in proportion to what each category has waiting, so all finish together}
         {--hours=7-21 : Daily release window (local hours)}
         {--tz=America/Los_Angeles : Time zone of the window}
         {--dry-run : Show the plan without saving}';
@@ -57,6 +60,25 @@ class MixSchedule extends Command
             $queues[$t] = $this->interleave(array_values($subs));
         }
 
+        // --proportional: one order where item j of a category with n items sits at (j+1)/n, so each
+        // category is spread evenly over the whole run and every category's last item comes at the end.
+        $global = [];
+        $catOf = [];
+        if ($this->option('proportional')) {
+            $keyed = [];
+            foreach ($queues as $t => $q) {
+                $n = count($q);
+                foreach ($q as $j => $id) {
+                    $keyed[] = [($j + 1) / $n, -$n, $id];
+                    $catOf[$id] = $t;
+                }
+            }
+            usort($keyed, fn ($a, $b) => [$a[0], $a[1]] <=> [$b[0], $b[1]]);
+            $global = array_column($keyed, 2);
+            $queues = ['all' => $global];
+        }
+        $this->catOf = $catOf;
+
         // days
         $now = CarbonImmutable::now($tz);
         $day = $now->startOfDay();
@@ -87,7 +109,13 @@ class MixSchedule extends Command
                 $share = $waiting ? intdiv($slots, count($waiting)) : 0;
                 $dayQuota = array_fill_keys($waiting, $share) + $quota;
             }
-            $picked = $this->pickDay($queues, $dayQuota, $slots);
+            if ($this->option('proportional')) {
+                // take the next $slots from the single proportional order (see below)
+                $picked = $this->spreadIds(array_splice($global, 0, $slots));
+                $queues = ['all' => $global];
+            } else {
+                $picked = $this->pickDay($queues, $dayQuota, $slots);
+            }
             $gap = $start->diffInSeconds($windowEnd) / max(1, count($picked));
             foreach ($picked as $i => $id) {
                 $plan[$id] = $start->addSeconds((int) round($gap * $i))->setSecond(0);
@@ -149,6 +177,19 @@ class MixSchedule extends Command
         }
 
         return $this->spread($lists);
+    }
+
+    private array $catOf = [];
+
+    /** Re-order one day's ids so each category is spread through the day. */
+    private function spreadIds(array $ids): array
+    {
+        $lists = [];
+        foreach ($ids as $id) {
+            $lists[$this->catOf[$id] ?? ''][] = $id;
+        }
+
+        return $this->spread(array_values($lists));
     }
 
     /** Round-robin merge (keeps each list's order). */
