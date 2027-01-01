@@ -461,6 +461,16 @@ class LibraryImport extends Command
                 "<strong>{$title}</strong> is a cut file from our {$sub} collection, for laser cutters and cutting machines. It contains {$files} {$fileWord} in {$fmt} format.",
                 'Laser: open the SVG, DXF or PDF and set the shapes to cut (DXF units are millimetres). Cricut and Silhouette: upload the SVG (Silhouette Basic Edition: use the DXF) and check the size after upload. Layered designs: cut the bottom layer first and glue the layers in number order. The narrowest parts are about 1 mm at the supplied size, so avoid making them smaller in wood or acrylic, and try a piece of scrap first.',
             ],
+            $kind === 'icons' => [
+                "{$row['title']}: free icon pack ({$fmt}) for websites, apps, print and presentations.",
+                "<strong>{$title}</strong> is a free icon pack from our {$sub} collection, with every icon in {$fmt} format ({$files} {$fileWord} in all).",
+                'SVG: open in Figma, Illustrator, Inkscape, Affinity or Canva, or paste straight into a web page. The SVGs use currentColor, so you can recolour them in one click or with CSS. PNG: 512 px with a transparent background, ready for slides, documents and social posts. PDF and EPS: for print work and older design software. The licence text is in LICENSE.txt in the download.',
+            ],
+            $kind === 'emoji' => [
+                "{$row['title']}: free emoji pack ({$fmt}) for websites, apps, stickers, print and presentations.",
+                "<strong>{$title}</strong> is a free emoji pack from our {$sub} collection. It contains {$files} {$fileWord} in {$fmt} format.",
+                'Use the PNGs (transparent background) in slides, documents, social posts and stickers. Where the pack includes SVG, PDF and EPS, those scale to any size without losing quality, for print and design work. The licence text is in LICENSE.txt in the download.',
+            ],
             $kind === 'box' => [
                 "{$row['title']}: free laser-cut box plans ({$fmt}) with finger joints, ready for your laser cutter.",
                 "<strong>{$title}</strong> is a laser-cut box design from our {$sub} collection. It contains {$files} {$fileWord} in {$fmt} format.",
@@ -520,6 +530,8 @@ class LibraryImport extends Command
         $suffix = match (true) {
             ($row['kind'] ?? '') === 'laser' => ' – Free SVG Cut File',
             ($row['kind'] ?? '') === 'box' => ' – Free Laser Cut Box',
+            ($row['kind'] ?? '') === 'icons' => ' – Free SVG Icon Pack',
+            ($row['kind'] ?? '') === 'emoji' => ' – Free Emoji Pack',
             default => match ($row['category']) {
             'Tabletop Miniatures' => ' – Free STL Miniature',
             'T-Shirt Designs' => ' – T-Shirt Design Files',
@@ -540,6 +552,8 @@ class LibraryImport extends Command
         $text = match (true) {
             ($row['kind'] ?? '') === 'laser' => "Download {$title}, a free cut file in {$fmt} format for laser cutters, Cricut and Silhouette. Ready for wood, acrylic, paper and vinyl.",
             ($row['kind'] ?? '') === 'box' => "Download {$title}, free laser-cut box plans in {$fmt} format with finger joints. Ready for wood or acrylic on your laser cutter.",
+            ($row['kind'] ?? '') === 'icons' => "Download {$title}, a free icon pack in {$fmt} format for websites, apps, print and slides. Free for personal and commercial use.",
+            ($row['kind'] ?? '') === 'emoji' => "Download {$title}, a free emoji pack in {$fmt} format for websites, apps, stickers and slides. Free for personal and commercial use.",
             default => match ($row['category']) {
             'Tabletop Miniatures' => "Download {$title}, a 3D-printable tabletop miniature in {$fmt} format. Free files for resin and FDM printers, ready for your slicer.",
             'T-Shirt Designs' => "Download {$title}: print-ready {$fmt} design files for t-shirts, mugs, stickers and cutting machines like Cricut and Silhouette.",
