@@ -1,0 +1,134 @@
+<p>Yes, you can print your own tabletop heroes, monsters and terrain at home, and the results can match store-bought figures. <strong>3D printing miniatures</strong> comes down to three choices: a resin or filament (FDM) printer, settings tuned for tiny details, and files designed for the kind of printer you own. This guide compares both printer types using the makers' own documentation, gives starting settings, and explains the scale, safety and licensing questions most guides skip.</p>
+
+<aside class="quick-answer"><p><strong>Quick answer:</strong> A resin (MSLA) printer gives the sharpest faces and fingers on 28-32 mm figures, but it needs gloves, eye protection, ventilation and an alcohol wash. A filament (FDM) printer is cleaner and cheaper to run and handles terrain and chunky models well; for figures, fit a 0.25 mm or 0.2 mm nozzle and print at about 0.07-0.1 mm layers. Either way, start with pre-supported or FDM-friendly files and check each file's license before you print.</p></aside>
+
+<h2 id="can-you-3d-print-miniatures-at-home">Can you 3D print miniatures at home?</h2>
+<p>You can, and two kinds of home printer do it well:</p>
+<ul>
+<li><strong>Resin printers</strong> (often called MSLA or LCD printers) cure liquid photopolymer resin with UV light, one thin layer at a time. They are the usual choice for detailed figures.</li>
+<li><strong>Filament printers</strong> (FDM or FFF) melt a plastic strand such as PLA and draw each layer with a nozzle. They are the usual choice for terrain, buildings and bases, and with the right setup they can print good figures too.</li>
+</ul>
+<p>Both work from the same kind of file: an STL or similar 3D model that you open in a slicer. If the file format is new to you, our guide <a href="https://makerdownloads.com/blog/what-is-an-stl-file">What is an STL file?</a> explains it. The slicer cuts the model into layers and adds supports, and the printer builds it. What changes between the two technologies is how fine those layers and details can be, how much cleanup each print needs, and how much care the materials ask for.</p>
+
+<h2 id="resin-vs-fdm-for-miniatures">Resin vs FDM: which printer is better for miniatures?</h2>
+<p>For faces, hands, chainmail and other fine detail, resin wins. Formlabs, which makes both resin printers and materials, says resin printing's XY resolution captures fine features that an FDM printer's nozzle size and melted filament can't, and that resin parts come off the printer smooth while FDM parts show visible layer lines, especially on curves (<a href="https://formlabs.com/blog/when-to-choose-sla-vs-fdm/">Formlabs</a>). FDM wins on cleanliness, running cost and size: Formlabs lists "low mess + hazard" as an FDM advantage, prices common filaments at $20 to $50 per kilogram, and says resin "can start around $50 per kilogram" and goes up from there.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>What matters</th><th>Resin (MSLA) printer</th><th>Filament (FDM) printer</th></tr></thead>
+<tbody>
+<tr><td>Detail on 28-32 mm figures</td><td>Very high; faces and small parts stay crisp</td><td>Good with a 0.25 or 0.2 mm nozzle; fine parts soften</td></tr>
+<tr><td>Typical layer height for minis</td><td>0.05 mm is a common slicer default; as low as 0.01 mm for display pieces (much slower)</td><td>0.07-0.1 mm with a small nozzle (Prusa's advice)</td></tr>
+<tr><td>Cleanup after printing</td><td>Wash in alcohol or a washing solution, then UV cure</td><td>Remove supports; no washing or curing</td></tr>
+<tr><td>Safety and handling</td><td>Resin irritates skin and eyes and can cause allergies; needs gloves, goggles and ventilation</td><td>Hot nozzle and bed; ventilation still recommended</td></tr>
+<tr><td>Material cost (Formlabs' figures)</td><td>From about $50 per kg</td><td>About $20-50 per kg</td></tr>
+<tr><td>Best for</td><td>Heroes, monsters, busts, small accessories</td><td>Terrain, buildings, scatter, vehicles, bases, chunky figures</td></tr>
+</tbody>
+</table></div>
+
+<p>A common setup among tabletop players is both: a resin printer for the characters and a filament printer for the table they stand on. If you only buy one, pick by what you'll print most and where the printer will live. A resin printer needs a space where you can ventilate and keep liquids away from children and pets; an FDM printer is easier to run in a shared room.</p>
+
+<figure><img src="/images/blog/3d-printing-miniatures-resin-benchy.jpg" alt="A clear resin test boat held in a hand, still attached to thin resin support pillars and a flat raft" loading="lazy"><figcaption>A resin print straight off the printer, still on its supports and raft. Photo: Creative Tools / Wikimedia Commons, CC BY 2.0</figcaption></figure>
+
+<h2 id="how-to-3d-print-miniatures-step-by-step">How do you 3D print miniatures, step by step?</h2>
+<p>The workflow is the same on either printer:</p>
+<ol>
+<li><strong>Pick a file made for your printer.</strong> Resin files often come "pre-supported" (supports already placed by the sculptor). FDM-friendly figures are bulkier, with a solid base and arms held close to the body.</li>
+<li><strong>Check the scale.</strong> Make sure the figure matches the rest of your collection before printing a whole army (see the scale section below).</li>
+<li><strong>Orient and support it in the slicer.</strong> Resin figures are usually tilted; FDM figures usually stand upright on their base with minimal supports.</li>
+<li><strong>Slice with a miniature profile</strong>: thin layers, slower speeds, fine supports.</li>
+<li><strong>Print, then clean up.</strong> Resin prints are washed and cured; FDM prints just need supports removed.</li>
+<li><strong>Prime and paint.</strong> Our guide <a href="https://makerdownloads.com/blog/how-to-paint-miniatures">How to paint miniatures</a> picks up from here.</li>
+</ol>
+
+<h2 id="resin-settings-for-3d-printing-miniatures">What settings work for 3D printing miniatures in resin?</h2>
+<p>Exposure times depend on your exact printer and resin, so start from the resin maker's recommended settings for your machine and run its test print. The settings you choose yourself are layer height, orientation, supports and hollowing.</p>
+<h3>Layer height</h3>
+<p>A comparison by the retailer Core Electronics printed the same 28 mm figure at three layer heights. At 50 microns (0.05 mm), the slicer default, it took "5 hours to 3D print with 704 layers total." At 100 microns it took 2 hours, and at 10 microns it took 20 hours with 3,520 layers. The author could see layer lines on every version except the 10-micron one (<a href="https://core-electronics.com.au/guides/3d-printing/perfect-resin-print-layer-height/">Core Electronics</a>). For most gaming figures, 0.05 mm is a sensible start; go thinner for display pieces when you can spare the time. On an MSLA resin printer the screen exposes a whole layer at once, so filling the build plate with figures adds far less time than printing them one by one.</p>
+<h3>Orientation</h3>
+<p>Elegoo's beginner guide to resin printing says to place the model "at a proper angle on the build plate to reduce the support contact area and improve resin flow," with the more detailed surface facing upward, because otherwise "support structures may obscure the features" (<a href="https://www.elegoo.com/en-gb/blogs/3d-printer-user-guide/how-to-do-resin-3d-printing-beginners-guide">Elegoo</a>). For a figure, that usually means tilting it back so the face and chest point away from the plate and the supports land on the back and underside.</p>
+<h3>Supports</h3>
+<p>Let the slicer generate automatic supports, then check every overhang, fingertip and weapon tip, and add supports wherever an island starts in mid-air. Our <a href="https://makerdownloads.com/blog/3d-printing-supports">3D printing supports guide</a> covers when to remove resin supports (before or after curing) and how to avoid marks.</p>
+<h3>Hollowing and suction cups</h3>
+<p>Small figures are usually printed solid. Large monsters and terrain pieces are often hollowed to save resin. Elegoo notes that thicker shells make the model stronger and says hollowed models need "at least 2 holes," placed at the bottom, to prevent a vacuum inside and make cleaning easier. PrusaSlicer's hollowing tool sets a minimum shell thickness of 1 mm (<a href="https://help.prusa3d.com/article/hollowing_117285">Prusa Knowledge Base</a>). Any cup-shaped cavity that faces up toward the build plate can trap resin and create suction that tears layers apart. Formlabs calls these "suction cups" and fixes them by turning the opening downward or tilting it 5-15°, or by adding drain holes (<a href="https://formlabs.com/support/Preventing-suction-cups-in-PreForm/">Formlabs</a>).</p>
+
+<h2 id="fdm-miniatures-settings">How do you get good FDM miniatures on a filament printer?</h2>
+<p>FDM miniatures have improved a lot, and the biggest upgrade is a smaller nozzle. Prusa's guide to printing miniatures recommends a 0.25 mm nozzle (it notes the swap takes "roughly two minutes") and "either 0.07 or 0.1mm layer height," plus these tips (<a href="https://blog.prusa3d.com/printing-great-looking-miniatures-with-a-0-25mm-nozzle-not-only-on-original-prusa-mini_33457/">Prusa blog</a>):</p>
+<ul>
+<li>Print more slowly and try lowering the temperature by about 5 °C.</li>
+<li>Keep supports to a minimum; the author lowered the support overhang threshold to as little as 15°.</li>
+<li>Print two figures side by side so each gets a moment to cool while the nozzle works on the other.</li>
+<li>Use a brim when the figure stands on tiny feet or paws.</li>
+<li>If you see over-extrusion, try an extrusion multiplier of 0.9 instead of 1.0.</li>
+<li>Expect "2-3 hours" per 28/32 mm figure.</li>
+</ul>
+<p>Bambu Lab's FAQ for its 0.2 mm nozzle says it suits "highly detailed models, especially tabletop miniatures," but comes with trade-offs: it clogs more easily, it is limited to a low flow rate (about 2 mm³/s is a common setting), and parts are generally weaker than those printed with 0.4 or 0.6 mm nozzles. It also says to avoid glow-in-the-dark, carbon fiber, glass fiber, sparkle and galaxy filaments in the small stainless nozzle (<a href="https://wiki.bambulab.com/en/knowledge-sharing/02-mm-nozzle-FAQ">Bambu Lab Wiki</a>). For layer height in general, Bambu's slicer documentation gives a usable range of 20-70% of the nozzle diameter (<a href="https://wiki.bambulab.com/en/software/bambu-studio/layer-height">Bambu Lab Wiki</a>), which works out to roughly 0.04-0.14 mm on a 0.2 mm nozzle.</p>
+<p>Model choice matters as much as settings. Prusa recommends figures designed for FDM, "bulkier, with a pedestal," and warns against thin raised parts such as a sword held overhead, where the hot nozzle lingers and softens the plastic. Terrain is where FDM shines with a standard 0.4 mm nozzle: walls, ruins and buildings have big flat faces and few overhangs. A brim helps tall, narrow pieces stay put; our guide to <a href="https://makerdownloads.com/blog/brim-skirt-raft-3d-printing">brims, skirts and rafts</a> explains when to use each.</p>
+
+<figure><img src="/images/blog/3d-printing-miniatures-cathedral.jpg" alt="A gothic cathedral terrain model shown twice: unpainted gray on the left and painted in weathered red stone on the right" loading="lazy"><figcaption>Large terrain like this prints well on a filament printer. Preview: <a href="https://makerdownloads.com/download/cathedral">Cathedral</a> (free download on MakerDownloads)</figcaption></figure>
+
+<h2 id="best-filament-for-miniatures">What is the best filament for miniatures?</h2>
+<p>There's no single best filament, but the common choices behave differently:</p>
+<ul>
+<li><strong>PLA</strong> is the usual starting point; Prusa's guide calls it the common choice. It also notes that color affects how much detail you can see while printing and testing. White hides layer lines while keeping detail, black shows layer lines more, and gray is a compromise.</li>
+<li><strong>ASA</strong> was the Prusa author's favorite for minis, with "really good results," no stringing or warping, and no enclosure needed in their tests. ASA can also be vapor-smoothed with acetone, which is a hazardous process that needs care and ventilation.</li>
+<li><strong>PETG</strong> is worth considering for terrain and pieces that get handled a lot. Our <a href="https://makerdownloads.com/blog/pla-vs-petg">PLA vs PETG comparison</a> puts the two side by side using the makers' data sheets before you commit to a spool.</li>
+<li><strong>Avoid specialty blends in small nozzles.</strong> Per Bambu Lab's FAQ, filled and sparkle filaments can wear or clog a 0.2 mm nozzle.</li>
+</ul>
+<p>Whatever you choose, keep the filament dry and dust-free; a small nozzle is far less forgiving of debris.</p>
+
+<h2 id="what-scale-are-3d-printed-miniatures">What scale should you print miniatures at?</h2>
+<p>Most fantasy and sci-fi figures are sold as 28 mm or 32 mm scale. The catch is that makers don't measure the same way. Wikipedia's overview notes that some manufacturers measure "from the feet to the eyes rather than the top of the head," and that stated scales can deviate by as much as 30% (<a href="https://en.wikipedia.org/wiki/Miniature_model_(gaming)">Wikipedia</a>). Prusa's guide describes the same split: 28 mm usually refers to the eye line and 32 mm to the top of the head. Many gaming figures are also "heroic scale," with oversized heads, hands and weapons that make details easier to sculpt and paint.</p>
+<p>Practical ways to keep an army consistent:</p>
+<ul>
+<li><strong>Measure before you scale.</strong> Use your slicer's measuring tool, or check the height in the slicer's object info, and compare it with a figure you already own.</li>
+<li><strong>Scale the whole figure, not just the height.</strong> Keep the axes locked so proportions stay the same.</li>
+<li><strong>Watch the base.</strong> If the figure comes with an integrated base, scaling changes the base size too, which can matter for games that measure from the base.</li>
+<li><strong>Print one test figure</strong> before a batch, especially when mixing sculptors.</li>
+</ul>
+
+<h2 id="pre-supported-miniatures">Do you need supports, and what does pre-supported mean?</h2>
+<p>Resin figures almost always need supports, because each layer hangs from the build plate and unsupported islands fall into the vat. Many sculptors sell or share "pre-supported" versions, where the supports are already placed and tested, often alongside a Chitubox or Lychee project file. For a beginner this is the easiest route to a successful first print: load it, check it, slice it.</p>
+<p>On MakerDownloads, <a href="https://makerdownloads.com/download/asgard-rising-chieftain-warband">Asgard Rising - Chieftain Warband</a> and <a href="https://makerdownloads.com/download/3d-printable-fantasy-props">3D Printable Fantasy Props</a> offer Chitubox files next to the STLs, while packs such as <a href="https://makerdownloads.com/download/bsg-miniatures-werewolf">BSG Miniatures Werewolf</a> and <a href="https://makerdownloads.com/download/dragon-from-kc-stouthearted-heroes">Dragon from KC Stouthearted Heroes</a> come as STL files that you support yourself. Each item page lists its formats, so check it before downloading.</p>
+<p>FDM figures need fewer supports when they're designed for it, and some sculptors make "support-free" figures specifically for filament printers. If your slicer still wants supports under arms and cloaks, our <a href="https://makerdownloads.com/blog/3d-printing-supports">supports guide</a> compares tree and normal supports.</p>
+
+<figure><img src="/images/blog/3d-printing-miniatures-asgard.jpg" alt="Eleven unpainted gray fantasy miniatures, including wolves, a horned warrior, a bearded chieftain and a wooden shelter, on textured bases" loading="lazy"><figcaption>The sculptor's promo image for a set that includes Chitubox files next to the STLs. Preview: <a href="https://makerdownloads.com/download/asgard-rising-chieftain-warband">Asgard Rising - Chieftain Warband</a> (free download on MakerDownloads)</figcaption></figure>
+
+<h2 id="is-resin-printing-safe">How do you handle resin safely?</h2>
+<p>Liquid resin is a real chemical hazard, and the safety data sheet (SDS) for your resin is the document to read first. Anycubic's SDS for its Standard Resin V2, for example, lists these hazard statements: "Causes skin irritation," "May cause an allergic skin reaction," "Causes serious eye damage," and "May cause respiratory irritation." It tells users to work only "in a well-ventilated area," to wear chemically resistant gloves and tightly fitting safety goggles, and not to let the resin reach drains (<a href="https://cdn.shopify.com/s/files/1/0245/5519/2380/files/EN_SDS_Standard_Resin_V2___SDS_SGS_GHS_ANNEXII_CLP_2023818_SGS-SHENZHEN-24_Shenzhen_Anycubic_Technology_Co._Ltd.pdf">Anycubic SDS</a>). Because the SDS warns of allergic skin reactions, make gloves a habit, not an occasional precaution.</p>
+<p>A basic resin routine:</p>
+<ul>
+<li><strong>Wear nitrile or other chemical-resistant gloves and goggles</strong> whenever you touch liquid resin, uncured prints, the vat or the wash.</li>
+<li><strong>Ventilate.</strong> NIOSH notes that resin printers can release vapors and that solvents used in cleanup can "create hazardous or explosive vapors, cause eye or respiratory irritation." It recommends controlling emissions at the source with ventilation and filtration (<a href="https://www.cdc.gov/niosh/bulletin/2024/safe-3d-printing.html">NIOSH</a>).</li>
+<li><strong>Treat isopropyl alcohol as flammable.</strong> Formlabs warns that IPA gives off flammable vapors and an odor, and suggests avoiding it in homes with young children; non-flammable washing solutions are an alternative.</li>
+<li><strong>Never pour resin or dirty wash down the drain.</strong> Formlabs says to "never pour solvent that contains dissolved resin into drains or dispose of it with household waste," to cure leftover liquid resin before disposal, and to check local hazardous-waste rules for used solvent (<a href="https://formlabs.com/support/How-can-I-dispose-of-resin-and-used-solvent/">Formlabs</a>).</li>
+<li><strong>Cure prints fully</strong> before handing them to players or painting them.</li>
+</ul>
+<p>Filament printing is lower-risk but not risk-free: NIOSH notes that filament printers can release ultrafine particles, and hot ends and beds cause burns. Print in a ventilated room.</p>
+
+<h2 id="how-much-does-it-cost-to-3d-print-a-miniature">How much does it cost to 3D print a miniature?</h2>
+<p>The material in a single gaming figure is usually a small cost next to the printer, its spare parts and (for resin) gloves, alcohol and other consumables. You can work out your own per-figure cost in a minute:</p>
+<ol>
+<li>Slice the figure with its supports. The slicer reports the resin volume in milliliters or the filament weight in grams.</li>
+<li>Divide what you paid for the bottle or spool by its size to get a price per milliliter or per gram.</li>
+<li>Multiply the two, and leave some margin for failed prints.</li>
+</ol>
+<p>Most slicers can do this for you if you enter the bottle or spool price in the material settings. Remember that supports and rafts use material too, so always price the supported model, not the bare STL. And a failed print costs material and time, which is one more reason to start with a pre-supported or FDM-ready file.</p>
+
+<h2 id="is-it-legal-to-3d-print-miniatures">Is it legal to 3D print miniatures?</h2>
+<p>Printing a file that the sculptor has shared or licensed to you for personal use is fine; copying someone else's sculpt is not. The U.S. Copyright Office lists sculpture "such as carvings, ceramics, figurines, maquettes, molds, relief sculptures," along with models, dolls and toys, among the visual arts works it registers (<a href="https://copyright.gov/register/va-examples.html">U.S. Copyright Office</a>). In practice that means a miniature design belongs to its creator, and the license that comes with the file decides what you may do with it. This is general information, not legal advice.</p>
+<ul>
+<li><strong>Personal use</strong> licenses let you print the figure for your own games and collection.</li>
+<li><strong>Creative Commons</strong> licenses spell out their terms with short codes. "NC" means "only noncommercial use of your work is permitted," "ND" means no adaptations, "SA" means adaptations must be shared under the same terms, and "BY" means the creator must be credited (<a href="https://creativecommons.org/share-your-work/cclicenses/">Creative Commons</a>).</li>
+<li><strong>Selling prints</strong> needs explicit permission from the creator, such as a commercial or merchant license. Don't assume a free file allows it.</li>
+<li><strong>Brand-name figures</strong> from big game companies are their property; files that copy them are usually unlicensed, no matter where they're posted.</li>
+</ul>
+<p>MakerDownloads items are offered for personal use unless an item page says otherwise, so always check each file's own terms before you print for anything beyond your own table.</p>
+
+<h2 id="where-to-find-free-miniature-stl-files">Where can you find free miniature STL files?</h2>
+<p>Start with files that match your printer: pre-supported resin packs for a resin machine, and bulky, support-light figures or terrain for FDM. On MakerDownloads you can browse:</p>
+<ul>
+<li><a href="https://makerdownloads.com/category/tabletop-miniatures">Tabletop miniatures</a>: the full collection of figures, creatures and props.</li>
+<li><a href="https://makerdownloads.com/category/fantasy-heroes-npcs">Fantasy heroes and NPCs</a> and <a href="https://makerdownloads.com/category/monsters-creatures">monsters and creatures</a> for characters and enemies.</li>
+<li><a href="https://makerdownloads.com/category/terrain-scenery">Terrain and scenery</a>, with FDM-friendly pieces such as <a href="https://makerdownloads.com/download/crypts">Crypts</a> and <a href="https://makerdownloads.com/download/corvus-games-post-apocalyptic-fence-barriers">Post Apocalyptic Fence Barriers</a>.</li>
+</ul>
+<p>For a curated list of free figure packs and what to check before downloading, see our guide to <a href="https://makerdownloads.com/blog/free-stl-files-for-3d-printing-miniatures">free STL files for 3D printing miniatures</a>. New uploads appear on the <a href="https://makerdownloads.com/latest">latest downloads</a> page.</p>

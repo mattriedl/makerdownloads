@@ -1,4 +1,32 @@
 {
+  "3d-printing-miniatures-asgard.jpg": {
+    "source": "https://makerdownloads.com/download/asgard-rising-chieftain-warband",
+    "author": "MakerDownloads library",
+    "license": "Library preview image",
+    "license_url": "",
+    "credit": "Preview: Asgard Rising - Chieftain Warband – Free STL Miniature (free download on MakerDownloads)"
+  },
+  "3d-printing-miniatures-cathedral.jpg": {
+    "source": "https://makerdownloads.com/download/cathedral",
+    "author": "MakerDownloads library",
+    "license": "Library preview image",
+    "license_url": "",
+    "credit": "Preview: Cathedral – Free STL Miniature (free download on MakerDownloads)"
+  },
+  "3d-printing-miniatures-hero.jpg": {
+    "source": "https://makerdownloads.com/download/bsg-miniatures-werewolf",
+    "author": "MakerDownloads library",
+    "license": "Library preview image",
+    "license_url": "",
+    "credit": "Preview: BSG Miniatures Werewolf – Free STL Miniature (free download on MakerDownloads)"
+  },
+  "3d-printing-miniatures-resin-benchy.jpg": {
+    "source": "https://commons.wikimedia.org/wiki/File:3DBenchy_printed_on_a_resin_printer.jpg",
+    "author": "Creative Tools",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "Photo: Creative Tools / Wikimedia Commons, CC BY 2.0"
+  },
   "3d-printing-supports-brain.jpg": {
     "source": "https://commons.wikimedia.org/wiki/File:3D_printing_brain_with_support.jpg",
     "author": "Nevit",
