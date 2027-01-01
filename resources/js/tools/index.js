@@ -17,6 +17,7 @@ const widgets = {
     mockup: () => import('./mockup.js'),
     stl: () => import('./stl.js'),
     gcode: () => import('./gcode.js'),
+    text: () => import('./text.js'),
 };
 
 document.querySelectorAll('[data-tool]').forEach(async (root) => {

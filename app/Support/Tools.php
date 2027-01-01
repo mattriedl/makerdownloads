@@ -311,6 +311,22 @@ class Tools
                     ['Is my file uploaded?', 'No. The file is read in your browser and never leaves your device.'],
                 ],
             ],
+            'text-to-svg' => [
+                'name' => 'Text to SVG',
+                'title' => 'Text to SVG Converter',
+                'seo_title' => 'Text to SVG Converter – Cut-Ready Text in Script and Stencil Fonts',
+                'seo_description' => 'Turn text into an SVG or DXF cut file in script, bold or stencil fonts. Weld script letters into one shape, then download. Fonts allow commercial use.',
+                'summary' => 'Type a name or phrase and get cut-ready outlines in script, bold or stencil fonts.',
+                'widget' => 'text',
+                'icon' => 'scissors',
+                'group' => 'Laser and cutting',
+                'faq' => [
+                    ['Can I sell things I make with these fonts?', 'Yes. The fonts are under the SIL Open Font License or the Apache License, which allow commercial use of the things you make with them.'],
+                    ['What does weld do?', 'In script fonts, letters overlap where they join. Welding merges them into one outline, so the cutter follows the outside edge instead of cutting through each letter where they touch.'],
+                    ['Should I use SVG or DXF?', 'SVG for Cricut, Silhouette, Glowforge and most laser software; DXF for CNC, plasma and CAD programs. Both are sized to the finished width you enter.'],
+                    ['Why are some characters missing?', 'Each font covers the Latin alphabet, numbers and common punctuation. Symbols or letters a font doesn\'t include are left out, and the tool tells you which.'],
+                ],
+            ],
         ];
     }
 
