@@ -12,6 +12,11 @@ const widgets = {
     feeds: () => import('./feeds.js'),
     filament: () => import('./filament.js'),
     units: () => import('./units.js'),
+    mirror: () => import('./mirror.js'),
+    bgremove: () => import('./bgremove.js'),
+    mockup: () => import('./mockup.js'),
+    stl: () => import('./stl.js'),
+    gcode: () => import('./gcode.js'),
 };
 
 document.querySelectorAll('[data-tool]').forEach(async (root) => {
