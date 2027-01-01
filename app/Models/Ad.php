@@ -58,13 +58,23 @@ class Ad extends Model
      * Pick one ad for a zone: category-targeted ads win over general ones,
      * then a weighted random pick so several ads can share a slot.
      */
+    /** Running ads, loaded once per request; cleared whenever an ad or zone is saved or deleted. */
+    public static ?Collection $running = null;
+
+    protected static function booted(): void
+    {
+        static::saved(fn () => static::$running = null);
+        static::deleted(fn () => static::$running = null);
+    }
+
     public static function pickFor(string $zoneKey, ?int $categoryId = null): ?self
     {
-        $candidates = static::running()
-            ->with('zone')
-            ->whereHas('zone', fn ($q) => $q->where('key', $zoneKey)->where('is_active', true))
-            ->where(fn ($q) => $q->whereNull('category_id')->when($categoryId, fn ($q) => $q->orWhere('category_id', $categoryId)))
-            ->get();
+        // One query per request for every running ad, then filtered here: a page has 6-8 ad slots,
+        // and two queries per slot added up on every page view.
+        $candidates = (static::$running ??= static::running()->with('zone')->get())
+            ->filter(fn (self $ad) => $ad->zone && $ad->zone->key === $zoneKey && $ad->zone->is_active)
+            ->filter(fn (self $ad) => $ad->category_id === null || ($categoryId && (int) $ad->category_id === $categoryId))
+            ->values();
 
         if ($categoryId && $candidates->contains('category_id', $categoryId)) {
             $candidates = $candidates->where('category_id', $categoryId);

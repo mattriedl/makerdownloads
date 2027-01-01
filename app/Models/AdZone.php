@@ -13,6 +13,12 @@ class AdZone extends Model
 
     protected $guarded = ['id'];
 
+    protected static function booted(): void
+    {
+        static::saved(fn () => Ad::$running = null);
+        static::deleted(fn () => Ad::$running = null);
+    }
+
     protected function casts(): array
     {
         return ['is_active' => 'boolean'];
