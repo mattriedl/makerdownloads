@@ -1,4 +1,4 @@
-<x-layout title="Membership" description="Download instantly with no countdown and no ads." :sidebar="false">
+<x-layout title="Membership" description="Download instantly with no countdown and no ads. See what a membership includes and how it works, then pick a plan that suits how often you download." :sidebar="false">
     <div class="mx-auto max-w-4xl">
         <header class="text-center">
             <h1 class="font-display text-4xl font-bold">Download without the wait</h1>

@@ -49,6 +49,48 @@ class SiteAuditFixesTest extends TestCase
         }
     }
 
+    public function test_paged_listings_get_their_own_title_and_description(): void
+    {
+        $one = $this->get(route('latest'))->getContent();
+        $two = $this->get(route('latest', ['page' => 2]))->getContent();
+        preg_match('/<title>(.*?)<\/title>/', $one, $t1);
+        preg_match('/<title>(.*?)<\/title>/', $two, $t2);
+        $this->assertNotSame($t1[1], $t2[1]);
+        $this->assertStringContainsString('Page 2', $t2[1]);
+        $this->assertMatchesRegularExpression('/<meta name="description" content="Page 2: /', $two);
+    }
+
+    public function test_long_titles_drop_the_site_name_instead_of_running_past_70(): void
+    {
+        $item = Item::published()->firstOrFail();
+        $item->update(['seo_title' => str_repeat('Long title ', 6).'end']);   // 69 characters
+        preg_match('/<title>(.*?)<\/title>/', $this->get(route('items.show', $item))->getContent(), $m);
+        $this->assertLessThanOrEqual(70, mb_strlen(html_entity_decode($m[1])));
+        $this->assertStringNotContainsString(' | ', $m[1]);
+    }
+
+    public function test_listing_headings_do_not_skip_a_level(): void
+    {
+        $html = $this->get(route('categories.show', Item::published()->firstOrFail()->category))->getContent();
+        preg_match_all('/<h([1-6])\b/', $html, $m);
+        $prev = 0;
+        foreach ($m[1] as $level) {
+            $this->assertLessThanOrEqual($prev + 1, (int) $level, 'heading levels: '.implode('', $m[1]));
+            $prev = (int) $level;
+        }
+    }
+
+    public function test_tag_pages_and_robots(): void
+    {
+        $tag = \App\Models\Tag::firstOrCreate(['slug' => 'stl'], ['name' => 'stl']);
+        $html = $this->get(route('tags.show', $tag))->assertOk()->getContent();
+        preg_match('/<meta name="description" content="([^"]*)"/', $html, $m);
+        $len = mb_strlen(html_entity_decode($m[1], ENT_QUOTES));
+        $this->assertTrue($len >= 150 && $len <= 160, "tag description is {$len}");
+        $this->assertStringContainsString('STL downloads', $html);
+        $this->get('/robots.txt')->assertSee('Disallow: /copyright-notice?');
+    }
+
     public function test_migration_fills_empty_category_text_and_refits_short_item_descriptions(): void
     {
         $sci = Category::create(['name' => 'Sci-Fi', 'slug' => 'sci-fi', 'is_active' => true]);

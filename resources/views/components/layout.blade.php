@@ -11,8 +11,19 @@
 @php
     $siteName = setting('site_name', config('app.name'));
     $suffix = setting('seo_title_suffix') ?: ' | '.$siteName;
-    $fullTitle = $title ? \Illuminate\Support\Str::limit($title, 70, '').$suffix : (setting('seo_home_title') ?: $siteName);
-    $metaDescription = \Illuminate\Support\Str::limit(strip_tags((string) ($description ?: setting('seo_home_description') ?: setting('site_tagline'))), 160, '');
+    $pageNo = max(1, (int) request()->query('page', 1));
+    if ($title && $pageNo > 1) {
+        $title .= ' – Page '.$pageNo;   // paged listings get their own title and description
+    }
+    $fullTitle = $title ? \Illuminate\Support\Str::limit($title, 70, '') : (setting('seo_home_title') ?: $siteName);
+    if ($title && mb_strlen($fullTitle.$suffix) <= 70) {
+        $fullTitle .= $suffix;   // the site name only when the whole title stays within 70 characters
+    }
+    $metaDescription = strip_tags((string) ($description ?: setting('seo_home_description') ?: setting('site_tagline')));
+    if ($title && $pageNo > 1 && $metaDescription !== '') {
+        $metaDescription = 'Page '.$pageNo.': '.$metaDescription;
+    }
+    $metaDescription = \Illuminate\Support\Str::limit($metaDescription, 160, '');
     $ogImage = $image ?: (setting('og_image') ? asset('storage/'.setting('og_image')) : null);
     $ogFallback = ! $ogImage;
     $ogImage = $ogImage ?: \App\Support\Branding::url(\App\Support\Themes::current(), 'icon-512.png');   // every page gets a share image

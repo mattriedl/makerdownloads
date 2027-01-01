@@ -15,7 +15,7 @@
         <h2 id="saved" class="section-title">Saved downloads</h2>
         <div class="panel mt-3 overflow-hidden">
             @forelse ($favorites as $item)
-                <x-item-row :item="$item"/>
+                <x-item-row :item="$item" :level="2"/>
             @empty
                 <p class="p-5 text-sm text-muted">Nothing saved yet. Use <span class="text-ink">Save</span> on any download page to keep it here.</p>
             @endforelse

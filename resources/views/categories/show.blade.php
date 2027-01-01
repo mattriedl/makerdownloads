@@ -41,7 +41,7 @@
 
     <div class="panel mt-5 overflow-hidden">
         @forelse ($items as $item)
-            <x-item-row :item="$item"/>
+            <x-item-row :item="$item" :level="2"/>
             @if ($loop->iteration === 8)
                 <x-ad-slot zone="home_between_sections" :category="$category->id" class="border-b border-rule py-4"/>
             @endif

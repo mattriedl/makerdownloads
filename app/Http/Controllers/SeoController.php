@@ -123,6 +123,7 @@ class SeoController extends Controller
             'Disallow: /download/*/go/',
             'Disallow: /ads/',
             'Disallow: /auth/',
+            'Disallow: /copyright-notice?',   // one copy of the form per item; the canonical is /copyright-notice
         ];
         if ($extra = trim((string) setting('robots_txt_extra'))) {
             $lines[] = '';

@@ -24,7 +24,7 @@ class BlogController extends Controller
     {
         return view('blog.index', [
             'title' => $blogCategory->seo_title ?: $blogCategory->name,
-            'description' => $blogCategory->seo_description,
+            'description' => $blogCategory->seo_description ?: \App\Support\SeoText::fit("Articles and guides about {$blogCategory->name} from our blog: tips, explainers and how-tos to help you choose, prepare and use the right files for your projects."),
             'heading' => $blogCategory->name,
             'posts' => $blogCategory->posts()->published()->with('category')->latest('published_at')->paginate(12),
             'categories' => BlogCategory::has('posts')->orderBy('name')->get(),

@@ -30,7 +30,10 @@ class BrowseController extends Controller
         $query = Item::published()->whereHas('tags', fn ($q) => $q->whereKey($tag->id))->popular();
 
         // Tag pages with only a couple of items are thin content: keep them out of search results.
-        return $this->list(ucfirst($tag->name).' downloads', null, $query, noindex: (clone $query)->count() < 3);
+        $name = mb_strlen($tag->name) <= 4 ? mb_strtoupper($tag->name) : ucfirst($tag->name);
+        $intro = \App\Support\SeoText::fit("Free downloads that include {$name} files: every item on this site tagged {$name}, from every category, sorted with the most downloaded items listed first.");
+
+        return $this->list($name.' downloads', $intro, $query, noindex: (clone $query)->count() < 3);
     }
 
     public function search(Request $request): View

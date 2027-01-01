@@ -15,7 +15,7 @@
         <p class="mt-5 text-sm text-muted">{{ number_format($items->total()) }} {{ \Illuminate\Support\Str::plural('result', $items->total()) }}</p>
         <div class="panel mt-2 overflow-hidden">
             @forelse ($items as $item)
-                <x-item-row :item="$item"/>
+                <x-item-row :item="$item" :level="2"/>
             @empty
                 <div class="p-6">
                     <p class="font-medium">No downloads match “{{ $q }}”.</p>

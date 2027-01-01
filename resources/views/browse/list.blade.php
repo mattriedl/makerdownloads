@@ -7,7 +7,7 @@
 
     <div class="panel mt-5 overflow-hidden">
         @forelse ($items as $item)
-            <x-item-row :item="$item" :rank="$ranked ? $items->firstItem() + $loop->index : null"/>
+            <x-item-row :item="$item" :level="2" :rank="$ranked ? $items->firstItem() + $loop->index : null"/>
         @empty
             <p class="p-6 text-muted">No downloads here yet.</p>
         @endforelse

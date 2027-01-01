@@ -13,7 +13,7 @@
 
     <div class="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         @forelse ($posts as $post)
-            @include('blog._card', ['post' => $post])
+            @include('blog._card', ['post' => $post, 'level' => 2])
         @empty
             <p class="text-muted">No articles yet.</p>
         @endforelse

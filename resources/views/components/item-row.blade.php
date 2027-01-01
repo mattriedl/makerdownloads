@@ -1,4 +1,4 @@
-@props(['item', 'rank' => null, 'compact' => false])
+@props(['item', 'rank' => null, 'compact' => false, 'level' => 3])
 {{-- One catalog row: the main way items are listed across the site --}}
 <article {{ $attributes->class('group relative flex gap-4 border-b border-rule px-4 py-4 last:border-b-0 hover:bg-raised/60') }}>
     @if ($rank)
@@ -6,10 +6,10 @@
     @endif
     <x-item-thumb :item="$item" class="size-14"/>
     <div class="min-w-0 flex-1">
-        <h3 class="font-display text-lg font-semibold leading-snug">
+        <h{{ $level }} class="font-display text-lg font-semibold leading-snug">
             <a href="{{ route('items.show', $item) }}" class="after:absolute after:inset-0 group-hover:text-brand">{{ $item->title }}</a>
             @if ($item->version)<span class="ml-1 align-middle font-sans text-xs font-medium text-muted">{{ $item->version }}</span>@endif
-        </h3>
+        </h{{ $level }}>
         @if ($item->short_description)
             <p class="mt-0.5 line-clamp-2 text-sm text-muted">{{ $item->short_description }}</p>
         @endif
