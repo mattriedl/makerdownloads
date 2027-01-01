@@ -294,7 +294,7 @@ class DefaultsSeeder extends Seeder
             return;
         }
 
-        foreach ([['Home', '/'], ['Categories', '/categories'], ['Popular', '/popular'], ['New', '/latest'], ['Blog', '/blog']] as $i => [$label, $url]) {
+        foreach ([['Home', '/'], ['Categories', '/categories'], ['Popular', '/popular'], ['New', '/latest'], ['Tools', '/tools'], ['Blog', '/blog']] as $i => [$label, $url]) {
             MenuItem::create(['menu' => 'header', 'label' => $label, 'url' => $url, 'sort_order' => $i]);
         }
         MenuItem::create(['menu' => 'footer', 'label' => 'Contact', 'url' => '/contact', 'sort_order' => 0]);

@@ -3,6 +3,7 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source '../views/**/*.blade.php';
+@source '../js/**/*.js';
 @source '../../app/View/**/*.php';
 
 /* The site theme is chosen per site in admin (dark / light / match visitor). */
@@ -677,4 +678,83 @@
 
 [data-theme='aubergine'] .consent-note {
     border-radius: 0.75rem;
+}
+
+/* ---- Maker tools (/tools, resources/js/tools) ---- */
+@layer components {
+    .tool-box {
+        @apply rounded-lg border border-rule bg-surface p-4 sm:p-5;
+    }
+
+    .tool-drop {
+        @apply flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-dashed border-rule bg-raised px-4 py-8 text-center transition-colors hover:border-brand;
+    }
+
+    .tool-drop.is-dragging {
+        @apply border-brand bg-brand-soft;
+    }
+
+    .tool-label {
+        @apply mb-1 block text-sm font-medium;
+    }
+
+    .tool-hint {
+        @apply mt-1 text-xs text-muted;
+    }
+
+    .tool-result {
+        @apply flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-rule py-2.5 last:border-0;
+    }
+
+    .tool-result-name {
+        @apply min-w-0 font-semibold;
+        overflow-wrap: anywhere;
+    }
+
+    .tool-result-info {
+        @apply grow text-sm text-muted;
+    }
+
+    .tool-result.is-error .tool-result-info,
+    .tool-error {
+        color: #e11d48;
+    }
+
+    .tool-preview {
+        @apply overflow-hidden rounded-md border border-rule;
+        /* Checkerboard so transparent areas show as transparent */
+        background: repeating-conic-gradient(#e5e7eb 0 25%, #ffffff 0 50%) 0 0 / 20px 20px;
+    }
+
+    .tool-preview svg,
+    .tool-preview img,
+    .stencil-thumb svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 520px;
+        object-fit: contain;
+    }
+
+    .stencil-layer {
+        @apply grid gap-3 p-3 sm:grid-cols-[180px_minmax(0,1fr)];
+    }
+
+    .stencil-thumb {
+        @apply overflow-hidden rounded border border-rule bg-white;
+    }
+
+    .stencil-swatch {
+        @apply inline-block size-4 rounded-sm border border-rule align-middle;
+    }
+
+    .stencil-warn {
+        @apply mt-1 text-sm font-medium;
+        color: #d97706;
+    }
+
+    .tool-box input[type='range'] {
+        @apply w-full;
+        accent-color: var(--c-brand);
+    }
 }

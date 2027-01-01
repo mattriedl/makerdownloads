@@ -200,6 +200,7 @@
                 <li><a href="{{ route('latest') }}" class="text-muted hover:text-ink">New and updated</a></li>
                 <li><a href="{{ route('top-rated') }}" class="text-muted hover:text-ink">Top rated</a></li>
                 <li><a href="{{ route('blog.index') }}" class="text-muted hover:text-ink">Blog</a></li>
+                <li><a href="{{ route('tools.index') }}" class="text-muted hover:text-ink">Free tools</a></li>
             </ul>
         </div>
         <div>

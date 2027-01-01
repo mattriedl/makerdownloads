@@ -7,6 +7,7 @@ use App\Models\Item;
 use App\Models\Page;
 use App\Models\Post;
 use App\Support\Images;
+use App\Support\Tools;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
 
@@ -98,7 +99,9 @@ class SeoController extends Controller
     {
         $urls = Page::active()->get(['slug', 'updated_at'])->map(fn ($p) => [
             'loc' => route('pages.show', $p->slug), 'lastmod' => $p->updated_at,
-        ])->push(['loc' => route('contact'), 'lastmod' => null]);
+        ])->push(['loc' => route('contact'), 'lastmod' => null])
+            ->push(['loc' => route('tools.index'), 'lastmod' => null])
+            ->merge(collect(Tools::slugs())->map(fn ($slug) => ['loc' => route('tools.show', $slug), 'lastmod' => null]));
 
         return view('seo.sitemap', ['urls' => $urls])->render();
     }
