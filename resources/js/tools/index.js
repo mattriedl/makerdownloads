@@ -6,6 +6,12 @@ const widgets = {
     'svg-raster': () => import('./svg-raster.js'),
     dpi: () => import('./dpi.js'),
     stencil: () => import('./stencil.js'),
+    box: () => import('./box.js'),
+    hinge: () => import('./hinge.js'),
+    kerf: () => import('./kerf.js'),
+    feeds: () => import('./feeds.js'),
+    filament: () => import('./filament.js'),
+    units: () => import('./units.js'),
 };
 
 document.querySelectorAll('[data-tool]').forEach(async (root) => {

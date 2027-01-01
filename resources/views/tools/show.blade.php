@@ -51,7 +51,9 @@
 
     <div class="mt-5" data-gate="{{ json_encode($gate, JSON_UNESCAPED_SLASHES) }}">@include('tools.widgets.'.$tool['widget'], ['output' => $tool['output'] ?? null, 'allowBatch' => $allowance['tier'] !== 'guest'])</div>
     <p class="mt-2 text-sm text-muted">
-        @if ($allowance['tier'] === 'guest')
+        @if (($tool['downloads'] ?? true) === false)
+            {{-- calculators: nothing to download, no allowance to explain --}}
+        @elseif ($allowance['tier'] === 'guest')
             @if ($accountOnly)
                 Try it free right here. Downloading the result needs a free account:
             @else
