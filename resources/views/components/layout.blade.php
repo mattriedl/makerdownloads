@@ -14,6 +14,8 @@
     $fullTitle = $title ? \Illuminate\Support\Str::limit($title, 70, '').$suffix : (setting('seo_home_title') ?: $siteName);
     $metaDescription = \Illuminate\Support\Str::limit(strip_tags((string) ($description ?: setting('seo_home_description') ?: setting('site_tagline'))), 160, '');
     $ogImage = $image ?: (setting('og_image') ? asset('storage/'.setting('og_image')) : null);
+    $ogFallback = ! $ogImage;
+    $ogImage = $ogImage ?: \App\Support\Branding::url(\App\Support\Themes::current(), 'icon-512.png');   // every page gets a share image
     $siteTheme = \App\Support\Themes::current();
     $theme = \App\Support\Themes::mode($siteTheme); // dark, light or auto
     $logo = setting('logo_dark') && $theme !== 'light' ? setting('logo_dark') : setting('logo');
@@ -35,7 +37,7 @@
     <meta property="og:title" content="{{ $title ?: $fullTitle }}">
     @if ($metaDescription)<meta property="og:description" content="{{ $metaDescription }}">@endif
     <meta property="og:url" content="{{ $canonical ?? url()->current() }}">
-    @if ($ogImage)<meta property="og:image" content="{{ $ogImage }}"><meta name="twitter:card" content="summary_large_image">@endif
+    @if ($ogImage)<meta property="og:image" content="{{ $ogImage }}"><meta name="twitter:card" content="{{ $ogFallback ? 'summary' : 'summary_large_image' }}">@endif
     @if (setting('google_site_verification'))<meta name="google-site-verification" content="{{ setting('google_site_verification') }}">@endif
     @if (setting('bing_site_verification'))<meta name="msvalidate.01" content="{{ setting('bing_site_verification') }}">@endif
     @if (setting('favicon'))

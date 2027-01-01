@@ -1,4 +1,4 @@
-<x-layout title="Contact us" description="Questions, suggestions or a download you want us to add? Send us a message.">
+<x-layout title="Contact us" description="Questions, suggestions or a download you would like us to add? Send us a message with the form on this page, and tell us as much as you can so we can help.">
     @include('partials.breadcrumbs', ['crumbs' => ['Contact' => null]])
     <h1 class="font-display text-4xl font-bold">Contact us</h1>
     <p class="mt-1 max-w-[60ch] text-muted">Questions, a broken link, or a download you'd like us to add? Send a message and we'll reply by email.</p>

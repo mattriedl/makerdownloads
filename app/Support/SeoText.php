@@ -29,7 +29,7 @@ class SeoText
             $out = rtrim(mb_substr($cut, 0, (int) mb_strrpos($cut, ' ') ?: self::MAX - 1), ' ,.;:-–').'.';
         }
 
-        $extras = array_filter([$site !== '' ? "Free to download from {$site}." : null, 'Free to download.', 'Updated regularly.', 'Download now.']);
+        $extras = array_filter([$site !== '' ? "Free to download from {$site}." : null, 'Free to download.', 'Download now.', 'Ready to use.', 'No cost.']);
         foreach ($extras as $extra) {
             if (mb_strlen($out) >= self::MIN) {
                 break;

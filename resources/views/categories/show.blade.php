@@ -2,7 +2,9 @@
     :title="$category->seo_title ?: $category->name.' downloads'"
     :description="$category->seo_description ?: $category->description"
     :canonical="route('categories.show', $category).($items->currentPage() > 1 ? '?page='.$items->currentPage() : '')"
-    :category="$category->id">
+    :category="$category->id"
+    :noindex="$items->total() === 0"
+    :image="$items->first() ? \App\Support\Images::preview($items->first()->thumbnail, 1200) : null">
     @include('partials.breadcrumbs', ['crumbs' => ['Categories' => route('categories.index')]
         + ($category->parent ? [$category->parent->name => route('categories.show', $category->parent)] : [])
         + [$category->name => null]])

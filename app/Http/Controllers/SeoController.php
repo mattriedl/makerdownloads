@@ -73,9 +73,11 @@ class SeoController extends Controller
     private function categories(): string
     {
         $urls = collect([['loc' => route('home'), 'lastmod' => Item::published()->max('updated_at')]])
-            ->merge(Category::active()->get(['id', 'slug', 'updated_at'])->map(fn ($c) => [
-                'loc' => route('categories.show', $c), 'lastmod' => $c->updated_at,
-            ]))
+            ->merge(Category::active()->get(['id', 'slug', 'parent_id', 'updated_at'])
+                ->filter(fn ($c) => Item::published()->whereIn('category_id', $c->descendantIds())->exists())   // no empty pages
+                ->map(fn ($c) => [
+                    'loc' => route('categories.show', $c), 'lastmod' => $c->updated_at,
+                ]))
             ->push(['loc' => route('categories.index'), 'lastmod' => null])
             ->push(['loc' => route('popular'), 'lastmod' => null])
             ->push(['loc' => route('latest'), 'lastmod' => null])

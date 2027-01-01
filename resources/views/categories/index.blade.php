@@ -1,4 +1,4 @@
-<x-layout title="All categories" description="Browse every download category on {{ setting('site_name') }}.">
+<x-layout title="All categories" description="Browse every download category in one place: see what each section holds and how many files it has, then jump straight to the downloads for your project.">
     @include('partials.breadcrumbs', ['crumbs' => ['Categories' => null]])
     <h1 class="font-display text-3xl font-bold">All categories</h1>
 

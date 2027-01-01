@@ -13,6 +13,7 @@ class BlogController extends Controller
     {
         return view('blog.index', [
             'title' => 'Blog',
+            'description' => setting('blog_description') ?: 'Articles, guides and how-tos from our blog: tips, explainers and news about the downloads on this site, and how to get the most out of the files you grab.',
             'heading' => 'Blog',
             'posts' => Post::published()->with('category')->latest('published_at')->paginate(12),
             'categories' => BlogCategory::has('posts')->orderBy('name')->get(),
