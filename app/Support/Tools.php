@@ -22,6 +22,7 @@ class Tools
                 'widget' => 'stencil',
                 'icon' => 'layout',
                 'group' => 'Laser and cutting',
+                'access' => 'account', // guests can try it; downloading needs a free account
                 'faq' => [
                     ['Is the stencil maker free?', 'Yes. It runs in your browser, so the photo is never uploaded, and you can download SVG, DXF and PNG files for every layer.'],
                     ['How many layers should a stencil have?', 'Three tones (a base coat plus two stencils) is a good start. Portraits usually look better with four or five, but each extra tone is another sheet to cut, paint and line up.'],
@@ -39,6 +40,7 @@ class Tools
                 'output' => 'svg',
                 'icon' => 'scissors',
                 'group' => 'Laser and cutting',
+                'access' => 'account', // guests can try it; downloading needs a free account
                 'faq' => [
                     ['Is this PNG to SVG converter free?', 'Yes. It\'s free, and it runs in your browser, so your image is never uploaded to a server.'],
                     ['Will the SVG look exactly like my PNG?', 'Not exactly. Tracing draws new outlines around the shapes in the picture, so clean logos and silhouettes come out very close, while photos and soft shading get simplified into flat shapes.'],
@@ -56,6 +58,7 @@ class Tools
                 'output' => 'dxf',
                 'icon' => 'cube',
                 'group' => 'Laser and cutting',
+                'access' => 'account', // guests can try it; downloading needs a free account
                 'faq' => [
                     ['Is the PNG to DXF converter free?', 'Yes. It\'s free and runs in your browser, so the image never leaves your device.'],
                     ['What size will the DXF be?', 'The size you enter as the finished width, in millimeters or inches. The height follows the picture\'s proportions, and the DXF records its unit.'],
@@ -128,6 +131,40 @@ class Tools
                 ],
             ],
         ];
+    }
+
+    /**
+     * Who may download what, and how long the wait is. Paid members skip both the wait and the limit;
+     * staff get no limit but see the signed-in wait, so they can check what visitors see.
+     *
+     * @return array{tier: string, wait: int, limit: int|null}
+     */
+    public static function allowance(?\App\Models\User $user): array
+    {
+        if ($user?->isMember()) {
+            return ['tier' => 'member', 'wait' => 0, 'limit' => null];
+        }
+        if ($user) {
+            return [
+                'tier' => 'account',
+                'wait' => max(0, (int) setting('tools_account_wait', 5)),
+                'limit' => $user->isStaff() ? null : max(1, (int) setting('tools_account_daily_limit', 50)),
+            ];
+        }
+
+        return [
+            'tier' => 'guest',
+            'wait' => max(0, (int) setting('tools_guest_wait', 15)),
+            'limit' => max(1, (int) setting('tools_guest_daily_limit', 5)),
+        ];
+    }
+
+    /** Today's download count key for this visitor (user id, or a hashed IP for guests). */
+    public static function usageKey(?\App\Models\User $user, ?string $ip): string
+    {
+        $who = $user ? 'u'.$user->id : 'g'.substr(hash_hmac('sha256', (string) $ip, (string) config('app.key')), 0, 24);
+
+        return 'tool_uses:'.now()->toDateString().':'.$who;
     }
 
     public static function find(string $slug): ?array

@@ -1,5 +1,6 @@
 // SVG to PNG / JPG / WEBP at any pixel size, with the print DPI written into PNG and JPG files.
 import { $, baseName, canEncode, canvasToBlob, debounce, download, setupDropzone, showError } from './common.js';
+import { gate } from './gate.js';
 import { writeDpi } from './imgmeta.js';
 import { lengthPx } from './svgshapes.js';
 
@@ -115,8 +116,8 @@ export default function init(root) {
         sync();
         render();
     }));
-    $('[data-download]', root).addEventListener('click', () => {
-        if (rendered) download(rendered.blob, `${name}.${opt('format').value}`);
+    $('[data-download]', root).addEventListener('click', async () => {
+        if (rendered && (await gate(root))) download(rendered.blob, `${name}.${opt('format').value}`);
     });
     sync();
 }

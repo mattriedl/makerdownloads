@@ -1,5 +1,6 @@
 // Image converter: PNG, JPG and WEBP in any direction (plus GIF, BMP, AVIF and SVG as inputs).
 import { $, baseName, canEncode, canvasToBlob, debounce, download, formatBytes, loadImage, makeZip, setupDropzone, showError, toCanvas } from './common.js';
+import { gate } from './gate.js';
 import { readDpi, writeDpi } from './imgmeta.js';
 
 const TYPES = { png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp' };
@@ -63,7 +64,7 @@ export default function init(root) {
                 button.type = 'button';
                 button.className = 'btn-quiet';
                 button.textContent = `Download ${format.value.toUpperCase()}`;
-                button.addEventListener('click', () => download(blob, name));
+                button.addEventListener('click', async () => { if (await gate(root)) download(blob, name); });
                 row.append(button);
             } catch (error) {
                 row.querySelector('.tool-result-info').textContent = error.message;
@@ -83,6 +84,7 @@ export default function init(root) {
     quality.addEventListener('change', debounce(() => files.length && convertAll(), 150));
     background.addEventListener('change', () => files.length && format.value === 'jpg' && convertAll());
     zipButton.addEventListener('click', async () => {
+        if (!(await gate(root, { batch: true }))) return;
         const entries = await Promise.all(outputs.map(async (o) => ({ name: o.name, data: new Uint8Array(await o.blob.arrayBuffer()) })));
         download(makeZip(entries), `converted-${format.value}.zip`);
     });

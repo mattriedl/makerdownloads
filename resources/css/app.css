@@ -753,6 +753,26 @@
         color: #d97706;
     }
 
+    .tool-gate {
+        @apply m-auto w-[calc(100%-2rem)] max-w-md rounded-lg border border-rule bg-surface p-0 text-ink shadow-2xl;
+    }
+
+    .tool-gate::backdrop {
+        background: rgb(0 0 0 / 0.55);
+    }
+
+    .tool-gate-body {
+        @apply p-5 text-center;
+    }
+
+    .tool-gate-body [data-actions] {
+        @apply justify-center;
+    }
+
+    .tool-gate-timer {
+        @apply mx-auto mt-4 grid size-20 place-items-center rounded-full border-4 border-brand font-display text-3xl font-bold text-brand;
+    }
+
     .tool-box input[type='range'] {
         @apply w-full;
         accent-color: var(--c-brand);

@@ -1,5 +1,6 @@
 // SVG to DXF: keeps the designer's real curves (no tracing) and writes an R12 DXF in mm or inches.
 import { $, baseName, download, setupDropzone, showError } from './common.js';
+import { gate } from './gate.js';
 import { buildDxf, layerName } from './dxf.js';
 import { bounds, parseSvg } from './svgshapes.js';
 import { round } from './vector.js';
@@ -108,8 +109,8 @@ export default function init(root) {
     });
     window.addEventListener('resize', render);
 
-    $('[data-download]', root).addEventListener('click', () => {
-        if (!parsed) return;
+    $('[data-download]', root).addEventListener('click', async () => {
+        if (!parsed || !(await gate(root))) return;
         const { text } = buildDxf(toShapes(), { units: opt('unit').value });
         download(new Blob([text], { type: 'application/dxf' }), `${name}.dxf`);
     });

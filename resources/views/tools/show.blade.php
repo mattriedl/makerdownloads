@@ -1,5 +1,18 @@
 @php
     $faq = collect($tool['faq'] ?? []);
+    $allowance = \App\Support\Tools::allowance(auth()->user());
+    $accountOnly = ($tool['access'] ?? 'basic') === 'account';
+    $canRegister = (bool) setting('registration_enabled', true) && \Illuminate\Support\Facades\Route::has('register');
+    $gate = [
+        'use' => route('tools.use', $tool['slug']),
+        'signIn' => route('tools.sign-in', $tool['slug']),
+        'register' => $canRegister ? route('register') : null,
+        'name' => $tool['title'],
+        'tier' => $allowance['tier'],
+        'wait' => $allowance['wait'],
+        'accountWait' => max(0, (int) setting('tools_account_wait', 5)),
+        'accountLimit' => max(1, (int) setting('tools_account_daily_limit', 50)),
+    ];
     $schema = [
         '@context' => 'https://schema.org',
         '@type' => 'WebApplication',
@@ -36,7 +49,20 @@
         Your files stay on your device: this tool runs in your browser and nothing is uploaded.
     </p>
 
-    <div class="mt-5">@include('tools.widgets.'.$tool['widget'], ['output' => $tool['output'] ?? null])</div>
+    <div class="mt-5" data-gate="{{ json_encode($gate, JSON_UNESCAPED_SLASHES) }}">@include('tools.widgets.'.$tool['widget'], ['output' => $tool['output'] ?? null, 'allowBatch' => $allowance['tier'] !== 'guest'])</div>
+    <p class="mt-2 text-sm text-muted">
+        @if ($allowance['tier'] === 'guest')
+            @if ($accountOnly)
+                Try it free right here. Downloading the result needs a free account:
+            @else
+                Free without an account: {{ $allowance['limit'] }} downloads a day, with a {{ $allowance['wait'] }}-second wait.
+                Free accounts get {{ $gate['accountLimit'] }} a day{{ $gate['accountWait'] < $allowance['wait'] ? ' and a shorter wait' : '' }}:
+            @endif
+            <a href="{{ $gate['signIn'] }}" class="text-brand underline-offset-2 hover:underline">sign in</a>@if ($canRegister) or <a href="{{ route('register') }}" class="text-brand underline-offset-2 hover:underline">create an account</a>@endif.
+        @elseif ($allowance['tier'] === 'account')
+            Signed in: {{ $allowance['limit'] === null ? 'no daily limit' : $allowance['limit'].' downloads a day' }}{{ $allowance['wait'] ? ', with a '.$allowance['wait'].'-second wait' : '' }}.
+        @endif
+    </p>
 
     <x-ad-slot zone="blog_in_article" class="my-8"/>
 

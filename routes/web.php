@@ -20,6 +20,7 @@ use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\TicketController;
 use App\Http\Controllers\ToolController;
+use App\Http\Controllers\ToolUsageController;
 use App\Support\Tools;
 use Illuminate\Support\Facades\Route;
 
@@ -74,6 +75,10 @@ Route::get('/page/{page:slug}', [PageController::class, 'show'])->name('pages.sh
 // Free maker tools (converters run in the visitor's browser)
 Route::get('/tools', [ToolController::class, 'index'])->name('tools.index');
 Route::get('/tools/{tool}', [ToolController::class, 'show'])->whereIn('tool', Tools::slugs())->name('tools.show');
+Route::get('/tools/{tool}/sign-in', [ToolUsageController::class, 'signIn'])->whereIn('tool', Tools::slugs())->middleware('auth')->name('tools.sign-in');
+// No CSRF token: it only counts downloads, and pages served from cache may not carry one.
+Route::post('/tools/{tool}/use', [ToolUsageController::class, 'store'])->whereIn('tool', Tools::slugs())
+    ->middleware('throttle:60,1')->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class)->name('tools.use');
 Route::get('/membership', [MembershipController::class, 'index'])->name('membership');
 Route::get('/copyright-notice', [CopyrightNoticeController::class, 'create'])->name('copyright.create');
 Route::post('/copyright-notice', [CopyrightNoticeController::class, 'store'])->middleware('throttle:5,60')->name('copyright.store');

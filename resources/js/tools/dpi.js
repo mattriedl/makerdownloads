@@ -1,6 +1,7 @@
 // DPI converter and print-size calculator: change the DPI saved in a PNG or JPG without touching
 // the pixels, or resample the picture to an exact print size at a chosen DPI.
 import { $, baseName, canvasToBlob, download, formatBytes, loadImage, setupDropzone, showError, toCanvas } from './common.js';
+import { gate } from './gate.js';
 import { isJpeg, isPng, readDpi, writeDpi } from './imgmeta.js';
 import { round } from './vector.js';
 
@@ -88,6 +89,7 @@ export default function init(root) {
         const { w, h, dpi } = targetPixels();
         if (!(dpi >= 1 && dpi <= 65535)) { showError(root, 'Enter a DPI between 1 and 65535.'); return; }
         if (w > 16000 || h > 16000) { showError(root, 'That size is too big for a browser to draw. Lower the DPI or the print size.'); return; }
+        if (!(await gate(root))) return;
         let format = opt('format').value;
         if (format === 'same') format = isJpeg(bytes) ? 'jpg' : 'png';
         const type = format === 'jpg' ? 'image/jpeg' : 'image/png';

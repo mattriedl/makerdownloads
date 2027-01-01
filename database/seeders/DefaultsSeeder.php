@@ -144,6 +144,11 @@ class DefaultsSeeder extends Seeder
                 'bannerpromote_script_url' => BannerPromote::DEFAULT_SCRIPT,
                 'countdown_enabled' => true,
                 'countdown_seconds' => 10,
+                // Free maker tools (/tools): downloads a day and the wait before each one
+                'tools_guest_daily_limit' => 5,
+                'tools_account_daily_limit' => 50,
+                'tools_guest_wait' => 15,
+                'tools_account_wait' => 5,
                 'content_protection' => true,
                 'content_protection_message' => 'This function has been disabled on this website.',
                 'adsense_publisher_id' => null,

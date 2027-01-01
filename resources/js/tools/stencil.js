@@ -1,5 +1,6 @@
 // Layered stencil maker (UI). The work happens in stencil-worker.js.
 import { $, baseName, canvasToBlob, debounce, download, loadImage, makeZip, setupDropzone, showError, toCanvas } from './common.js';
+import { gate } from './gate.js';
 import { writeDpi } from './imgmeta.js';
 import { hex, layersToDxf, round } from './vector.js';
 
@@ -147,9 +148,9 @@ export default function init(root) {
                     </p>
                 </div>`;
             const name = `${baseName(source.name)}-${stencil ? 'stencil' : 'layer'}-${i + 1}`;
-            li.querySelector('[data-get=svg]').addEventListener('click', () => download(new Blob([layerSvg(layer, i)], { type: 'image/svg+xml' }), `${name}.svg`));
-            li.querySelector('[data-get=dxf]').addEventListener('click', () => download(new Blob([layerDxf(layer, i)], { type: 'application/dxf' }), `${name}.dxf`));
-            li.querySelector('[data-get=png]').addEventListener('click', async () => download(new Blob([await pngOf(layerSvg(layer, i))], { type: 'image/png' }), `${name}.png`));
+            li.querySelector('[data-get=svg]').addEventListener('click', async () => (await gate(root)) && download(new Blob([layerSvg(layer, i)], { type: 'image/svg+xml' }), `${name}.svg`));
+            li.querySelector('[data-get=dxf]').addEventListener('click', async () => (await gate(root)) && download(new Blob([layerDxf(layer, i)], { type: 'application/dxf' }), `${name}.dxf`));
+            li.querySelector('[data-get=png]').addEventListener('click', async () => (await gate(root)) && download(new Blob([await pngOf(layerSvg(layer, i))], { type: 'image/png' }), `${name}.png`));
             list.append(li);
         });
         const sheet = opt('outWidth').value + ' ' + opt('outUnit').value;
@@ -196,7 +197,7 @@ export default function init(root) {
     });
 
     $('[data-download-zip]', root).addEventListener('click', async () => {
-        if (!result) return;
+        if (!result || !(await gate(root))) return;
         const enc = new TextEncoder();
         const stencil = style() === 'stencil';
         const base = baseName(source.name);

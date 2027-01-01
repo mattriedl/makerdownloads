@@ -1,5 +1,6 @@
 // Image to SVG / DXF: traces a PNG or JPG into vector outlines (black & white for cutting, or layered color).
 import { $, baseName, debounce, download, loadImage, setupDropzone, showError, toCanvas } from './common.js';
+import { gate } from './gate.js';
 import { countNodes, layersToDxf, layersToSvg, round } from './vector.js';
 
 export default function init(root) {
@@ -112,14 +113,15 @@ export default function init(root) {
         const w = Number(outWidth.value);
         return w > 0 ? { width: w, unit: outUnit.value } : null;
     };
-    $('[data-download-svg]', root).addEventListener('click', () => {
-        if (!result) return;
+    $('[data-download-svg]', root).addEventListener('click', async () => {
+        if (!result || !(await gate(root))) return;
         download(new Blob([layersToSvg(result.layers, result, size())], { type: 'image/svg+xml' }), `${baseName(source.name)}.svg`);
     });
-    $('[data-download-dxf]', root).addEventListener('click', () => {
+    $('[data-download-dxf]', root).addEventListener('click', async () => {
         if (!result) return;
         const s = size();
         if (!s) { showError(root, 'Enter the finished width first, so the DXF cuts at the right size.'); return; }
+        if (!(await gate(root))) return;
         const text = layersToDxf(result.layers, result, { width: s.width, unit: s.unit });
         download(new Blob([text], { type: 'application/dxf' }), `${baseName(source.name)}.dxf`);
     });
