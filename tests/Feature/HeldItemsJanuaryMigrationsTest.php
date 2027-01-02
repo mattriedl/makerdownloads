@@ -231,4 +231,44 @@ class HeldItemsJanuaryMigrationsTest extends TestCase
         $this->assertSame('not a draft, left alone', $m->log['universalBox']);
         $this->assertSame(0, $item->links()->count());
     }
+
+    public function test_finish_unpacks_chaos_warrior_models_from_its_archive(): void
+    {
+        if (! Process::run(['7z', 'i'])->successful()) {
+            $this->markTestSkipped('7-Zip is not installed here');
+        }
+        $item = $this->chaosWarrior();
+        $dir = $this->lib.'/minis/chaos-warrior';
+        rename("{$dir}/warrior.stl", sys_get_temp_dir().'/warrior.stl');
+        Process::path(sys_get_temp_dir())->run(['7z', 'a', '-y', "{$dir}/chaos.7z", 'warrior.stl']);
+        @unlink(sys_get_temp_dir().'/warrior.stl');
+        $item->forceFill(['description' => '<ul><li>Files: 2</li></ul><p>Downloads come as a zip built for you on the spot. Inside the zip, open the RAR archive.</p>'])->saveQuietly();
+
+        $m = $this->migrateFile('2027_01_02_000500_finish_held_items.php');
+
+        $item = $item->fresh();
+        $this->assertSame('published', $item->status, json_encode($m->log));
+        $this->assertSame(['chaos.7z'], array_values($item->links()->first()->folderFiles()));
+        $this->assertStringContainsString('<li>Files: 1</li>', $item->description);
+        $this->assertStringContainsString('The download is the RAR archive itself', $item->description);
+        $this->assertSame(1, $item->screenshots()->count());
+        $this->assertFalse(is_dir(storage_path('app/private/render-chaos-warrior')));
+    }
+
+    public function test_finish_gives_the_hosted_box_files_their_formats_and_the_zip_size(): void
+    {
+        Storage::fake('local');
+        $cat = $this->cat('Laser Cut Boxes', 'Laser Cut Files');
+        $item = $this->item(2873, 'Universal Box with Lid', $cat, 'draft');
+        config(['downloads.library_root' => $this->lib.'/missing']);
+        $this->migrateFile('2027_01_02_000400_retry_held_items.php');
+
+        $this->migrateFile('2027_01_02_000500_finish_held_items.php');
+
+        $item = $item->fresh();
+        $links = $item->links()->orderBy('sort_order')->get();
+        $this->assertSame([null, 'svg', 'dxf', 'pdf', 'eps'], $links->pluck('formats')->all());
+        $this->assertSame($links->first()->file_size, $item->file_size);
+        $this->assertStringContainsString('<li>Download size: '.$links->first()->file_size.'</li>', $item->description);
+    }
 }
