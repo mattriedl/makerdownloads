@@ -181,4 +181,54 @@ class HeldItemsJanuaryMigrationsTest extends TestCase
         $this->assertSame('items/library/chaos-warrior-old.webp', $item->thumbnail);
         $this->assertNotNull(DB::table('redirects')->where('from_path', '/download/chaos-warrior')->first());
     }
+
+    public function test_retry_hosts_the_box_files_when_the_library_cannot_be_written(): void
+    {
+        Storage::fake('local');
+        $cat = $this->cat('Laser Cut Boxes', 'Laser Cut Files');
+        $item = $this->item(2873, 'Universal Box with Lid', $cat, 'draft');
+        $item->links()->create(['label' => 'All files', 'type' => ItemLink::TYPE_FOLDER, 'file_path' => 'CC0Laser/boxes/026_box']);
+        config(['downloads.library_root' => $this->lib.'/missing']);
+
+        $m = $this->migrateFile('2027_01_02_000400_retry_held_items.php');
+
+        $item = $item->fresh();
+        $this->assertSame('published', $item->status, json_encode($m->log));
+        $links = $item->links()->orderBy('sort_order')->get();
+        $this->assertSame(['All files', 'SVG files', 'DXF files', 'PDF files', 'EPS files'], $links->pluck('label')->all());
+        $this->assertSame([ItemLink::TYPE_HOSTED], $links->pluck('type')->unique()->values()->all());
+        foreach ($links as $link) {
+            $this->assertTrue(Storage::disk('local')->exists($link->file_path));
+            $this->assertTrue($link->fresh()->isSafeToServe());
+        }
+        $this->assertStringEndsWith('.zip', $links->first()->file_path);
+        $this->assertStringContainsString('downloads as one .zip file', $item->description);
+    }
+
+    public function test_retry_renders_chaos_warrior_in_php_when_python_fails(): void
+    {
+        $item = $this->chaosWarrior();
+        Process::fake(['*' => Process::result(errorOutput: 'No module named stl', exitCode: 1)]);
+
+        $m = $this->migrateFile('2027_01_02_000400_retry_held_items.php');
+
+        $item = $item->fresh();
+        $this->assertSame('published', $item->status, json_encode($m->log));
+        $this->assertStringContainsString('php render', $m->log['chaosWarrior']);
+        $this->assertTrue(Storage::disk('public')->exists($item->thumbnail));
+        $this->assertNotSame('items/library/chaos-warrior-old.webp', $item->thumbnail);
+        $this->assertSame(['warrior.stl'], array_values($item->links()->first()->folderFiles()));
+        $this->assertNull(DB::table('redirects')->where('from_path', '/download/chaos-warrior')->first());
+    }
+
+    public function test_retry_leaves_published_items_alone(): void
+    {
+        $cat = $this->cat('Laser Cut Boxes', 'Laser Cut Files');
+        $item = $this->item(2873, 'Universal Box with Lid', $cat, 'published');
+
+        $m = $this->migrateFile('2027_01_02_000400_retry_held_items.php');
+
+        $this->assertSame('not a draft, left alone', $m->log['universalBox']);
+        $this->assertSame(0, $item->links()->count());
+    }
 }
