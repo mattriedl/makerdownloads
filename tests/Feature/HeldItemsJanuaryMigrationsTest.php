@@ -271,4 +271,18 @@ class HeldItemsJanuaryMigrationsTest extends TestCase
         $this->assertSame($links->first()->file_size, $item->file_size);
         $this->assertStringContainsString('<li>Download size: '.$links->first()->file_size.'</li>', $item->description);
     }
+
+    public function test_a_folder_option_with_one_file_is_described_as_that_file(): void
+    {
+        $cat = $this->cat('Fantasy Heroes & NPCs', 'Tabletop Miniatures');
+        $item = $this->item(151, 'One File Pack', $cat, 'published');
+        File::ensureDirectoryExists($this->lib.'/one');
+        file_put_contents($this->lib.'/one/pack.rar', str_repeat('x', 2048));
+        $link = $item->links()->create(['label' => 'Download', 'type' => ItemLink::TYPE_FOLDER, 'file_path' => 'one']);
+
+        $c = \App\Support\LinkContents::for($link);
+
+        $this->assertSame('file', $c['delivery']);
+        $this->assertSame('.rar', $c['delivered_as']);
+    }
 }

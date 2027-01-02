@@ -10,6 +10,8 @@
         && $options->slice(1)->every(fn ($o) => $o['link']->formatList() !== []);
     $allZip = $options->every(fn ($o) => $o['c']['delivery'] === 'zip');
     $packed = $options->flatMap(fn ($o) => $o['c']['packed'])->reject(fn ($e) => $e === 'zip')->unique()->values();
+    // Packed archives sent inside a zip, or sent as themselves (one-file options).
+    $packedInZip = $options->filter(fn ($o) => $o['c']['delivery'] === 'zip')->isNotEmpty();
 @endphp
 <section id="download" class="mt-8 scroll-mt-4" aria-labelledby="download-title">
     <h2 id="download-title" class="section-title">Download {{ $item->title }}</h2>
@@ -69,8 +71,13 @@
         @if ($packed->isNotEmpty())
             <p class="mt-3 flex gap-2 rounded-md border border-rule bg-raised px-4 py-3 text-sm">
                 <x-ui-icon name="shield" class="mt-0.5 size-4 shrink-0 text-muted"/>
+                @if ($packedInZip)
                 <span>Inside the .zip, this pack's files are packed in a {{ $packed->map(fn ($e) => strtoupper($e))->join(' and ') }} archive.
                     After unzipping, open that archive with a free tool such as <strong>7-Zip</strong> (Windows) or <strong>Keka</strong> (Mac).</span>
+                @else
+                <span>This pack's files are packed in a {{ $packed->map(fn ($e) => strtoupper($e))->join(' and ') }} archive.
+                    Open it with a free tool such as <strong>7-Zip</strong> (Windows) or <strong>Keka</strong> (Mac).</span>
+                @endif
             </p>
         @endif
 

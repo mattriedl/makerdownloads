@@ -35,7 +35,8 @@ class LinkContents
 
         return Cache::remember('link_contents_'.$link->id.'_'.$link->updated_at?->timestamp, now()->addDay(), function () use ($link) {
             $files = $link->folderFiles();
-            $single = count($files) === 1 && is_file((string) $link->libraryPath());
+            // One file is sent as itself (DownloadController::go), whether the link is that file or a folder holding one.
+            $single = count($files) === 1;
             $byType = [];
             foreach ($files as $name) {
                 $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION)) ?: 'other';
