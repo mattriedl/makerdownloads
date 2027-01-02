@@ -17,7 +17,7 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 Image.MAX_IMAGE_PIXELS = 300_000_000
-LIB = Path("/srv/library"); OUT = LIB / "_thumbs"; OUT.mkdir(exist_ok=True)
+LIB = Path("/srv/library"); OUT = LIB / "_thumbs"
 FORCE = "--force" in sys.argv
 REDO = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--redo-source=")), None)
 ONLY = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--limit=")), None)
@@ -295,6 +295,7 @@ def pick_files(root):
 
 
 def main():
+    OUT.mkdir(exist_ok=True)
     rows = [r for r in csv.DictReader(open(LIB / "_scan/items_v2.csv", encoding="utf-8-sig")) if r["status"] == "ready"]
     if ONLY:
         rows = rows[: int(ONLY)]
